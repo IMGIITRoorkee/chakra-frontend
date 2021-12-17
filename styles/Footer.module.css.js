@@ -1,28 +1,22 @@
 import makeStyles from '@mui/styles/makeStyles';
+import { colors } from './colors.module.css'
 
-const colors = {
-    footer: '#BAC6D8',
-    img: "#677993"
-}
 export const typography = {
     fontWeight: 400,
     fontFamily: 'Lato',
     fontSize: 16,
-    marginLeft: "8px"
+    marginLeft: 2
 }
-export const img_ = {
-    fontWeight: 400,
-    fontFamily: 'Lato',
-    fontSize: 16,
+export const footer_img = {
+    ...typography,
     color: colors.img,
-    marginLeft: "8px"
 }
 
 const useStyles = makeStyles({
-    root: {
+    footer_container: {
         background: colors.footer,
         fontFamily: 'Lato',
-        fontSize: '16px',
+        fontSize: 16,
         fontStyle: 'normal',
         fontWeight: 400,
         height: 60,
@@ -33,27 +27,20 @@ const useStyles = makeStyles({
         position: "absolute",
         bottom: 0
     },
-    child: {
+    footer_child: {
         display: "flex",
         alignItems: "center",
     },
-    child_: {
+    footer_child_: {
         marginRight: 60
     },
-    image: {
-        "&.css-i4bv87-MuiSvgIcon-root": {
-            height: 20,
-            width: 20,
-            verticalAlign: 'middle'
-        }
-    },
-    elem: {
+    footer_gChild: {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         marginLeft: 60,
     },
-    elem_: {
+    footer_gChild_: {
         marginLeft: 40,
     }
 });

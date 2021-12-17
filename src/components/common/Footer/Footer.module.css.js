@@ -1,11 +1,11 @@
 import makeStyles from '@mui/styles/makeStyles';
-import { colors } from './colors.module.css'
+import { colors } from '../../../../styles/colors.module.css'
 
 export const typography = {
     fontWeight: 400,
     fontFamily: 'Lato',
     fontSize: 16,
-    marginLeft: 2
+    marginLeft: "1rem"
 }
 export const footer_img = {
     ...typography,
@@ -19,7 +19,7 @@ const useStyles = makeStyles({
         fontSize: 16,
         fontStyle: 'normal',
         fontWeight: 400,
-        height: 60,
+        height: "4rem",
         width: "100%",
         display: "flex",
         alignItems: "center",
@@ -27,22 +27,17 @@ const useStyles = makeStyles({
         position: "absolute",
         bottom: 0
     },
-    footer_child: {
+    footer_item: {
         display: "flex",
         alignItems: "center",
     },
-    footer_child_: {
-        marginRight: 60
-    },
-    footer_gChild: {
+    footer_item_item: {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        marginLeft: 60,
+        marginLeft: "5rem",
     },
-    footer_gChild_: {
-        marginLeft: 40,
-    }
+
 });
 
 export default useStyles;

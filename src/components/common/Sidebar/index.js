@@ -7,7 +7,7 @@ import sideStyles from './Sidebar.module.css'
 
 function Sidebar() {
     const sideOpt1 = [{ "id": 1, "option": "Academics" }, { "id": 2, "option": "Admissions" }, { "id": 3, "option": "Resources" }]
-    const sideOpt2 = [{ "id": 1, "option": "Academics" }, { "id": 2, "option": "Admissions" }, { "id": 3, "option": "Resources" }]
+    const sideOpt2 = [{ "id": 1, "option": "Directory" }, { "id": 2, "option": "Events" }]
     const classes = sideStyles()
     return (
         <div className={classes.sideList}>

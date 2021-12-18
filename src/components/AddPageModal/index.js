@@ -9,16 +9,20 @@ import ButtonUnstyled from "@mui/base/ButtonUnstyled";
 import Box from "@mui/material/Box";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import Chip from "@mui/material/Chip";
-import styles from "../../../styles/AddPageModal/index.module.css";
+import useStyles from "./index.css";
 import IconButton from "@mui/material/IconButton";
+import Dialog from "@mui/material/Dialog";
+import Button from "@mui/material/Button";
 
 function AddPageModal() {
+  const styles = useStyles();
   const [personName, setPersonName] = useState([]);
   const [parentNode, setParentNode] = useState("");
   const [specialNode, setSpecialNode] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescrition] = useState("");
   const [template, setTemplate] = useState("");
+  const [open, setOpen] = useState(false);
 
   const options1 = [
     { id: 1, name: "IITR HOME" },
@@ -60,179 +64,188 @@ function AddPageModal() {
     setPersonName(event.target.value);
   };
   const handleClose = (event) => {
-    //handle close button
+    setOpen(false);
   };
-
   const handleSubmit = (event) => {
     //handle submit
   };
+  const handleClickOpen = (event) => {
+    setOpen(true);
+  };
 
   return (
-    <div className={styles.addpageContainer}>
-      <div id={styles.addpageForm}>
-        <div id={styles.headingClosebutton}>
-          <div>
-            <p id={styles.headingText}> Add new page:</p>
-          </div>
-          <div>
-            <IconButton aria-label="delete" onClick={handleClose}>
-              <CloseIcon />
-            </IconButton>
-          </div>
-        </div>
-        <div id={styles.formFields}>
-          <div id={styles.specialParentNode}>
-            <FormControl id={styles.specialnode} size="small">
-              <InputLabel
-                id="labelSpecialNode"
-                className={styles.selectfieldLabel}
-              >
-                Special Node
-              </InputLabel>
-              <Select
-                labelId="labelSpecialNode"
-                className={styles.selectfield}
-                value={specialNode}
-                label="Special Node"
-                size="small"
-                onChange={handleChangeSpeciaLNode}
-              >
-                {options1.map((node) => (
-                  <MenuItem key={node.name} value={node.name}>
-                    {node.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl id={styles.parentnode} size="small">
-              <InputLabel
-                id="labelParentNode"
-                className={styles.selectfieldLabel}
-              >
-                Parent Node
-              </InputLabel>
-              <Select
-                labelId="labelParentNode"
-                className={styles.selectfield}
-                value={parentNode}
-                onChange={handleChangeParentNode}
-                size="small"
-                label="Parent Node"
-              >
-                {options1.map((node) => (
-                  <MenuItem key={node.name} value={node.name}>
-                    {node.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
-          <FormControl className={styles.textfieldControl}>
-            <InputLabel
-              shrink
-              htmlFor="textfield-input"
-              className={styles.textfieldLabel}
-            >
-              Page Title:
-            </InputLabel>
-            <TextField
-              className={styles.textfieldInput}
-              margin="dense"
-              size="small"
-              value={title}
-              onChange={handleChangeTitle}
-            />
-          </FormControl>
-          <FormControl className={styles.textfieldControl}>
-            <InputLabel
-              shrink
-              htmlFor="textfield-input"
-              className={styles.textfieldLabel}
-            >
-              Page Description:
-            </InputLabel>
-            <TextField
-              className={styles.textfieldInput}
-              margin="dense"
-              value={description}
-              onChange={handleChangeDescription}
-            />
-          </FormControl>
-          <div id={styles.templateAccess}>
-            <FormControl id={styles.initialtemplate} size="small">
-              <InputLabel
-                id="initialtemplate"
-                className={styles.selectfieldLabel}
-              >
-                Initial Template
-              </InputLabel>
-              <Select
-                labelId="initialtemplate"
-                className={styles.selectfield}
-                value={template}
-                label="Initial Template "
-                onChange={handleChangeTemplate}
-              >
-                {options1.map((node) => (
-                  <MenuItem key={node.name} value={node.id}>
-                    {node.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-
-            <FormControl id={styles.accessfield} size="small">
-              <InputLabel
-                id="grantaccessto"
-                className={styles.selectfieldLabel}
-              >
-                Grant Access To:
-              </InputLabel>
-              <Select
-                labelId="grantaccessto"
-                multiple
-                value={personName}
-                onChange={handleChangeAccess}
-                input={<OutlinedInput label="Grant Access To: " />}
-                renderValue={(selected) => (
-                  <Box
-                    id={styles.boxformultiselect}
-                    sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}
+    <div>
+      <Button variant="outlined" onClick={handleClickOpen}>
+        Add New page
+      </Button>
+      <Dialog open={open} onClose={handleClose} fullScreen open={open}>
+        <div className={styles.addpageContainer}>
+          <div className={styles.addpageForm}>
+            <div className={styles.headingClosebutton}>
+              <div>
+                <p className={styles.headingText}> Add new page:</p>
+              </div>
+              <div>
+                <IconButton aria-label="delete" onClick={handleClose}>
+                  <CloseIcon />
+                </IconButton>
+              </div>
+            </div>
+            <div className={styles.formFields}>
+              <div className={styles.specialParentNode}>
+                <FormControl className={styles.specialnode} size="small">
+                  <InputLabel
+                    id="labelSpecialNode"
+                    className={styles.selectfieldLabel}
                   >
-                    {selected.map((value) => (
-                      <Chip
-                        key={value}
-                        label={value}
-                        id={styles.selectedValues}
-                      />
+                    Special Node
+                  </InputLabel>
+                  <Select
+                    labelId="labelSpecialNode"
+                    className={styles.selectfield}
+                    value={specialNode}
+                    label="Special Node"
+                    size="small"
+                    onChange={handleChangeSpeciaLNode}
+                  >
+                    {options1.map((node) => (
+                      <MenuItem key={node.name} value={node.name}>
+                        {node.name}
+                      </MenuItem>
                     ))}
-                  </Box>
-                )}
-                MenuProps={{
-                  PaperProps: {
-                    style: {
-                      maxHeight: 48 * 4.5 + 8,
-                      width: 250,
-                    },
-                  },
-                }}
-              >
-                {persons.map((person) => (
-                  <MenuItem
-                    key={person.id}
-                    value={person.name + ", " + person.role}
+                  </Select>
+                </FormControl>
+                <FormControl className={styles.parentnode} size="small">
+                  <InputLabel
+                    id="labelParentNode"
+                    className={styles.selectfieldLabel}
                   >
-                    {person.name},{person.role}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+                    Parent Node
+                  </InputLabel>
+                  <Select
+                    labelId="labelParentNode"
+                    className={styles.selectfield}
+                    value={parentNode}
+                    onChange={handleChangeParentNode}
+                    size="small"
+                    label="Parent Node"
+                  >
+                    {options1.map((node) => (
+                      <MenuItem key={node.name} value={node.name}>
+                        {node.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </div>
+              <FormControl className={styles.textfieldControl}>
+                <InputLabel
+                  shrink
+                  htmlFor="textfield-input"
+                  className={styles.textfieldLabel}
+                >
+                  Page Title:
+                </InputLabel>
+                <TextField
+                  className={styles.textfieldInput}
+                  margin="dense"
+                  size="small"
+                  value={title}
+                  onChange={handleChangeTitle}
+                />
+              </FormControl>
+              <FormControl className={styles.textfieldControl}>
+                <InputLabel
+                  shrink
+                  htmlFor="textfield-input"
+                  className={styles.textfieldLabel}
+                >
+                  Page Description:
+                </InputLabel>
+                <TextField
+                  className={styles.textfieldInput}
+                  margin="dense"
+                  value={description}
+                  onChange={handleChangeDescription}
+                />
+              </FormControl>
+              <div className={styles.templateAccess}>
+                <FormControl className={styles.initialtemplate} size="small">
+                  <InputLabel
+                    id="initialtemplate"
+                    className={styles.selectfieldLabel}
+                  >
+                    Initial Template
+                  </InputLabel>
+                  <Select
+                    labelId="initialtemplate"
+                    className={styles.selectfield}
+                    value={template}
+                    label="Initial Template "
+                    onChange={handleChangeTemplate}
+                  >
+                    {options1.map((node) => (
+                      <MenuItem key={node.name} value={node.id}>
+                        {node.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+
+                <FormControl className={styles.accessfield} size="small">
+                  <InputLabel
+                    id="grantaccessto"
+                    className={styles.selectfieldLabel}
+                  >
+                    Grant Access To:
+                  </InputLabel>
+                  <Select
+                    labelId="grantaccessto"
+                    multiple
+                    value={personName}
+                    onChange={handleChangeAccess}
+                    input={<OutlinedInput label="Grant Access To: " />}
+                    renderValue={(selected) => (
+                      <Box
+                        className={styles.boxformultiselect}
+                        sx={{ display: "flex", gap: 0.5, flexWrap: "wrap" }}
+                      >
+                        {selected.map((value) => (
+                          <Chip
+                            key={value}
+                            label={value}
+                            className={styles.selectedValues}
+                          />
+                        ))}
+                      </Box>
+                    )}
+                    MenuProps={{
+                      PaperProps: {
+                        style: {
+                          maxHeight: 48 * 4.5 + 8,
+                          width: 250,
+                        },
+                      },
+                    }}
+                  >
+                    {persons.map((person) => (
+                      <MenuItem
+                        key={person.id}
+                        value={person.name + ", " + person.role}
+                      >
+                        {person.name},{person.role}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </div>
+            </div>
+            <ButtonUnstyled className={styles.createButton} onClick={handleSubmit}>
+              Create New Page
+            </ButtonUnstyled>
           </div>
         </div>
-        <ButtonUnstyled id={styles.createButton} onClick={handleSubmit}>
-          Create New Page
-        </ButtonUnstyled>
-      </div>
+      </Dialog>
     </div>
   );
 }

@@ -1,13 +1,20 @@
-import * as React from 'react';
-import { AppBar, Toolbar, Typography, IconButton, Box, Avatar, Button, Container } from "@mui/material";
-import MenuIcon from '@mui/icons-material/Menu';
-import DefaultImage from '../../../assets/mainLogo.svg';
-import dropdown from '../../../assets/dropdown.svg';
-import Image from 'next/image';
-import navStyles from '../../../../styles/navbar.module.css';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import Divider from '@mui/material/Divider';
+import * as React from "react";
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  IconButton,
+  Box,
+  Avatar,
+  Button,
+} from "@mui/material";
+import DefaultImage from "../../../assets/logo.svg";
+import LogoutIcon from "@mui/icons-material/Logout";
+import Image from "next/image";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Divider from "@mui/material/Divider";
+import useStyles from "./navbar.module.css";
 
 function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -19,49 +26,79 @@ function Navbar() {
     setAnchorEl(null);
   };
 
+  const navStyles = useStyles();
   return (
     <AppBar position="static">
       <Toolbar className={navStyles.navbar} variant="dense">
-        <Box className={navStyles.img}  >
-          <Image src={DefaultImage}/>
+        <Box className={navStyles.leftNavbar}>
+          <Box className={navStyles.img}>
+            <Image src={DefaultImage} />
+          </Box>
+          <Box className={navStyles.title}>
+            <Typography
+              className={navStyles.titleFont}
+              sx="typography"
+              component="div"
+            >
+              CMS Generator
+            </Typography>
+          </Box>
         </Box>
-        <Box className={navStyles.title}>
-          <Typography className={navStyles.titleFont} sx="typography" component="div">
-            CMS Generator
-          </Typography>
-        </Box>
-        <Button className={navStyles.button }variant="contained">
-          <Typography className={navStyles.buttonText} sx="typography" component="div">
-            Explore UI Library
-          </Typography>
-        </Button>
-        <Avatar className={ navStyles.avatar } onClick={handleClick}></Avatar>
+        <Box className={navStyles.rightNavbar}>
+          <Button className={navStyles.button} variant="contained">
+            <Typography
+              className={navStyles.buttonText}
+              sx="typography"
+              component="div"
+            >
+              Explore UI Library
+            </Typography>
+          </Button>
+          <Avatar className={navStyles.avatar} onClick={handleClick}></Avatar>
           <Menu
             anchorEl={anchorEl}
             open={open}
             onClose={handleClose}
             className={navStyles.menu}
+            onKeyDown={(e) => e.stopPropagation()}
             PaperProps={{
               style: {
-                width: '17.5rem',
-                height: '8.625rem',
+                width: "17.5rem",
+                height: "7.625rem",
                 backgroundImage: 'url("../assets/dropdown.svg")',
-                backgroundColor: 'none',
-                boxShadow: '0',
+                backgroundColor: "none",
+                boxShadow: "none",
               },
             }}
-          > 
-            <MenuItem onClick={handleClose} className={navStyles.name}>
+          >
+            <MenuItem
+              disableRipple
+              onClick={handleClose}
+              className={navStyles.name}
+            >
               Yavnika Garg
             </MenuItem>
-            <MenuItem onClick={handleClose} className={navStyles.role}>
+            <MenuItem
+              disableRipple
+              onClick={handleClose}
+              className={navStyles.role}
+            >
               Maintainer
             </MenuItem>
             <Divider className={navStyles.divider} />
+            <MenuItem
+              disableRipple
+              onClick={handleClose}
+              className={navStyles.logout}
+            >
+              <LogoutIcon className={navStyles.logoutIcon} />
+              <Typography className={navStyles.logoutText}>Logout</Typography>
+            </MenuItem>
           </Menu>
+        </Box>
       </Toolbar>
     </AppBar>
   );
-};
+}
 
 export default Navbar;

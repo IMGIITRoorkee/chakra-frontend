@@ -1,12 +1,12 @@
 
 import makeStyles from '@mui/styles/makeStyles';
-import { AddPageModalColors } from '../../../styles/color.css'; 
+import { colors } from '../../../styles/colors.module.css'; 
 
 const useStyles = makeStyles({
 addpageContainer :{
       height: '100vh',
       width: '100vw',
-      backgroundColor: AddPageModalColors.bgColor,
+      backgroundColor: colors.bgColormodal,
 },
 headingClosebutton: {
   display: 'flex',
@@ -22,7 +22,7 @@ addpageForm: {
   left: 0,
   right: 0,
   margin: 'auto',
-  background: AddPageModalColors.bgColorForm,
+  background: colors.bgColorForm,
   boxShadow: '0rem 0.25rem 1.25rem 0rem #0000001f',
   borderRadius: '0.5rem',
   paddingLeft: '4rem',
@@ -60,22 +60,22 @@ specialParentNode: {
 specialnode: {
   minWidth: '40%',
   borderRadius: '0.25rem',
-  backgroundColor: AddPageModalColors.formFieldbgColor
+  backgroundColor: colors.formFieldbgColor
 },
 selectfield : {
   border: 'none',
-  backgroundColor: AddPageModalColors.formFieldbgColor
+  backgroundColor: colors.formFieldbgColor
 },
 selectfieldLabel  :{
   fontFamily: '"Work Sans", sans-serif',
   fontSize: '1rem',
   marginLeft: '-0.25rem',
-  color: AddPageModalColors.formTextfieldLabel
+  color: colors.formTextfieldLabel
 },
 parentnode  :{
   minWidth: '55%',
   borderRadius: '0.25rem',
-  backgroundColor:  AddPageModalColors.formFieldbgColor
+  backgroundColor:  colors.formFieldbgColor
 },
 
 textfieldControl: {
@@ -85,11 +85,11 @@ textfieldLabel : {
   'marginLeft': '-0.75rem',
   fontFamily: 'Work Sans, sans-serif',
   fontSize: '1.2rem',
-  color: AddPageModalColors.formTextfieldLabel
+  color: colors.formTextfieldLabel
 },
 textfieldInput: {
   marginTop: '0.75rem',
-  backgroundColor:AddPageModalColors.formFieldbgColor
+  backgroundColor:colors.formFieldbgColor
 },
 templateAccess : {
   display: 'flex',
@@ -106,12 +106,12 @@ accessfield : {
   minWidth: '55%',
   maxWidth: '59%',
   borderRadius: '0.25rem',
-  backgroundColor: AddPageModalColors.formFieldbgColor
+  backgroundColor: colors.formFieldbgColor
 },
 createButton : {
   alignSelf: 'flex-start',
-  color : AddPageModalColors.formCreateButtonText ,
-  backgroundColor:AddPageModalColors.formCreateButton ,
+  color : colors.formCreateButtonText ,
+  backgroundColor:colors.formCreateButton ,
   fontFamily: 'Work Sans, sans-serif',
   border: 'none',
   borderRadius: 	'0.125rem',
@@ -125,7 +125,7 @@ createButton : {
 },
 selectedValues :{
   borderRadius: '0.25rem',
-  backgroundColor: AddPageModalColors.formSelctedMultibgColor,
+  backgroundColor: colors.formSelctedMultibgColor,
   height: '1.25rem'
 },
  boxformultiselect : {

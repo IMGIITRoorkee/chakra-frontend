@@ -85,6 +85,7 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document'
 
 class MyDocument extends Document {
+<<<<<<< HEAD
     static async getInitialProps(ctx) {
         const initialProps = await Document.getInitialProps(ctx)
         return { ...initialProps }
@@ -101,6 +102,24 @@ class MyDocument extends Document {
             </Html>
         )
     }
+=======
+  static async getInitialProps (ctx) {
+    const initialProps = await Document.getInitialProps(ctx)
+    return { ...initialProps }
+  }
+
+  render () {
+    return (
+      <Html>
+        <Head />
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </Html>
+    )
+  }
+>>>>>>> abdbd9eec7b33f7ef14d7171991061dd59c36034
 }
 
 export default MyDocument

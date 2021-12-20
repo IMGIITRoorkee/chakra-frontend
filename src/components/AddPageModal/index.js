@@ -20,7 +20,6 @@ function AddPageModal () {
   const [parentNode, setParentNode] = useState('')
   const [specialNode, setSpecialNode] = useState('')
   const [title, setTitle] = useState('')
-  const [description, setDescrition] = useState('')
   const [template, setTemplate] = useState('')
   const [open, setOpen] = useState(false)
 
@@ -54,9 +53,6 @@ function AddPageModal () {
   const handleChangeTitle = event => {
     setTitle(event.target.value)
   }
-  const handleChangeDescription = event => {
-    setDescrition(event.target.value)
-  }
   const handleChangeTemplate = event => {
     setTemplate(event.target.value)
   }
@@ -78,10 +74,10 @@ function AddPageModal () {
       <Button variant='outlined' onClick={handleClickOpen}>
         Add new page
       </Button>
-      <Dialog open={open} onClose={handleClose} fullScreen open={open}>
+      <Dialog open={open} onClose={handleClose} fullScreen >
         <div className={styles.addpageContainer}>
-          <div className={styles.addpageForm}>
-            <div className={styles.headingClosebutton}>
+          <Box className={styles.addpageForm} sx={{display:'flex'}}>
+            <Box sx={{display : 'flex'}} className={styles.headingClosebutton}>
               <div>
                 <p className={styles.headingText}> Add new page:</p>
               </div>
@@ -90,9 +86,9 @@ function AddPageModal () {
                   <CloseIcon />
                 </IconButton>
               </div>
-            </div>
-            <div className={styles.formFields}>
-              <div className={styles.specialParentNode}>
+            </Box>
+            <Box sx={{display:'flex'}} className ={styles.formFields}>
+              <Box sx={{display:'flex'}} className ={styles.specialParentNode}>
                 <FormControl className={styles.specialnode} size='small'>
                   <InputLabel
                     id='labelSpecialNode'
@@ -137,14 +133,14 @@ function AddPageModal () {
                     ))}
                   </Select>
                 </FormControl>
-              </div>
+              </Box>
               <FormControl className={styles.textfieldControl}>
                 <InputLabel
                   shrink
                   htmlFor='textfield-input'
                   className={styles.textfieldLabel}
                 >
-                  Page Title:
+                  Page Title (File Name):
                 </InputLabel>
                 <TextField
                   className={styles.textfieldInput}
@@ -154,22 +150,7 @@ function AddPageModal () {
                   onChange={handleChangeTitle}
                 />
               </FormControl>
-              <FormControl className={styles.textfieldControl}>
-                <InputLabel
-                  shrink
-                  htmlFor='textfield-input'
-                  className={styles.textfieldLabel}
-                >
-                  Page Description:
-                </InputLabel>
-                <TextField
-                  className={styles.textfieldInput}
-                  margin='dense'
-                  value={description}
-                  onChange={handleChangeDescription}
-                />
-              </FormControl>
-              <div className={styles.templateAccess}>
+              <Box sx={{ display: 'flex',justifyContent: 'space-between'}} className={styles.templateAccess}>
                 <FormControl className={styles.initialtemplate} size='small'>
                   <InputLabel
                     id='initialtemplate'
@@ -191,7 +172,6 @@ function AddPageModal () {
                     ))}
                   </Select>
                 </FormControl>
-
                 <FormControl className={styles.accessfield} size='small'>
                   <InputLabel
                     id='grantaccessto'
@@ -208,7 +188,7 @@ function AddPageModal () {
                     renderValue={selected => (
                       <Box
                         className={styles.boxformultiselect}
-                        sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap' }}
+                        sx={{ display: 'flex', gap: 0.5 }}
                       >
                         {selected.map(value => (
                           <Chip
@@ -238,15 +218,15 @@ function AddPageModal () {
                     ))}
                   </Select>
                 </FormControl>
-              </div>
-            </div>
+              </Box> 
+            </Box>
             <ButtonUnstyled
               className={styles.createButton}
               onClick={handleSubmit}
             >
               Create New Page
             </ButtonUnstyled>
-          </div>
+          </Box>
         </div>
       </Dialog>
     </div>

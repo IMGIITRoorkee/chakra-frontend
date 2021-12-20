@@ -5,17 +5,16 @@ const useStyles = makeStyles({
   addpageContainer: {
     height: '100vh',
     width: '100vw',
+    position:'relative',
     backgroundColor: colors.bgColormodal
   },
   headingClosebutton: {
-    display: 'flex',
-    flexDirection: 'row',
     justifyContent: 'space-between'
   },
   addpageForm: {
     position: 'absolute',
     width: '50rem',
-    height: '30rem',
+    height: '27.5rem',
     top: 0,
     bottom: 0,
     left: 0,
@@ -28,13 +27,11 @@ const useStyles = makeStyles({
     paddingRight: '4rem',
     paddingTop: '2.4rem',
     paddingBottom: '2.4rem',
-    display: 'flex',
     flexDirection: 'column',
     justifyContent: 'space-evenly'
   },
   formFields: {
-    height: '25rem',
-    display: 'flex',
+    height: '20rem',
     flexDirection: 'column',
     justifyContent: 'space-evenly'
   },
@@ -49,8 +46,6 @@ const useStyles = makeStyles({
     color: '#021028'
   },
   specialParentNode: {
-    display: 'flex',
-    flexDirection: 'row',
     justifyContent: 'space-between'
   },
   specialnode: {
@@ -87,16 +82,12 @@ const useStyles = makeStyles({
     backgroundColor: colors.formFieldbgColor
   },
   templateAccess: {
-    display: 'flex',
-    maxHeight: '2.5rem',
-    flexDirection: 'row',
-    justifyContent: 'space-between'
+    maxHeight: '2.5rem'
   },
   initialtemplate: {
     minWidth: '40%',
     borderRadius: '0.25rem'
   },
-
   accessfield: {
     minWidth: '55%',
     maxWidth: '59%',
@@ -124,7 +115,8 @@ const useStyles = makeStyles({
     height: '1.25rem'
   },
   boxformultiselect: {
-    marginTop: '0.25rem'
+    marginTop: '0.25rem',
+    flexWrap: 'wrap',
   }
 })
 export default useStyles

@@ -8,7 +8,7 @@ import {
   Avatar,
   Button,
 } from "@mui/material";
-import DefaultImage from "../../../assets/logo.svg";
+import DefaultImage from "../../../../public/assets/logo.svg";
 import LogoutIcon from "@mui/icons-material/Logout";
 import Image from "next/image";
 import Menu from "@mui/material/Menu";

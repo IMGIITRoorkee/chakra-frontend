@@ -14,7 +14,7 @@ import Image from "next/image";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import Divider from "@mui/material/Divider";
-import useStyles from "./navbar.module.css";
+import useStyles from "./navbar.module.css.js";
 
 function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -32,7 +32,7 @@ function Navbar() {
       <Toolbar className={navStyles.navbar} variant="dense">
         <Box className={navStyles.leftNavbar}>
           <Box className={navStyles.img}>
-            <Image src={DefaultImage} />
+            <DefaultImage/>
           </Box>
           <Box className={navStyles.title}>
             <Typography

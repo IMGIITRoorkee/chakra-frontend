@@ -9,8 +9,8 @@ export default function LoginActionCreator(code) {
 }
 
 function getUser(code) {
-    error = false
-    user = null
+    let error = false
+    let user = null
     if (code !== undefined) {
         user = axios
             .get(`http://127.0.0.1:8000/oauth_redirect?code=${code}`, { withCredentials: true })

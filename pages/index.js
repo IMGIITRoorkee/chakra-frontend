@@ -1,17 +1,15 @@
 import Footer from '../src/components/common/Footer/index'
 import Sidebar from '../src/components/common/Sidebar/index'
-import LoginActionCreator from './actions/loginUserAction';
+import LoginActionCreator from '../src/components/Login/actions/loginUserAction';
 import CircularProgress from '@mui/material/CircularProgress';
 import { connect } from 'react-redux';
-import { Redirect } from "react-router-dom";
 import React from 'react';
+import Router from 'next/router'
 
-export default function Home(props) {
-
+function Home(props) {
   const gotoLogin = () => {
     return !props.auth && !props.loggedIn;
   }
-
   const fromAuthForLogin = () => {
     return props.auth && !props.loggedIn;
   }
@@ -22,12 +20,15 @@ export default function Home(props) {
     props.login(code);
   }
 
-  React.useEffect(loginUser, []);
+  React.useEffect(() => {
+    loginUser();
+    if (gotoLogin()) {
+      Router.replace("/", "/login");
+    }
+  }, []);
 
-  if (gotoLogin()) {
-    return <Redirect to="/login" />
-  }
-  else if (fromAuthForLogin()) {
+
+  if (fromAuthForLogin()) {
     return <CircularProgress color="secondary" />
   }
   else {

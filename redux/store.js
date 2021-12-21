@@ -3,7 +3,6 @@ import { createStore, applyMiddleware } from 'redux'
 import { composeWithDevTools } from 'redux-devtools-extension'
 import thunkMiddleware from 'redux-thunk'
 import reducers from './reducers'
-import { initState } from './initialState'
 let store
 
 function initStore(initialState) {
@@ -40,5 +39,3 @@ export function useStore(initialState) {
   const store = useMemo(() => initializeStore(initialState), [initialState])
   return store
 }
-
-initStore(initState);

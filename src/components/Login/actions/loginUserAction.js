@@ -8,35 +8,40 @@ export default function LoginActionCreator(code) {
     }
 }
 
-function getUser(code) {
-    let error = false
+async function getUser(code) {
+    let log = false;
     let user = null
-    if (code !== undefined) {
+    console.log("Inside user action", code);
+    if (code !== undefined && code !== null) {
         user = axios
-            .get(`http://127.0.0.1:8000/oauth_redirect?code=${code}`, { withCredentials: true })
+            .get(`http://127.0.0.1:8000/cms_auth/oauth_redirect?code=${code}`, { withCredentials: true })
             .then(res => res.data.user)
             .catch(err => {
                 console.log(err);
-                error = true;
+                log = false;
                 return null;
             })
 
 
     } else {
-        res = axios
-            .get(`http://127.0.0.1:8000/check_login`, { withCredentials: true })
+        let res = await axios
+            .get(`http://127.0.0.1:8000/cms_auth/check_login`, { withCredentials: true })
             .then(res => res.data)
             .catch(err => {
                 console.log(err);
-                error = true;
+                log = false;
                 return null;
             })
-        res.loggedIn === true ? user = res.user : user = null;
-        error === false ? error = !res.loggedIn : true;
+        if (res !== null) {
+            user = res.loggedIn === true ? res.user : null;
+            log = res.loggedIn;
+        }
     }
-    return {
+    const payload = {
         user: user,
-        error: error
+        log: log
     }
+    console.log(payload);
+    return payload;
 
 }

@@ -7,6 +7,7 @@ import React from 'react';
 import Router from 'next/router'
 
 function Home(props) {
+  console.log(props);
   const gotoLogin = () => {
     return !props.auth && !props.loggedIn;
   }
@@ -23,7 +24,8 @@ function Home(props) {
   React.useEffect(() => {
     loginUser();
     if (gotoLogin()) {
-      Router.replace("/", "/login");
+      console.log(props);
+      Router.push("/login");
     }
   }, []);
 
@@ -42,9 +44,9 @@ function Home(props) {
 }
 const mapStateToProps = state => {
   return {
-    auth: state.auth,
-    loggedIn: state.loggedIn,
-    user: state.user
+    auth: state.login.auth,
+    loggedIn: state.login.loggedIn,
+    user: state.login.user
   }
 }
 const mapDispatchToProps = dispatch => {

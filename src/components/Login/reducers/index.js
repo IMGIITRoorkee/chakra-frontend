@@ -12,7 +12,7 @@ export default function LoginReducer(state = initState, action) {
         case CHECK_LOGIN:
             return {
                 ...state,
-                loggedIn: !action.payload.error,
+                loggedIn: action.payload.log,
                 user: action.payload.user
             };
 

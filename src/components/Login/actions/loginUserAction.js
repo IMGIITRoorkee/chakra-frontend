@@ -1,27 +1,42 @@
 import { CHECK_LOGIN } from "./actionTypes"
 import axios from "axios";
 
-export default function AuthCodeCreator(code, state) {
+export default function LoginActionCreator(code) {
     return {
         type: CHECK_LOGIN,
-        payload: loginAction(code, loginState)
+        payload: getUser(code)
     }
 }
 
-function loginAction(code, state) {
-    if (state.loggedIn === false) {
+function getUser(code) {
+    error = false
+    user = null
+    if (code !== undefined) {
         user = axios
             .get(`http://127.0.0.1:8000/oauth_redirect?code=${code}`, { withCredentials: true })
             .then(res => res.data.user)
             .catch(err => {
                 console.log(err);
+                error = true;
+                return null;
             })
 
-        return {
-            ...state,
-            loggedIn: true,
-            user: user
-        }
+
+    } else {
+        res = axios
+            .get(`http://127.0.0.1:8000/check_login`, { withCredentials: true })
+            .then(res => res.data)
+            .catch(err => {
+                console.log(err);
+                error = true;
+                return null;
+            })
+        res.loggedIn === true ? user = res.user : user = null;
+        error === false ? error = !res.loggedIn : true;
     }
-    return state;
+    return {
+        user: user,
+        error: error
+    }
+
 }

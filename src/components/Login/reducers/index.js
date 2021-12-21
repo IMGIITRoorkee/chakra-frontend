@@ -1,5 +1,6 @@
-import { initState } from '../../../../redux/initialState'
+import { initState } from '../../../../redux/initialState';
 import { CODE_REQUESTED, CHECK_LOGIN } from '../actions/actionTypes';
+
 export default function LoginReducer(state = initState, action) {
     switch (action.type) {
         case CODE_REQUESTED:
@@ -11,7 +12,7 @@ export default function LoginReducer(state = initState, action) {
         case CHECK_LOGIN:
             return {
                 ...state,
-                loggedIn: action.payload.loggedIn,
+                loggedIn: !action.payload.error,
                 user: action.payload.user
             };
 

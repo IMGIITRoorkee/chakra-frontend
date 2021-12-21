@@ -11,7 +11,7 @@ const Loading = (props) => {
     React.useEffect(() => {
         const queryParams = new URLSearchParams(window.location.search);
         const code = queryParams.get('code');
-        props.getCode(code);
+        props.getCode();
         props.login(code);
     }, [])
 
@@ -32,12 +32,7 @@ const mapStateToProps = state => {
 }
 const mapDispatchToProps = dispatch => {
 
-    return {
-        getCode: bindActionCreators(AuthCodeCreator, dispatch),
-        login: (code) => {
-            dispatch(LoginActionCreator(code));
-        }
-    };
+    return bindActionCreators({ getCode: AuthCodeCreator, login: code => LoginActionCreator(code) }, dispatch);
 
 }
 

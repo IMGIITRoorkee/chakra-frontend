@@ -18,9 +18,11 @@ async function getUser(code) {
             .then(res => res.data.user)
             .catch(err => {
                 console.log(err);
-                log = false;
                 return null;
             })
+        if (user !== null) {
+            log = true;
+        }
 
 
     } else {

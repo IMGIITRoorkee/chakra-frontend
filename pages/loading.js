@@ -5,7 +5,6 @@ import { bindActionCreators } from 'redux';
 import Router from 'next/router';
 import { connect } from 'react-redux';
 import CircularProgress from '@mui/material/CircularProgress';
-
 const Loading = (props) => {
 
     React.useEffect(() => {

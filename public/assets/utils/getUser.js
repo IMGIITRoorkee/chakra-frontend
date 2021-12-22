@@ -1,14 +1,13 @@
 import axios from 'axios';
-// import cookieCutter from 'cookie-cutter';
 
 async function getUser(code) {
     let log = false;
     let user = null;
     if (code !== undefined && code !== null) {
         user = await axios
-            .get(`http://127.0.0.1:8000/cms_auth/oauth_redirect?code=${code}`, { withCredentials: true })
+            .get(`/api/cms_auth/oauth_redirect?code=${code}`, { withCredentials: true })
             .then(res => {
-                return res.data
+                return res.data.user;
             })
             .catch(err => {
                 console.log(err);
@@ -21,7 +20,7 @@ async function getUser(code) {
 
     } else {
         let res = await axios
-            .get(`http://127.0.0.1:8000/cms_auth/check_login`, { withCredentials: true })
+            .get(`/api/cms_auth/check_login`, { withCredentials: true })
             .then(res => res.data)
             .catch(err => {
                 console.log(err);

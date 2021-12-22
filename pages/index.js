@@ -19,13 +19,15 @@ function Home(props) {
     const code = queryParams.get('code');
     props.login(code);
   }
-
   React.useEffect(() => {
     loginUser();
+
+  }, []);
+  React.useEffect(() => {
     if (gotoLogin()) {
       Router.push("/login");
     }
-  }, []);
+  }, [props.loggedIn]);
 
 
   if (fromAuthForLogin()) {

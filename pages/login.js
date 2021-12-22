@@ -2,13 +2,14 @@ import Login from '../src/components/Login'
 import { connect } from 'react-redux';
 import React from 'react';
 import Router from 'next/router';
+import PromiseAction from '../src/components/Login/actions/promiseAction';
 
-function Authenticate() {
+function Authenticate(props) {
     React.useEffect(() => {
         props.login();
     }, [])
     React.useEffect(() => {
-        if (props.loggedIn === false) {
+        if (props.loggedIn === true) {
             Router.push("/");
         }
     }, [props.loggedIn])

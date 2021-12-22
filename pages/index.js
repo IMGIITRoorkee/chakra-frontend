@@ -1,18 +1,17 @@
 import Footer from '../src/components/common/Footer/index'
 import Sidebar from '../src/components/common/Sidebar/index'
-import LoginActionCreator from '../src/components/Login/actions/loginUserAction';
 import CircularProgress from '@mui/material/CircularProgress';
 import { connect } from 'react-redux';
 import React from 'react';
 import Router from 'next/router'
+import PromiseAction from '../src/components/Login/actions/promiseAction';
 
 function Home(props) {
-  console.log(props);
   const gotoLogin = () => {
-    return !props.auth && !props.loggedIn;
+    return props.auth === false && props.loggedIn === false;
   }
   const fromAuthForLogin = () => {
-    return props.auth && !props.loggedIn;
+    return props.auth === true && props.loggedIn === false;
   }
 
   const loginUser = () => {
@@ -24,7 +23,6 @@ function Home(props) {
   React.useEffect(() => {
     loginUser();
     if (gotoLogin()) {
-      console.log(props);
       Router.push("/login");
     }
   }, []);
@@ -51,7 +49,7 @@ const mapStateToProps = state => {
 }
 const mapDispatchToProps = dispatch => {
   return {
-    login: code => dispatch(LoginActionCreator(code))
+    login: code => dispatch(PromiseAction(code))
   }
 }
 export default connect(mapStateToProps, mapDispatchToProps)(Home)

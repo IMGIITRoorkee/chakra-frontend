@@ -1,5 +1,5 @@
 export const initState = {
     auth: false,
-    loggedIn: false,
+    loggedIn: undefined,
     user: {}
 }

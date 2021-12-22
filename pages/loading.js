@@ -1,6 +1,6 @@
 import React from 'react'
 import AuthCodeCreator from '../src/components/Login/actions/authAction'
-import LoginActionCreator from '../src/components/Login/actions/loginUserAction'
+import PromiseAction from '../src/components/Login/actions/promiseAction';
 import { bindActionCreators } from 'redux';
 import Router from 'next/router';
 import { connect } from 'react-redux';
@@ -16,7 +16,6 @@ const Loading = (props) => {
     }, [])
 
     React.useEffect(() => {
-        console.log(props);
         if (props.loggedIn === true) {
             Router.push("/");
         }
@@ -32,7 +31,7 @@ const mapStateToProps = state => {
 }
 const mapDispatchToProps = dispatch => {
 
-    return bindActionCreators({ getCode: AuthCodeCreator, login: code => LoginActionCreator(code) }, dispatch);
+    return bindActionCreators({ getCode: AuthCodeCreator, login: code => PromiseAction(code) }, dispatch);
 
 }
 

@@ -5,6 +5,7 @@ import { connect } from 'react-redux';
 import React from 'react';
 import Router from 'next/router'
 import PromiseAction from '../src/components/Login/actions/promiseAction';
+import Navbar from '../src/components/common/Navbar';
 
 function Home(props) {
   const gotoLogin = () => {
@@ -36,6 +37,7 @@ function Home(props) {
   else {
     return (
       <div style={{ position: 'relative', height: '100vh', width: '100vw' }}>
+        <Navbar />
         <Sidebar />
         <Footer />
       </div>

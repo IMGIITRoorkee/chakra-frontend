@@ -1,4 +1,4 @@
-import getUser from "../../../../public/assets/utils/getUser";
+import getUser from "../../../utils/getUser";
 import LoginActionCreator from "./loginUserAction";
 import { PROMISE } from "./actionTypes";
 

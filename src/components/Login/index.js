@@ -1,6 +1,6 @@
 import React from 'react'
 import Button from '@mui/material/Button'
-import { CLIENT_ID, REDIRECT_URI } from '/public/assets/utils/auth_cred.js';
+import { CLIENT_ID, REDIRECT_URI } from '../../utils/auth_cred'
 
 function Login() {
     const redirect = () => {

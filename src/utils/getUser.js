@@ -16,8 +16,6 @@ async function getUser(code) {
         if (user !== null) {
             log = true;
         }
-
-
     } else {
         let res = await axios
             .get(`/api/cms_auth/check_login`, { withCredentials: true })
@@ -37,6 +35,6 @@ async function getUser(code) {
         log: log
     }
     return payload;
-
 }
+
 export default getUser;

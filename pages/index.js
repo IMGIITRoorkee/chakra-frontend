@@ -56,4 +56,5 @@ const mapDispatchToProps = dispatch => {
     login: code => dispatch(PromiseAction(code))
   }
 }
+
 export default connect(mapStateToProps, mapDispatchToProps)(Home)

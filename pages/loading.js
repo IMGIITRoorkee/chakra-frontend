@@ -10,6 +10,7 @@ const Loading = (props) => {
     React.useEffect(() => {
         const queryParams = new URLSearchParams(window.location.search);
         const code = queryParams.get('code');
+        console.log(code);
         props.getCode();
         props.login(code);
     }, [])

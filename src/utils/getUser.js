@@ -5,7 +5,7 @@ async function getUser(code) {
     let user = null;
     if (code !== undefined && code !== null) {
         user = await axios
-            .get(`/api/cms_auth/oauth_redirect?code=${code}`, { withCredentials: true })
+            .get(`/api/cms_auth/oauth_redirect/?code=${code}`, { withCredentials: true })
             .then(res => {
                 return res.data.user;
             })

@@ -11,7 +11,7 @@ export default function SidebarLayout ({ children }) {
           <Navbar />
         </Grid>
         <Grid item xs={12}>
-          <Grid style={{ height: '86vh' }} container>
+          <Grid style={{ height: '90vh', overflowX: 'hidden' }} container>
             <Grid item xs={3}>
               <Sidebar />
             </Grid>

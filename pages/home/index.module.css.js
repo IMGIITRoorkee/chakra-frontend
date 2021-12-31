@@ -1,4 +1,4 @@
-import makeStyles from '@mui/styles/makeStyles'
+import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../../styles/colors.module.css'
 
 const useStyles = makeStyles({
@@ -9,6 +9,19 @@ const useStyles = makeStyles({
     padding: '40px 50px',
     '& .MuiTypography-root': {
       fontFamily: 'Work Sans'
+    },
+    '& .MuiAccordionSummary-content': {
+      margin: '0px'
+    },
+    '& .MuiAccordion-root': {
+      margin: '0px'
+    },
+    '& .MuiIconButton-root': {
+      marginRight: '5px'
+    },
+    '& .MuiAccordionSummary-root': {
+      position: 'relative',
+      left: '-20px'
     }
   },
   headerFlex: {

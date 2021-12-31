@@ -1,9 +1,9 @@
 import SidebarLayout from '../../layouts/SidebarLayout'
-import { Box, Button, Typography } from '@mui/material'
-import { styled } from '@mui/material/styles'
-import MuiAccordion from '@mui/material/Accordion'
-import MuiAccordionSummary from '@mui/material/AccordionSummary'
-import MuiAccordionDetails from '@mui/material/AccordionDetails'
+import { Box, Button, SvgIcon, Typography } from '@material-ui/core'
+import { withStyles } from '@material-ui/core/styles'
+import MuiAccordion from '@material-ui/core/Accordion'
+import MuiAccordionSummary from '@material-ui/core/AccordionSummary'
+import MuiAccordionDetails from '@material-ui/core/AccordionDetails'
 import EditIcon from '../../public/assets/icons/edit.svg'
 import ViewIcon from '../..//public/assets/icons/view.svg'
 import SettingIcon from '../../public/assets/icons/setting.svg'
@@ -11,8 +11,48 @@ import DuplicateIcon from '../../public/assets/icons/duplicate.svg'
 import ArrowIcon from '../../public/assets/icons/arrow.svg'
 import useStyles from './index.module.css'
 import { colors } from '../../styles/colors.module.css'
+import BuildIcon from '@material-ui/icons/Build'
 
 const PAGES = [
+  {
+    parentNode: 'Administration',
+    childNode: [
+      {
+        page: 'Deans Corner',
+        status: 'Draft'
+      },
+      {
+        page: 'Office Works',
+        status: 'Published'
+      }
+    ]
+  },
+  {
+    parentNode: 'Convocation',
+    childNode: [
+      {
+        page: 'Deans Corner',
+        status: 'Draft'
+      },
+      {
+        page: 'Office Works',
+        status: 'Published'
+      }
+    ]
+  },
+  {
+    parentNode: 'IITR Alumni',
+    childNode: [
+      {
+        page: 'Deans Corner',
+        status: 'Draft'
+      },
+      {
+        page: 'Office Works',
+        status: 'Published'
+      }
+    ]
+  },
   {
     parentNode: 'Convocation',
     childNode: [
@@ -51,30 +91,47 @@ const PAGES = [
         status: 'Published'
       }
     ]
+  },
+  {
+    parentNode: 'Convocation',
+    childNode: [
+      {
+        page: 'Deans Corner',
+        status: 'Draft'
+      },
+      {
+        page: 'Office Works',
+        status: 'Published'
+      }
+    ]
   }
 ]
 
-const Accordion = styled(props => (
-  <MuiAccordion disableGutters elevation={0} square {...props} />
-))(({ theme }) => ({
-  background: colors.ns2,
-  '&:before': {
-    display: 'none'
-  }
-}))
+const Accordion = withStyles({
+  root: {
+    boxShadow: 'none',
+    '&:before': {
+      display: 'none'
+    },
 
-const AccordionSummary = styled(props => (
-  <MuiAccordionSummary expandIcon={<ArrowIcon />} {...props} />
-))(({ theme }) => ({
-  flexDirection: 'row-reverse',
-  '& .MuiAccordionSummary-content': {
-    marginLeft: theme.spacing(1)
+    background: colors.ns2
   }
-}))
+})(MuiAccordion)
 
-const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
-  paddingLeft: theme.spacing(2)
-}))
+const AccordionSummary = withStyles({
+  root: {
+    flexDirection: 'row-reverse'
+  }
+})(MuiAccordionSummary)
+
+const AccordionDetails = withStyles(theme => ({
+  root: {
+    padding: theme.spacing(2),
+    display: 'flex',
+    flexDirection: 'column',
+    paddingTop: '0px'
+  }
+}))(MuiAccordionDetails)
 
 export default function Home () {
   const classes = useStyles()
@@ -148,7 +205,9 @@ export default function Home () {
                         <EditIcon />
                         <ViewIcon />
                         <DuplicateIcon />
-                        <SettingIcon />
+                        <BuildIcon />
+                        {/* Issue is coming with the default icon */}
+                        {/* <SettingIcon /> */}
                       </Box>
                     </Box>
                   ))}

@@ -12,7 +12,11 @@ export default function BasicLayout ({ children }) {
           <Navbar />
         </Grid>
         <Grid
-          style={{ height: '86vh', backgroundColor: colors.ns2 }}
+          style={{
+            height: '86vh',
+            backgroundColor: colors.ns2,
+            overflowX: 'hidden'
+          }}
           item
           xs={12}
         >

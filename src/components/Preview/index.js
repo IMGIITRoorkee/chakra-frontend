@@ -18,9 +18,9 @@ function PreviewComp({ pageData, fetchData, pageId }) {
   }, [])
   const previewStyles = useStyles();
 
-  const [size,setSize]=useState('1600px','0px');
+  const [size,setSize]=useState('100%','0px');
   const laptopview=()=>{
-    setSize('1600px')
+    setSize('100%')
   }
   const mobileview=()=>{
     setSize('768px')

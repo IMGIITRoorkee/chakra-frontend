@@ -176,12 +176,12 @@ const useStyles=makeStyles({
         },
       },
     button2Text: {
-    fontFamily: "Work Sans",
-    fontStyle: "normal",
-    fontWeight: "normal",
-    fontSize: "1rem",
-    lineHeight: "1.5rem",
-    color: "#EEEEEE",
+        fontFamily: "Work Sans",
+        fontStyle: "normal",
+        fontWeight: "normal",
+        fontSize: "1rem",
+        lineHeight: "1.5rem",
+        color: "#EEEEEE",
     },
     htmlParser:{
         display: "flex",
@@ -199,6 +199,13 @@ const useStyles=makeStyles({
     },
     htmlbox:{
         display:"block",
+        overflowY: "scroll",
+        scrollbarWidth: "none",
+        msOverflowStyle: "none",
+        "&::-webkit-scrollbar":{
+            width: "0!important",
+            color: "transparent",
+        }
     }
 });
 

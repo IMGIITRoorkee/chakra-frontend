@@ -5,7 +5,7 @@ import {
 } from '../../actions/Preview/actionType'
 
 const initialState = {
-  loading: false,
+  loading: true,
   data: [],
   error: ''
 }
@@ -25,8 +25,8 @@ const previewReducer = (state = initialState, action) => {
       }
     case FETCH_DATA_FAILURE:
       return {
+        ...state,
         loading: false,
-        data: [],
         error: action.payload
       }
     default:

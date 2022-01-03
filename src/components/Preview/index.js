@@ -1,4 +1,3 @@
-import HtmlParser from 'react-html-parser'
 import { Box, Typography, Button } from '@material-ui/core'
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
 import ArrowForwardIosIcon from '@material-ui/icons/ArrowForwardIos'
@@ -11,12 +10,53 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { fetchData } from '../../../redux/actions/Preview/index'
 
+function Iframe (props) {
+  const classes = useStyles()
+  useEffect(() => {
+    console.log('Iframe rendering', props.src)
+  })
+
+  return (
+    <div>
+      <iframe src={props.src} className={classes.iframe} />
+    </div>
+  )
+}
+
 function PreviewComp (props) {
+  const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
   const previewStore = useSelector(state => state.preview)
   const dispatch = useDispatch()
   useEffect(() => {
-    dispatch(fetchData(props.pageId))
-  }, [props, previewStore])
+    dispatch(
+      fetchData(props.pageId, status => {
+        if (status !== 200) {
+          console.log('Error fetching data')
+        }
+      })
+    )
+    console.log('Dispatched')
+  }, [props.pageId])
+
+  const getGeneratedPageURL = (code, type) => {
+    const blob = new Blob([code], { type })
+    const url = URL.createObjectURL(blob)
+    console.log(url)
+    setHtmlBlobUrl(url)
+  }
+
+  useEffect(() => {
+    if (previewStore.loading === false) {
+      console.log(`${previewStore.data}`)
+      getGeneratedPageURL(`${previewStore.data}`, 'text/html')
+    }
+  }, [previewStore.loading])
+
+  useEffect(() => {
+    console.log('Iframe src', htmlBlobUrl)
+    console.log('URL', htmlBlobUrl)
+  }, [htmlBlobUrl])
+
   const previewStyles = useStyles()
 
   const [size, setSize] = useState('100%', '0px')
@@ -93,9 +133,11 @@ function PreviewComp (props) {
       </Box>
 
       <Box className={previewStyles.htmlParser}>
-        <Box sx={{ width: size }} className={previewStyles.htmlbox}>
-          {HtmlParser(previewStore.data)}
-        </Box>
+        {previewStore.loading === false && (
+          <Box sx={{ width: size }} className={previewStyles.htmlbox}>
+            <Iframe src={htmlBlobUrl} />
+          </Box>
+        )}
       </Box>
     </Box>
   )

@@ -1,4 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles'
+import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   view: {
@@ -205,6 +206,13 @@ const useStyles = makeStyles({
       width: '0!important',
       color: 'transparent'
     }
+  },
+  iframe: {
+    width: '100%',
+    height: '600px',
+    background: colors.white,
+    border: 0,
+    overflow: 'hide'
   }
 })
 

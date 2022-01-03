@@ -1,4 +1,4 @@
-export const viewData={
+export const previewData={
     pageId: "",
     specialNode: "Home",
     parentNode: "Institute",

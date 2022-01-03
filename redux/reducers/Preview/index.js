@@ -2,7 +2,7 @@ import {
     FETCH_DATA_REQUEST,
     FETCH_DATA_SUCCESS,
     FETCH_DATA_FAILURE,
-  } from "../../actions/View/actionType";
+  } from "../../actions/Preview/actionType";
   
   const initialState = {
     loading: false,
@@ -10,7 +10,7 @@ import {
     error: "",
   };
   
-  const viewReducer = (state = initialState, action) => {
+  const previewReducer = (state = initialState, action) => {
     switch (action.type) {
       case FETCH_DATA_REQUEST:
         return {
@@ -33,4 +33,4 @@ import {
     }
   };
   
-  export default viewReducer;
+  export default previewReducer;

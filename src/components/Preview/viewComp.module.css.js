@@ -4,6 +4,7 @@ const useStyles=makeStyles({
     view:{
         background: "#E5E5E5",
         height: "auto",
+        minHeight: "86.3%",
     },
     titleBlock:{
         display: "flex",

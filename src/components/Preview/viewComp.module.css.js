@@ -184,7 +184,7 @@ const useStyles=makeStyles({
     color: "#EEEEEE",
     },
     htmlParser:{
-        display: "block",
+        display: "flex",
         position: "relative",
         marginLeft: "3.313rem",
         // marginRight: "4.438rem",
@@ -192,9 +192,14 @@ const useStyles=makeStyles({
         // maxWidth: "93%",
         backgroundColor: "transparent",
         alignItems: "center",
-        justifyContent: "space-between",
+        justifyContent: "center",
         overflow: "hidden",
+        flexDirection: "row",
+        flexWrap: "wrap",
     },
+    htmlbox:{
+        display:"block",
+    }
 });
 
 export default useStyles;

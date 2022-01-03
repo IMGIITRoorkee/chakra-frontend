@@ -9,13 +9,17 @@ import React from "react";
 import Router from "next/router";
 
 export default function Preview(props) {
-  const { auth, loggedIn, user } = useSelector(
+  const { auth, loggedIn, login } = useSelector(
     (state) => ({
       auth: state.login.auth,
       loggedIn: state.login.loggedIn,
+      login: state.login,
     }),
     shallowEqual
   );
+
+  React.useEffect(() => {
+  }, [login.loggedIn]);
 
   const dispatch = useDispatch();
 

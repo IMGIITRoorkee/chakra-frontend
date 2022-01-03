@@ -8,7 +8,7 @@ import useStyles from "./viewComp.module.css";
 import LaptopIcon from '@material-ui/icons/Laptop';
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid';
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import {fetchData} from "../../../redux/actions/Preview/index";
 
@@ -17,6 +17,18 @@ function PreviewComp({ pageData, fetchData, pageId }) {
     fetchData(pageId)
   }, [])
   const previewStyles = useStyles();
+
+  const [size,setSize]=useState('1600px','0px');
+  const laptopview=()=>{
+    setSize('1600px')
+  }
+  const mobileview=()=>{
+    setSize('768px')
+  }
+  const tabletview=()=>{
+    setSize('1024px')
+  }
+
   return (
     <Box className={previewStyles.view}>
       <Box className={previewStyles.titleBlock}>
@@ -40,9 +52,9 @@ function PreviewComp({ pageData, fetchData, pageId }) {
 
       <Box className={previewStyles.editBlock}>
           <Box className={previewStyles.displayMode}>
-            <LaptopIcon className={previewStyles.laptop}/>
-            <TabletAndroidIcon className={previewStyles.tab}/>
-            <PhoneAndroidIcon className={previewStyles.phone}/>
+            <LaptopIcon className={previewStyles.laptop} onClick={laptopview}/>
+            <TabletAndroidIcon className={previewStyles.tab} onClick={tabletview}/>
+            <PhoneAndroidIcon className={previewStyles.phone} onClick={mobileview}/>
           </Box>
           <Box className={previewStyles.buttons}>
           <Button className={previewStyles.button1} variant="contained">
@@ -69,7 +81,9 @@ function PreviewComp({ pageData, fetchData, pageId }) {
         
       </Box>
 
-      <Box className={previewStyles.htmlParser}>{HtmlParser(pageData.data)}</Box>
+      <Box className={previewStyles.htmlParser}>
+        <Box sx={{"width": size}} className={previewStyles.htmlbox}>{HtmlParser(pageData.data)}</Box>
+      </Box>
     </Box>
   );
 }

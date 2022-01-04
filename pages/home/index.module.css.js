@@ -18,9 +18,13 @@ const useStyles = makeStyles({
     paddingTop: '0px'
   },
   accordionContainer: {
+    display: 'flex',
     flexDirection: 'column'
   },
   homeContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
     fontFamily: 'Work Sans',
     background: colors.ns2,
     flexDirection: 'column',
@@ -46,18 +50,9 @@ const useStyles = makeStyles({
   },
   headerFlex: {
     margin: '30px',
+    display: 'flex',
     flexDirection: 'row',
     justifyContent: 'space-between'
-  },
-  headerButton: {
-    color: colors.ns9,
-    fontFamily: 'Work Sans',
-    border: `2px solid ${colors.ns9}`,
-    borderRadius: '2px',
-    textTransform: 'capitalize',
-    '&:hover': {
-      border: `2px solid ${colors.ns9}`
-    }
   },
   pageFlex: {
     margin: '10px',
@@ -68,10 +63,14 @@ const useStyles = makeStyles({
     borderRadius: '4px',
     padding: '1px 5px',
     width: '80px',
-    textAlign: 'center'
+    textAlign: 'center',
+    textTransform: 'capitalize'
   },
   iconFlex: {
-    width: '150px'
+    width: '150px',
+    display: 'flex',
+    justifyContent: 'space-between',
+    flexDirection: 'row'
   }
 })
 

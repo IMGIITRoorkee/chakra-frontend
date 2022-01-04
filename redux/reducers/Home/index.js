@@ -15,7 +15,7 @@ export const homeReducer = (state = initialState, action) => {
         isLoaded: true
       }
     }
-    case types.GET_ACTIVE_NODE: {
+    case types.SET_ACTIVE_NODE: {
       return {
         ...state,
         activeSpecialNode: action.payload

@@ -16,7 +16,7 @@ export const getHomepageNode = callback => {
 export const setActiveNode = activeNode => {
   return async dispatch => {
     try {
-      dispatch({ type: types.GET_ACTIVE_NODE, payload: activeNode })
+      dispatch({ type: types.SET_ACTIVE_NODE, payload: activeNode })
     } catch (err) {
       console.log(err)
     }

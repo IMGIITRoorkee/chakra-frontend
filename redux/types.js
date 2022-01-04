@@ -12,4 +12,4 @@ export const SET_PAGE_JSON = 'SET PAGE JSON'
 export const ADD_NEW_COMPONENT = 'ADD NEW COMPONENT'
 
 export const GET_HOME_DATA = 'GET HOME DATA'
-export const GET_ACTIVE_NODE = 'GET ACTIVE NODE'
+export const SET_ACTIVE_NODE = 'SET ACTIVE NODE'

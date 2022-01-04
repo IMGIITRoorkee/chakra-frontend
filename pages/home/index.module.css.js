@@ -2,11 +2,31 @@ import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../../styles/colors.module.css'
 
 const useStyles = makeStyles({
+  accordion: {
+    boxShadow: 'none',
+    '&:before': {
+      display: 'none'
+    },
+    background: colors.ns2
+  },
+  accordionSummary: {
+    flexDirection: 'row-reverse'
+  },
+  accordionDetails: {
+    display: 'flex',
+    flexDirection: 'column',
+    paddingTop: '0px'
+  },
+  accordionContainer: {
+    flexDirection: 'column'
+  },
   homeContainer: {
     fontFamily: 'Work Sans',
     background: colors.ns2,
+    flexDirection: 'column',
     height: '100%',
     padding: '40px 50px',
+    justifyContent: 'flex-start',
     '& .MuiTypography-root': {
       fontFamily: 'Work Sans'
     },
@@ -25,7 +45,9 @@ const useStyles = makeStyles({
     }
   },
   headerFlex: {
-    margin: '30px'
+    margin: '30px',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   headerButton: {
     color: colors.ns9,
@@ -44,7 +66,9 @@ const useStyles = makeStyles({
   statusInfo: {
     fontSize: '0.8rem',
     borderRadius: '4px',
-    padding: '1px 5px'
+    padding: '1px 5px',
+    width: '80px',
+    textAlign: 'center'
   },
   iconFlex: {
     width: '150px'

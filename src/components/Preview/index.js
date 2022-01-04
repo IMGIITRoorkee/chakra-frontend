@@ -1,74 +1,74 @@
-import { Box, Typography, Button } from '@material-ui/core'
-import ArrowBackIcon from '@material-ui/icons/ArrowBack'
-import ArrowForwardIosIcon from '@material-ui/icons/ArrowForwardIos'
-import InsertLinkIcon from '@material-ui/icons/InsertLink'
-import useStyles from './viewComp.module.css'
-import LaptopIcon from '@material-ui/icons/Laptop'
-import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
-import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
-import React, { useEffect, useState } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import { fetchData } from '../../../redux/actions/Preview/index'
+import { Box, Typography, Button } from "@material-ui/core";
+import ArrowBackIcon from "@material-ui/icons/ArrowBack";
+import ArrowForwardIosIcon from "@material-ui/icons/ArrowForwardIos";
+import InsertLinkIcon from "@material-ui/icons/InsertLink";
+import useStyles from "./viewComp.module.css";
+import LaptopIcon from "@material-ui/icons/Laptop";
+import TabletAndroidIcon from "@material-ui/icons/TabletAndroid";
+import PhoneAndroidIcon from "@material-ui/icons/PhoneAndroid";
+import React, { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { fetchData } from "../../../redux/actions/Preview/index";
 
-function Iframe (props) {
-  const classes = useStyles()
+function Iframe(props) {
+  const classes = useStyles();
   useEffect(() => {
-    console.log('Iframe rendering', props.src)
-  })
+    console.log("Iframe rendering", props.src);
+  });
 
   return (
     <div>
       <iframe src={props.src} className={classes.iframe} />
     </div>
-  )
+  );
 }
 
-function PreviewComp (props) {
-  const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
-  const previewStore = useSelector(state => state.preview)
-  const dispatch = useDispatch()
+function PreviewComp(props) {
+  const [htmlBlobUrl, setHtmlBlobUrl] = React.useState("");
+  const previewStore = useSelector((state) => state.preview);
+  const dispatch = useDispatch();
   useEffect(() => {
     dispatch(
-      fetchData(props.pageId, status => {
+      fetchData(props.pageId, (status) => {
         if (status !== 200) {
-          console.log('Error fetching data')
+          console.log("Error fetching data");
         }
       })
-    )
-    console.log('Dispatched')
-  }, [props.pageId])
+    );
+    console.log("Dispatched");
+  }, [props.pageId]);
 
   const getGeneratedPageURL = (code, type) => {
-    const blob = new Blob([code], { type })
-    const url = URL.createObjectURL(blob)
-    console.log(url)
-    setHtmlBlobUrl(url)
-  }
+    const blob = new Blob([code], { type });
+    const url = URL.createObjectURL(blob);
+    console.log(url);
+    setHtmlBlobUrl(url);
+  };
 
   useEffect(() => {
     if (previewStore.loading === false) {
-      console.log(`${previewStore.data}`)
-      getGeneratedPageURL(`${previewStore.data}`, 'text/html')
+      console.log(`${previewStore.data}`);
+      getGeneratedPageURL(`${previewStore.data}`, "text/html");
     }
-  }, [previewStore.loading])
+  }, [previewStore.loading]);
 
   useEffect(() => {
-    console.log('Iframe src', htmlBlobUrl)
-    console.log('URL', htmlBlobUrl)
-  }, [htmlBlobUrl])
+    console.log("Iframe src", htmlBlobUrl);
+    console.log("URL", htmlBlobUrl);
+  }, [htmlBlobUrl]);
 
-  const previewStyles = useStyles()
+  const previewStyles = useStyles();
 
-  const [size, setSize] = useState('100%', '0px')
+  const [size, setSize] = useState("100%", "0px");
   const laptopview = () => {
-    setSize('100%')
-  }
+    setSize("100%");
+  };
   const mobileview = () => {
-    setSize('768px')
-  }
+    setSize("48rem");
+  };
   const tabletview = () => {
-    setSize('1024px')
-  }
+    setSize("64rem");
+  };
 
   return (
     <Box className={previewStyles.view}>
@@ -96,7 +96,6 @@ function PreviewComp (props) {
           </Typography>
         </Box>
       </Box>
-
       <Box className={previewStyles.editBlock}>
         <Box className={previewStyles.displayMode}>
           <LaptopIcon className={previewStyles.laptop} onClick={laptopview} />
@@ -110,28 +109,26 @@ function PreviewComp (props) {
           />
         </Box>
         <Box className={previewStyles.buttons}>
-          <Button className={previewStyles.button1} variant='contained'>
+          <Button className={previewStyles.button1} variant="contained">
             <Typography
               className={previewStyles.button1Text}
-              sx='typography'
-              component='div'
+              sx="typography"
+              component="div"
             >
               Back to edit mode
             </Typography>
           </Button>
-
-          <Button className={previewStyles.button2} variant='contained'>
+          <Button className={previewStyles.button2} variant="contained">
             <Typography
               className={previewStyles.button2Text}
-              sx='typography'
-              component='div'
+              sx="typography"
+              component="div"
             >
               Publish
             </Typography>
           </Button>
         </Box>
       </Box>
-
       <Box className={previewStyles.htmlParser}>
         {previewStore.loading === false && (
           <Box sx={{ width: size }} className={previewStyles.htmlbox}>
@@ -140,7 +137,7 @@ function PreviewComp (props) {
         )}
       </Box>
     </Box>
-  )
+  );
 }
 
-export default PreviewComp
+export default PreviewComp;

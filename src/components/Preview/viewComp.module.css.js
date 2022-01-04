@@ -3,7 +3,7 @@ import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
   view: {
-    background: '#E5E5E5',
+    background: colors.screensBgColor,
     height: 'auto',
     minHeight: '86.3%'
   },
@@ -13,7 +13,7 @@ const useStyles = makeStyles({
     paddingLeft: '3.313rem',
     paddingRight: '4.438rem',
     height: '4.5rem',
-    color: '#324766',
+    color: colors.ns8,
     alignItems: 'center',
     justifyContent: 'space-between',
     overflow: 'hidden'
@@ -23,7 +23,7 @@ const useStyles = makeStyles({
     left: '1.563rem',
     height: '1rem',
     width: '1rem',
-    color: '#324766'
+    color: colors.ns8
   },
   titleLeft: {
     display: 'flex',
@@ -47,7 +47,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '0.875rem',
     lineHeight: '1rem',
-    color: '#021028',
+    color: colors.ns9,
     textTransform: 'uppercase'
   },
   parentNode: {
@@ -56,7 +56,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '0.875rem',
     lineHeight: '1rem',
-    color: '#021028',
+    color: colors.ns9,
     textTransform: 'uppercase',
     letterSpacing: '0.02rem'
   },
@@ -66,7 +66,7 @@ const useStyles = makeStyles({
     fontWeight: '300',
     fontSize: '0.875rem',
     lineHeight: '1rem',
-    color: '#021028',
+    color: colors.ns9,
     textTransform: 'uppercase',
     letterSpacing: '0.02rem'
   },
@@ -74,7 +74,7 @@ const useStyles = makeStyles({
     position: 'relative',
     height: '0.938rem',
     width: '1.563rem',
-    color: '#677993'
+    color: colors.ns7
   },
   titleRight: {
     display: 'flex',
@@ -91,20 +91,18 @@ const useStyles = makeStyles({
     fontSize: '0.875rem',
     lineHeight: '1rem',
     letterSpacing: '0.02rem',
-    color: '#677993'
+    color: colors.ns7
   },
 
   editBlock: {
     display: 'flex',
     position: 'relative',
     marginLeft: '3.313rem',
-    // marginRight: "4.438rem",
     marginRight: '4.4%',
     paddingRight: '3.875rem',
     paddingLeft: '4.125rem',
-    // maxWidth: "93%",
     height: '4.5rem',
-    backgroundColor: '#BAC6D8',
+    backgroundColor: colors.ns5,
     alignItems: 'center',
     justifyContent: 'space-between',
     overflow: 'hidden'
@@ -119,17 +117,17 @@ const useStyles = makeStyles({
   laptop: {
     width: '1.875rem',
     height: '1.5rem',
-    color: '#324766'
+    color: colors.ns8
   },
   tab: {
     width: '1.188rem',
     height: '1.5rem',
-    color: '#324766'
+    color: colors.ns8
   },
   phone: {
     width: '1.23rem',
     height: '1.5rem',
-    color: '#324766'
+    color: colors.ns8
   },
   buttons: {
     display: 'flex',
@@ -144,7 +142,7 @@ const useStyles = makeStyles({
     height: '2.5rem',
     alignItems: 'center',
     verticalAlign: 'middle',
-    border: '2px solid #021028',
+    border: '2px solid'+colors.ns9,
     boxSizing: 'border-box',
     borderRadius: '0.125rem',
     backgroundColor: 'transparent',
@@ -159,7 +157,7 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '1rem',
     lineHeight: '1.5rem',
-    color: '#021028',
+    color: colors.ns9,
     textTransform: 'none'
   },
   button2: {
@@ -168,11 +166,11 @@ const useStyles = makeStyles({
     height: '2.5rem',
     alignItems: 'center',
     verticalAlign: 'middle',
-    backgroundColor: '#021028',
+    backgroundColor: colors.ns9,
     borderRadius: '0.125rem',
     textTransform: 'unset !important',
     '&:hover': {
-      backgroundColor: '#021028'
+      backgroundColor: colors.ns9
     }
   },
   button2Text: {
@@ -181,15 +179,13 @@ const useStyles = makeStyles({
     fontWeight: 'normal',
     fontSize: '1rem',
     lineHeight: '1.5rem',
-    color: '#EEEEEE'
+    color: colors.buttonText
   },
   htmlParser: {
     display: 'flex',
     position: 'relative',
     marginLeft: '3.313rem',
-    // marginRight: "4.438rem",
     marginRight: '4.4%',
-    // maxWidth: "93%",
     backgroundColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',

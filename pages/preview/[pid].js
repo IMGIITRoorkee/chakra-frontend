@@ -18,8 +18,7 @@ export default function Preview(props) {
     shallowEqual
   );
 
-  React.useEffect(() => {
-  }, [login.loggedIn]);
+  React.useEffect(() => {}, [login.loggedIn]);
 
   const dispatch = useDispatch();
 

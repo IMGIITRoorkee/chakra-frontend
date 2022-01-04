@@ -1,8 +1,6 @@
-import axios from 'axios'
-
-import { getPageJsonAPI } from '../../urls'
-import * as types from '../../types'
-
+import { getPageJsonAPI } from "../../urls"
+import * as types from "../../types"
+import { apiClient } from "../../../src/utils/apiClient"
 /*
 Actions for Edit Page of the generator interface. 
 */
@@ -10,9 +8,9 @@ Actions for Edit Page of the generator interface.
 // getPageJson - Action called when the page is loaded initailly.
 // Gets JSON data from the backend API for a given page Id
 export const getPageJson = (pageId, callback) => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
-      const res = await axios.get(getPageJsonAPI(pageId))
+      const res = await apiClient.get(getPageJsonAPI(pageId))
       dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
       callback(res.status)
     } catch (err) {
@@ -22,23 +20,23 @@ export const getPageJson = (pageId, callback) => {
 }
 
 // setActiveComponentId - Action called to set the Active Component (selected in edit page)
-export const setActiveComponentId = componentId => {
-  return async dispatch => {
+export const setActiveComponentId = (componentId) => {
+  return async (dispatch) => {
     dispatch({ type: types.SET_COMPOENENT_ID, componentId: componentId })
   }
 }
 
 // setPageJson - Action to send updated JSON of a page
 export const setPageJson = (pageId, pageJson, callback) => {
-  return async dispatch => {
+  return async (dispatch) => {
     try {
-      const res = await axios.put(getPageJsonAPI(pageId), {
-        page_data: pageJson
+      const res = await apiClient.put(getPageJsonAPI(pageId), {
+        page_data: pageJson,
       })
       dispatch({
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
-        maxIdUsed: res.data.max_id
+        maxIdUsed: res.data.max_id,
       })
       callback(res.status)
     } catch (err) {
@@ -49,11 +47,11 @@ export const setPageJson = (pageId, pageJson, callback) => {
 
 // TODO -- REMOVE
 export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
-  return async dispatch => {
+  return async (dispatch) => {
     dispatch({
       type: types.ADD_NEW_COMPONENT,
       pageJson: completeJsonData,
-      maxComponentId: maxComponentId + 1
+      maxComponentId: maxComponentId + 1,
     })
   }
 }

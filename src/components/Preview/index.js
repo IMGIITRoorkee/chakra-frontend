@@ -78,21 +78,21 @@ function PreviewComp(props) {
           <span className={previewStyles.space1} />
           <Box className={previewStyles.titleGroup}>
             <Typography className={previewStyles.specialNode}>
-              "Institute"
+              Institute
             </Typography>
             <ArrowForwardIosIcon className={previewStyles.arrowFront} />
             <Typography className={previewStyles.parentNode}>
-              "About"
+              About
             </Typography>
             <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-            <Typography className={previewStyles.pageTitle}>"Index"</Typography>
+            <Typography className={previewStyles.pageTitle}>Index</Typography>
           </Box>
         </Box>
         <Box className={previewStyles.titleRight}>
           <InsertLinkIcon className={previewStyles.arrowFront} />
           <span className={previewStyles.space2} />
           <Typography className={previewStyles.pageLink}>
-            "https://cmsredesign.channeli.in/"
+            https://cmsredesign.channeli.in/
           </Typography>
         </Box>
       </Box>

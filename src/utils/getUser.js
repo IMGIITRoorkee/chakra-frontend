@@ -1,5 +1,5 @@
-import { apiClient } from "./apiClient"
-import { OAUTH, WHOAMI } from "./backend_urls"
+import { apiClient } from './apiClient'
+import { OAUTH, WHOAMI } from './backend_urls'
 
 async function getUser(code) {
   let log = false
@@ -7,10 +7,10 @@ async function getUser(code) {
   if (code !== undefined && code !== null) {
     user = await apiClient
       .get(`${OAUTH.concat(code)}`, { withCredentials: true })
-      .then((res) => {
+      .then(res => {
         return res.data.user
       })
-      .catch((err) => {
+      .catch(err => {
         console.log(err)
         return null
       })
@@ -20,7 +20,7 @@ async function getUser(code) {
   } else {
     await apiClient
       .get(`${WHOAMI}`, { withCredentials: true })
-      .then((res) => {
+      .then(res => {
         if (res.status === 200) {
           user = res.data
           log = true
@@ -29,7 +29,7 @@ async function getUser(code) {
           user = null
         }
       })
-      .catch((err) => {
+      .catch(err => {
         log = false
         user = null
         console.log(err)

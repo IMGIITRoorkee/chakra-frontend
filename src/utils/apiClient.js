@@ -1,7 +1,7 @@
-import axios from "axios";
+import axios from 'axios'
 export const apiClient = axios.create({
   withCredentials: true,
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
-});
+})

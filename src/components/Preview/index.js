@@ -9,6 +9,7 @@ import PhoneAndroidIcon from "@material-ui/icons/PhoneAndroid";
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchData } from "../../../redux/actions/Preview/index";
+import Component404 from "../common/Component404";
 
 function Iframe(props) {
   const classes = useStyles();
@@ -24,6 +25,7 @@ function Iframe(props) {
 }
 
 function PreviewComp(props) {
+  const [errorfetching, setErrorFetching] = React.useState(false)
   const [htmlBlobUrl, setHtmlBlobUrl] = React.useState("");
   const previewStore = useSelector((state) => state.preview);
   const dispatch = useDispatch();
@@ -31,12 +33,13 @@ function PreviewComp(props) {
     dispatch(
       fetchData(props.pageId, (status) => {
         if (status !== 200) {
-          console.log("Error fetching data");
+          setErrorFetching(true)
         }
       })
     );
-    console.log("Dispatched");
   }, [props.pageId]);
+
+  useEffect (() => {}, [errorfetching])
 
   const getGeneratedPageURL = (code, type) => {
     const blob = new Blob([code], { type });
@@ -70,74 +73,79 @@ function PreviewComp(props) {
     setSize("64rem");
   };
 
-  return (
-    <Box className={previewStyles.view}>
-      <Box className={previewStyles.titleBlock}>
-        <Box className={previewStyles.titleLeft}>
-          <ArrowBackIcon className={previewStyles.arrowBack} />
-          <span className={previewStyles.space1} />
-          <Box className={previewStyles.titleGroup}>
-            <Typography className={previewStyles.specialNode}>
-              Institute
-            </Typography>
-            <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-            <Typography className={previewStyles.parentNode}>
-              About
-            </Typography>
-            <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-            <Typography className={previewStyles.pageTitle}>Index</Typography>
+  switch (errorfetching) {
+    case true:
+      return <Component404/> 
+    case false:
+      return (
+          <Box className={previewStyles.view}>
+          <Box className={previewStyles.titleBlock}>
+            <Box className={previewStyles.titleLeft}>
+              <ArrowBackIcon className={previewStyles.arrowBack} />
+              <span className={previewStyles.space1} />
+              <Box className={previewStyles.titleGroup}>
+                <Typography className={previewStyles.specialNode}>
+                  Institute
+                </Typography>
+                <ArrowForwardIosIcon className={previewStyles.arrowFront} />
+                <Typography className={previewStyles.parentNode}>
+                  About
+                </Typography>
+                <ArrowForwardIosIcon className={previewStyles.arrowFront} />
+                <Typography className={previewStyles.pageTitle}>Index</Typography>
+              </Box>
+            </Box>
+            <Box className={previewStyles.titleRight}>
+              <InsertLinkIcon className={previewStyles.arrowFront} />
+              <span className={previewStyles.space2} />
+              <Typography className={previewStyles.pageLink}>
+                https://cmsredesign.channeli.in/
+              </Typography>
+            </Box>
+          </Box>
+          <Box className={previewStyles.editBlock}>
+            <Box className={previewStyles.displayMode}>
+              <LaptopIcon className={previewStyles.laptop} onClick={laptopview} />
+              <TabletAndroidIcon
+                className={previewStyles.tab}
+                onClick={tabletview}
+              />
+              <PhoneAndroidIcon
+                className={previewStyles.phone}
+                onClick={mobileview}
+              />
+            </Box>
+            <Box className={previewStyles.buttons}>
+              <Button className={previewStyles.button1} variant="contained">
+                <Typography
+                  className={previewStyles.button1Text}
+                  sx="typography"
+                  component="div"
+                >
+                  Back to edit mode
+                </Typography>
+              </Button>
+              <Button className={previewStyles.button2} variant="contained">
+                <Typography
+                  className={previewStyles.button2Text}
+                  sx="typography"
+                  component="div"
+                >
+                  Publish
+                </Typography>
+              </Button>
+            </Box>
+          </Box>
+          <Box className={previewStyles.htmlParser}>
+            {previewStore.loading === false && (
+              <Box sx={{ width: size }} className={previewStyles.htmlbox}>
+                <Iframe src={htmlBlobUrl} />
+              </Box>
+            )}
           </Box>
         </Box>
-        <Box className={previewStyles.titleRight}>
-          <InsertLinkIcon className={previewStyles.arrowFront} />
-          <span className={previewStyles.space2} />
-          <Typography className={previewStyles.pageLink}>
-            https://cmsredesign.channeli.in/
-          </Typography>
-        </Box>
-      </Box>
-      <Box className={previewStyles.editBlock}>
-        <Box className={previewStyles.displayMode}>
-          <LaptopIcon className={previewStyles.laptop} onClick={laptopview} />
-          <TabletAndroidIcon
-            className={previewStyles.tab}
-            onClick={tabletview}
-          />
-          <PhoneAndroidIcon
-            className={previewStyles.phone}
-            onClick={mobileview}
-          />
-        </Box>
-        <Box className={previewStyles.buttons}>
-          <Button className={previewStyles.button1} variant="contained">
-            <Typography
-              className={previewStyles.button1Text}
-              sx="typography"
-              component="div"
-            >
-              Back to edit mode
-            </Typography>
-          </Button>
-          <Button className={previewStyles.button2} variant="contained">
-            <Typography
-              className={previewStyles.button2Text}
-              sx="typography"
-              component="div"
-            >
-              Publish
-            </Typography>
-          </Button>
-        </Box>
-      </Box>
-      <Box className={previewStyles.htmlParser}>
-        {previewStore.loading === false && (
-          <Box sx={{ width: size }} className={previewStyles.htmlbox}>
-            <Iframe src={htmlBlobUrl} />
-          </Box>
-        )}
-      </Box>
-    </Box>
-  );
+      );
+  }
 }
 
 export default PreviewComp;

@@ -1,11 +1,12 @@
-import { FETCH_DATA_SUCCESS } from "./actionType";
+import { FETCH_DATA_SUCCESS } from "../../types.js";
 import axios from "axios";
+import { getPreviewPageUrl } from "../../urls";
 
 export const fetchData = (pageId, callback) => {
   return async (dispatch) => {
     try {
       const res = await axios.get(
-        "http://localhost:8000/generator/preview/?xml_page_pk=" + pageId,
+        getPreviewPageUrl(pageId),
         {
           withCredentials: true,
         }

@@ -1,6 +1,6 @@
 import {
   FETCH_DATA_SUCCESS,
-} from '../../actions/Preview/actionType'
+} from '../../types.js'
 
 const initialState = {
   loading: true,

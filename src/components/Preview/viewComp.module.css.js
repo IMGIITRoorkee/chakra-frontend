@@ -5,7 +5,7 @@ const useStyles = makeStyles({
   view: {
     background: colors.screensBgColor,
     height: 'auto',
-    minHeight: '86.3%'
+    minHeight: '100%'
   },
   titleBlock: {
     display: 'flex',

@@ -7,6 +7,7 @@ import { useRouter } from "next/router";
 import CircularProgress from "@material-ui/core/CircularProgress";
 import React from "react";
 import Router from "next/router";
+import BasicLayout from '../../layouts/BasicLayout'
 
 export default function Preview(props) {
   const { auth, loggedIn, login } = useSelector(
@@ -57,9 +58,9 @@ export default function Preview(props) {
     useEffect(() => {}, [pageId]);
     return (
       <div style={{ position: "relative", height: "100vh", width: "100vw" }}>
-        <Navbar />
+        <BasicLayout>
         {pageId && pageId !== undefined && <ViewComp pageId={pageId} />}
-        <Footer />
+        </BasicLayout>
       </div>
     );
   }

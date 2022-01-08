@@ -25,8 +25,24 @@ import CarouselIcon from '../../../../../public/assets/icons/component-icons/car
 import IframeIcon from '../../../../../public/assets/icons/component-icons/iframe.svg'
 import TitleBarIcon from '../../../../../public/assets/icons/component-icons/titlebar.svg'
 import TableIcon from '../../../../../public/assets/icons/component-icons/table.svg'
-import { addChildComponentJSON, getActive } from '../utils'
+import PrimaryTabIcon from '../../../../../public/assets/icons/component-icons/primary_tab.svg'
+import SecondaryTabIcon from '../../../../../public/assets/icons/component-icons/secondary_tabs.svg'
+import NumberedListIcon from '../../../../../public/assets/icons/component-icons/numbered_list.svg'
+import BulletedListIcon from '../../../../../public/assets/icons/component-icons/bulleted_list.svg'
+import PublicationListIcon from '../../../../../public/assets/icons/component-icons/publication_list.svg'
+import BasicListIcon from '../../../../../public/assets/icons/component-icons/basic_list.svg'
+import FacultyCardIcon from '../../../../../public/assets/icons/component-icons/faculty_card.svg'
+import NumberedCardIcon from '../../../../../public/assets/icons/component-icons/numbered_card.svg'
+import ImageCardIcon from '../../../../../public/assets/icons/component-icons/image_card.svg'
+import QuoteCardIcon from '../../../../../public/assets/icons/component-icons/quote_card.svg'
+import DescriptionCardIcon from '../../../../../public/assets/icons/component-icons/description_card.svg'
+import StatsCardIcon from '../../../../../public/assets/icons/component-icons/stats_card.svg'
+import ContactCardIcon from '../../../../../public/assets/icons/component-icons/contact_card.svg'
+import IconCardIcon from '../../../../../public/assets/icons/component-icons/icon_card.svg'
+import TextAccordionIcon from '../../../../../public/assets/icons/component-icons/text_accordion.svg'
+import ImageAccordionIcon from '../../../../../public/assets/icons/component-icons/image_accordion.svg'
 import { useSelector, useDispatch } from 'react-redux'
+import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
 import { setPageJson } from '../../../../../redux/actions/Edit'
 import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
@@ -83,8 +99,28 @@ export function GetIcon (props) {
       return <DescriptionIcon className={className} />
     case 'Tabs':
       return <TabsIcon className={className} />
+    case 'PrimaryTab':
+      return <PrimaryTabIcon className={className} />
+    case 'SecondaryTab':
+      return <SecondaryTabIcon className={className} />
     case 'Cards':
       return <CardIcon className={className} />
+    case 'FacultyCard':
+      return <FacultyCardIcon className={className} />
+    case 'ImageCard':
+      return <ImageCardIcon className={className} />
+    case 'IconCard':
+      return <IconCardIcon className={className} />
+    case 'StatsCard':
+      return <StatsCardIcon className={className} />
+    case 'ContactCard':
+      return <ContactCardIcon className={className} />
+    case 'NumberedCard':
+      return <NumberedCardIcon className={className} />
+    case 'QuoteCard':
+      return <QuoteCardIcon className={className} />
+    case 'DescriptionCard':
+      return <DescriptionCardIcon className={className} />
     case 'Links':
       return <LinkIcon className={className} />
     case 'Slider':
@@ -93,8 +129,22 @@ export function GetIcon (props) {
       return <FlexBoxIcon className={className} />
     case 'Accordion':
       return <AccordianIcon className={className} />
+    case 'ImageAccordion':
+      return <ImageAccordionIcon className={className} />
+    case 'NormalAccordion':
+      return <TextAccordionIcon className={className} />
     case 'Lists':
       return <ListIcon className={className} />
+    case 'BasicList':
+      return <BasicListIcon className={className} />
+    case 'BlueBasicList':
+      return <BasicListIcon className={className} />
+    case 'NumberedList':
+      return <NumberedListIcon className={className} />
+    case 'BulletedList':
+      return <BulletedListIcon className={className} />
+    case 'PublicationList':
+      return <PublicationListIcon className={className} />
     case 'Carousel':
       return <CarouselIcon className={className} />
     case 'Iframe':

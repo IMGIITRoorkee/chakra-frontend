@@ -36,6 +36,13 @@ import NumberedCardIcon from '../../../../../public/assets/icons/component-icons
 import ImageCardIcon from '../../../../../public/assets/icons/component-icons/image_card.svg'
 import QuoteCardIcon from '../../../../../public/assets/icons/component-icons/quote_card.svg'
 import DescriptionCardIcon from '../../../../../public/assets/icons/component-icons/description_card.svg'
+import SpotlightCardIcon from '../../../../../public/assets/icons/component-icons/spotlight_card.svg'
+import TextCardIcon from '../../../../../public/assets/icons/component-icons/text_card.svg'
+import CompleteInfoCardIcon from '../../../../../public/assets/icons/component-icons/complete_info_card.svg'
+import ImageDescCardIcon from '../../../../../public/assets/icons/component-icons/image_desc_card.svg'
+import TextLinkIcon from '../../../../../public/assets/icons/component-icons/text_link.svg'
+import ArrowLinkIcon from '../../../../../public/assets/icons/component-icons/arrow_link.svg'
+import ButtonIcon from '../../../../../public/assets/icons/component-icons/button.svg'
 import StatsCardIcon from '../../../../../public/assets/icons/component-icons/stats_card.svg'
 import ContactCardIcon from '../../../../../public/assets/icons/component-icons/contact_card.svg'
 import IconCardIcon from '../../../../../public/assets/icons/component-icons/icon_card.svg'
@@ -121,8 +128,26 @@ export function GetIcon (props) {
       return <QuoteCardIcon className={className} />
     case 'DescriptionCard':
       return <DescriptionCardIcon className={className} />
+    case 'SpotlightCard':
+      return <SpotlightCardIcon className={className} />
+    case 'CompleteInfoCard':
+      return <CompleteInfoCardIcon className={className} />
+    case 'TextCard':
+      return <TextCardIcon className={className} />
+    case 'ImageDescCard':
+      return <ImageDescCardIcon className={className} />
+    case 'ImageCardwithoutButton':
+      return <ImageCardIcon className={className} />
     case 'Links':
       return <LinkIcon className={className} />
+    case 'TextLink':
+      return <TextLinkIcon className={className}/>
+    case 'ArrowLink':
+      return <ArrowLinkIcon className={className}/>
+    case 'Button':
+      return <ButtonIcon className={className}/>
+    case 'MultiButton':
+     return <ButtonIcon className={className}/>
     case 'Slider':
       return <SliderIcon className={className} />
     case 'FlexBox':

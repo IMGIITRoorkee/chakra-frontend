@@ -48,6 +48,7 @@ import ContactCardIcon from '../../../../../public/assets/icons/component-icons/
 import IconCardIcon from '../../../../../public/assets/icons/component-icons/icon_card.svg'
 import TextAccordionIcon from '../../../../../public/assets/icons/component-icons/text_accordion.svg'
 import ImageAccordionIcon from '../../../../../public/assets/icons/component-icons/image_accordion.svg'
+import ImageComponentIcon from '../../../../../public/assets/icons/component-icons/image_component.svg'
 import { useSelector, useDispatch } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
@@ -89,7 +90,8 @@ const ICON_LIST = [
   'Carousel',
   'Iframe',
   'TitleBar',
-  'Table'
+  'Table',
+  'Image'
 ]
 
 export function GetIcon (props) {
@@ -175,9 +177,11 @@ export function GetIcon (props) {
     case 'Iframe':
       return <IframeIcon className={className} />
     case 'TitleBar':
-      return <TitleBarIcon classeName={className} />
+      return <TitleBarIcon className={className} />
     case 'Table':
-      return <TableIcon classeName={className} />
+      return <TableIcon className={className} />
+    case 'Image':
+      return <ImageComponentIcon className={className} />
     default:
       return null
   }

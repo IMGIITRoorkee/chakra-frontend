@@ -2,8 +2,11 @@ import * as React from 'react'
 import useStyles from '../CMSComponent.module.css'
 import {
   TextEditField,
-  FormHeader
+  FormHeader,
+  DropdownWithCaptionField
 } from '../editFormFields'
+
+import { degreeChoices } from './utils/degreeChoices'
 
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -33,8 +36,16 @@ export function AlumniListEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Alumni List' description='Add branch and year of passing, and we will generate the alumni list according to ChannelI data' />
+        <FormHeader title='Alumni List' description='Add degree, branch and year of passing, and we will generate the alumni list according to ChannelI data' />
       </div>
+      <DropdownWithCaptionField
+        fieldName='Select degree'
+        menu={degreeChoices}
+        name='degree'
+        label='degree'
+        onChange={onChange}
+        value={data.degree}
+      />
       <TextEditField
         fieldName='Branch'
         size='small'

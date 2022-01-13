@@ -6,6 +6,8 @@ import {
   FormHeader
 } from '../editFormFields'
 
+import { degreeChoices } from './utils/degreeChoices'
+
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
@@ -42,8 +44,16 @@ export function StudentListEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Student List' description='Add branch and year, and we will generate the student list according to ChannelI data' />
+        <FormHeader title='Student List' description='Add degree, branch and year, and we will generate the student list according to ChannelI data' />
       </div>
+      <DropdownWithCaptionField
+        fieldName='Select degree'
+        menu={degreeChoices}
+        name='degree'
+        label='degree'
+        onChange={onChange}
+        value={data.degree}
+      />
       <TextEditField
         fieldName='Branch'
         size='small'

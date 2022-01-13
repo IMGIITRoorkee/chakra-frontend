@@ -1012,6 +1012,7 @@ export const components = {
           label: 'AlumniList',
           innerText: '',
           children: [],
+          degree: '',
           branch: '',
           pass_year: ''
         }
@@ -1021,6 +1022,7 @@ export const components = {
           label: 'StudentList',
           innerText: '',
           children: [],
+          degree: '',
           branch: '',
           year: ''
         }
@@ -1030,8 +1032,7 @@ export const components = {
           label: 'NoticeList',
           innerText: '',
           children: [],
-          authority: '',
-          notice_name: ''
+          banner_name: ''
         }
       }
     }

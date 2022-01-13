@@ -33,23 +33,14 @@ export function NoticeListEditForm (props) {
   return (
     <>
       <div className={classes.typeSelectHeader}>
-        <FormHeader title='Notice List' description='Add authority and name, and we will generate the notice list according to ChannelI data' />
+        <FormHeader title='Notice List' description='Add banner name, and we will generate the notice list according to ChannelI data' />
       </div>
       <TextEditField
-        fieldName='Authority'
+        fieldName='Banner name'
         size='small'
         rows={1}
-        name='authority'
-        value={data.authority}
-        onChange={onChange}
-        maxLength={100}
-      />
-      <TextEditField
-        fieldName='name'
-        size='small'
-        rows={1}
-        name='notice_name'
-        value={data.notice_name}
+        name='banner_name'
+        value={data.banner_name}
         onChange={onChange}
         maxLength={5}
       />

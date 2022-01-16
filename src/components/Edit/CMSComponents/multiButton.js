@@ -43,15 +43,15 @@ export function MultiButtonEditForm (props) {
       </div>
       <LinkEditField
         linkTitle='First Link'
-        innerText={data.children[0].innerText}
-        link={data.children[0].link}
+        innerText={data.children[0] ? data.children[0].innerText : ''}
+        link={data.children[0] ? data.children[0].link : '#'}
         onChange={onChangeFirstLink}
         maxLength={20}
       />
       <LinkEditField
         linkTitle='Second Link'
-        innerText={data.children[1].innerText}
-        link={data.children[1].link}
+        innerText={data.children[1] ? data.children[1].innerText : ''}
+        link={data.children[1] ? data.children[1].link : '#'}
         onChange={onChangeSecondLink}
         maxLength={20}
       />

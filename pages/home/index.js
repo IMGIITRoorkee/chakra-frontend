@@ -223,8 +223,11 @@ export default function Home () {
 
   return loginStore.loggedIn === true ? (
     <SidebarLayout>
-      {nodeData.activeSpecialNode === 'User Permission Management' ? (
-        <UserPermissionManagement />
+      {nodeData.activeSpecialNode === 'Grant Permission' ||
+      nodeData.activeSpecialNode === 'Manage Permission' ? (
+        <UserPermissionManagement
+          activeSpecialNode={nodeData.activeSpecialNode}
+        />
       ) : (
         <Box className={classes.homeContainer}>
           <Box className={classes.headerFlex}>

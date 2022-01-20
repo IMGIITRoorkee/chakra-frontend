@@ -1,7 +1,7 @@
 const proxy = process.env.PROXY
 
 module.exports = {
-  reactStrictMode: false,
+  reactStrictMode: true,
   webpack: (config, options) => {
     config.module.rules.push({
       test: /\.svg$/,
@@ -10,11 +10,12 @@ module.exports = {
 
     return config
   },
-  async rewrites () {
+  async redirects () {
     return [
       {
         source: '/api/:path*/',
-        destination: `http://${proxy}/:path*/` // Proxy to Backend
+        destination: `http://localhost:${proxy}/:path*/`, // Proxy to Backend,
+	permanent: false
       }
     ]
   },

@@ -18,7 +18,7 @@ function Footer () {
   return (
     <Box fullwidth='true' className={classes.footerContainer}>
       <Box className={classes.footerItem}>
-        <Box className={classes.footerItemItem} onClick={openGuide}>
+        <Box className={classes.footerItemItem} onClick={openGuide} style={{ cursor: 'pointer' }}>
           <GuideIcon width={20} height={20} />
           <Typography variant='h6' component='p' className={classes.typography}>
             Guide

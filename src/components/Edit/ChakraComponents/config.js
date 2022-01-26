@@ -1005,7 +1005,7 @@ export const components = {
           children: [],
           degree: '',
           branch: '',
-          pass_year: ''
+          year: ''
         }
       },
       StudentList: {
@@ -1023,7 +1023,7 @@ export const components = {
           label: 'NoticeList',
           innerText: '',
           children: [],
-          banner_name: ''
+          'banner-name': ''
         }
       }
     }

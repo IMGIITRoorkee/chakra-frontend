@@ -189,21 +189,6 @@ export default function ComponentTree(props) {
     ) {
       return prevParent.id === nextParent.id
     }
-    if (
-      prevParent !== null &&
-      prevParent.label === 'Content' &&
-      nextParent !== null
-    ) {
-      return prevParent.id === nextParent.id
-    }
-    if (
-      nextParent !== null &&
-      nextParent.label === 'Content' &&
-      prevParent !== null &&
-      nextParent.children.length > 1 //as when we drop into empty content instantaneous length is 1
-    ) {
-      return prevParent.id === nextParent.id
-    }
     if (nextParent === null) {
       if (prevParent === null && nextTreeIndex !== 0) {
         return true

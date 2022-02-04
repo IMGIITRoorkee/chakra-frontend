@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { Box, TextField, Typography, Snackbar } from '@material-ui/core'
-import {useStyles} from '../index.module.css'
+import { useStyles } from '../index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
 import { updateManagePageJson } from '../../../../redux/actions/Manage'
 import { StyledButton } from '../../../../styles/button.module.css'
-import MuiAlert from '@material-ui/lab/Alert'
+import { useToast } from '../../../hooks/toastProvider'
 
 const PageSEO = ({ pid }) => {
   const classes = useStyles()
+  const { generateToast } = useToast()
+
   const pageJson = useSelector(state => state.manage.pageJson)
   const [data, setData] = useState({ title: '', description: '', search: '' })
   const dispatch = useDispatch()
@@ -46,51 +48,18 @@ const PageSEO = ({ pid }) => {
 
   const [updateLoading, setUpdateLoading] = useState(false)
   const [updateState, setUpdateState] = useState(UPDATE_SUCCESS)
-  const [showToast, setShowToast] = useState(false)
 
-  const vertical = 'top'
-  const horizontal = 'center'
-
-  function Alert(props) {
-    switch (updateState) {
-      case UPDATE_SUCCESS:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='success'
-            elevation={6}
-            variant='filled'
-          >
-            Updated Page successfully
-          </MuiAlert>
-        )
-      case DRAFT_NOT_FOUND:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='warning'
-            elevation={6}
-            variant='filled'
-          >
-            Please edit and save something to Update the page
-          </MuiAlert>
-        )
-      default:
-        return (
-          <MuiAlert
-            onClose={handleClose}
-            severity='error'
-            elevation={6}
-            variant='filled'
-          >
-            Update Page failed
-          </MuiAlert>
-        )
+  const showToast = status => {
+    if (status === UPDATE_SUCCESS) {
+      generateToast('success', 'Updated Page successfully')
+    } else if (status === DRAFT_NOT_FOUND) {
+      generateToast(
+        'warning',
+        'Please edit and save something to Update the page'
+      )
+    } else {
+      generateToast('error', 'Update Page failed')
     }
-  }
-
-  const handleClose = () => {
-    setShowToast(false)
   }
 
   const handleSubmit = () => {
@@ -127,7 +96,7 @@ const PageSEO = ({ pid }) => {
       updateManagePageJson(pid, pageJson, status => {
         setUpdateState(status)
         setUpdateLoading(false)
-        setShowToast(true)
+        showToast(status)
       })
     )
   }
@@ -194,14 +163,6 @@ const PageSEO = ({ pid }) => {
           >
             Update
           </StyledButton>
-          <Snackbar
-            anchorOrigin={{ vertical, horizontal }}
-            open={showToast}
-            autoHideDuration={3000}
-            onClose={handleClose}
-          >
-            <Alert onClose={handleClose} />
-          </Snackbar>
         </Box>
       </Box>
     </Box>

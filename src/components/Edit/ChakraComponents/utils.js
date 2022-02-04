@@ -186,14 +186,24 @@ export const addNewSection = (componentJson, completeJsonData) => {
   return completeJsonData
 }
 
-export const save = (dispatch, pageId, activeComponentId, data, pageJson) => {
+export const save = (
+  dispatch,
+  pageId,
+  activeComponentId,
+  data,
+  pageJson,
+  generateToast
+) => {
   dispatch(
     setPageJson(
       pageId,
       setComponentJSON(activeComponentId, data, pageJson),
       status => {
         if (status !== 200) {
+          generateToast('error', 'Error setting page')
           console.log('Error setting page JSON')
+        } else {
+          generateToast('success', 'Saved Successfully')
         }
       }
     )
@@ -205,7 +215,8 @@ export const saveAndAdd = (
   pageId,
   activeComponentId,
   data,
-  pageJson
+  pageJson,
+  generateToast
 ) => {
   let newJson = setComponentJSON(activeComponentId, data, pageJson)
   const newDesc = data
@@ -213,13 +224,16 @@ export const saveAndAdd = (
   dispatch(
     setPageJson(pageId, newJson, status => {
       if (status !== 200) {
+        generateToast('error', 'Error setting page')
         console.log('Error setting page JSON')
+      } else {
+        generateToast('success', 'Saved Successfully')
       }
     })
   )
 }
 
-export async function getImages(pageId, callback) {
+export async function getImages (pageId, callback) {
   try {
     const res = await apiClient.get(
       `/api/generator/image?xml_page_pk=${pageId.toString()}`

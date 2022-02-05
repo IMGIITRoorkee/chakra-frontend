@@ -13,11 +13,13 @@ const ToastProvider = ({ children }) => {
   const [showToast, setShowToast] = useState(false)
   const [type, setType] = useState('')
   const [message, setMessage] = useState('')
+  const [timeout, setTimeout] = useState(3000)
 
-  const generateToast = (type, message) => {
+  const generateToast = (type, message, timeout = 3000) => {
     setShowToast(true)
     setType(type)
     setMessage(message)
+    setTimeout(timeout)
   }
 
   return (
@@ -26,7 +28,7 @@ const ToastProvider = ({ children }) => {
         <Snackbar
           anchorOrigin={{ vertical, horizontal }}
           open={showToast}
-          autoHideDuration={3000}
+          autoHideDuration={timeout}
           onClose={() => setShowToast(false)}
         >
           <MuiAlert

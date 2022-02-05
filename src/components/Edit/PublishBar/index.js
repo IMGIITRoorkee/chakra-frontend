@@ -22,15 +22,18 @@ export default function PublishBar (props) {
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
 
   const showToast = status => {
-    if (status === PUBLISH_SUCCESS) {
-      generateToast('success', 'Published Page successfully')
-    } else if (status === DRAFT_NOT_FOUND) {
-      generateToast(
-        'warning',
-        'Please edit and save something to Publish the page'
-      )
-    } else {
-      generateToast('error', 'Publish Page failed')
+    switch (status) {
+      case PUBLISH_SUCCESS:
+        generateToast('success', 'Published Page successfully')
+        break
+      case DRAFT_NOT_FOUND:
+        generateToast(
+          'warning',
+          'Please edit and save something to Publish the page'
+        )
+      default:
+        generateToast('error', 'Publish Page failed')
+        break
     }
   }
 

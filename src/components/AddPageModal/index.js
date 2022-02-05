@@ -90,12 +90,17 @@ export default function AddPageModal () {
   }
 
   const showToast = res => {
-    if (res.status === CREATE_SUCCESS) {
-      generateToast('success', 'Created Page successfully')
-    } else if (res.data.msg === '' || res.data.msg === undefined) {
-      generateToast('error', 'Create Page failed')
-    } else {
-      generateToast('error', res.data.msg)
+    switch (res.status) {
+      case CREATE_SUCCESS:
+        generateToast('success', 'Created Page successfully')
+        break
+      default:
+        if (res.data.msg === '' || res.data.msg === undefined) {
+          generateToast('error', 'Create Page failed')
+        } else {
+          generateToast('error', res.data.msg)
+        }
+        break
     }
   }
 

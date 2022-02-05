@@ -88,6 +88,7 @@ function PermissionsTable (props) {
                 </Grid>
                 <Grid item xs={1}>
                   <DeleteIcon
+                    style={{ cursor: 'pointer' }}
                     onClick={e => {
                       props.onDelete(permission.id)
                     }}
@@ -136,9 +137,11 @@ export default function ManagePermissionForm () {
             getPermission(data, res => {
               if (res.status === 200) {
                 setPermissionData(res.data)
+                generateToast('success', 'Permission Deleted')
                 setDisabled(false)
                 handleReset()
               } else {
+                generateToast('error', 'Unable to delete Permission')
                 setPermissionListStatus(res.status)
                 showToast(res.status)
               }
@@ -150,8 +153,12 @@ export default function ManagePermissionForm () {
   }
 
   const showToast = status => {
-    if (status !== GRANT_SUCCESS) {
-      generateToast('error', 'Something went wrong!')
+    switch (status) {
+      case GRANT_SUCCESS:
+        break
+      default:
+        generateToast('error', 'Something went wrong!')
+        break
     }
   }
 

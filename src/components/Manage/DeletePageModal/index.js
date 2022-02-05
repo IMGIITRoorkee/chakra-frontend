@@ -25,10 +25,13 @@ export default function DeletePageModal (props) {
   const [deleteState, setDeleteState] = React.useState(DELETE_SUCCESS)
 
   const showToast = status => {
-    if (status === DELETE_SUCCESS) {
-      generateToast('success', 'Deleted Page successfully')
-    } else {
-      generateToast('error', 'Delete Page failed')
+    switch (status) {
+      case DELETE_SUCCESS:
+        generateToast('success', 'Deleted Page successfully')
+        break
+      default:
+        generateToast('error', 'Delete Page failed')
+        break
     }
   }
 

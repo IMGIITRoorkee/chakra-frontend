@@ -311,10 +311,13 @@ function UserPermissionManagement ({ activeSpecialNode }) {
   }
 
   const showToast = status => {
-    if (status === GRANT_SUCCESS) {
-      generateToast('success', 'Permission Granted Successfully')
-    } else {
-      generateToast('error', 'Permission Grant Failed')
+    switch (status) {
+      case GRANT_SUCCESS:
+        generateToast('success', 'Permission Granted Successfully')
+        break
+      default:
+        generateToast('error', 'Permission Grant Failed')
+        break
     }
   }
 

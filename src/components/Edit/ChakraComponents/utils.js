@@ -2,6 +2,8 @@ import { setPageJson } from '../../../../redux/actions/Edit'
 import { apiClient } from '../../../utils/apiClient'
 import { components } from './config'
 
+const SUCCESS = 200
+
 // Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
   let component
@@ -199,11 +201,13 @@ export const save = (
       pageId,
       setComponentJSON(activeComponentId, data, pageJson),
       status => {
-        if (status !== 200) {
-          generateToast('error', 'Error setting page')
-          console.log('Error setting page JSON')
-        } else {
-          generateToast('success', 'Saved Successfully')
+        switch (status) {
+          case SUCCESS:
+            generateToast('success', 'Saved Successfully', 1000)
+            break
+          default:
+            generateToast('error', 'Error setting page', 1000)
+            break
         }
       }
     )
@@ -223,11 +227,13 @@ export const saveAndAdd = (
   newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
   dispatch(
     setPageJson(pageId, newJson, status => {
-      if (status !== 200) {
-        generateToast('error', 'Error setting page')
-        console.log('Error setting page JSON')
-      } else {
-        generateToast('success', 'Saved Successfully')
+      switch (status) {
+        case SUCCESS:
+          generateToast('success', 'Saved Successfully', 1000)
+          break
+        default:
+          generateToast('error', 'Error setting page', 1000)
+          break
       }
     })
   )

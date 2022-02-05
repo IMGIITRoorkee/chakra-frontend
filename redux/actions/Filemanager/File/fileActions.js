@@ -43,13 +43,7 @@ export const getAllRootFilesRequest = () => dispatch => {
     })
 }
 
-export const renameFile = (
-  id,
-  data,
-  callback = () => {
-    return
-  }
-) => {
+export const renameFile = (id, data, callback) => {
   const url = `${FILE_APIS.fileItem}/${id}${FILE_APIS.renameFile}`
   return (dispatch, getState) => {
     dispatch(apiDispatch(UPDATE_FILE_PENDING, true))
@@ -79,12 +73,12 @@ export const renameFile = (
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(UPDATE_FILE_PENDING, false))
-        // toast.error('error occured in updating the requested file ')
+        callback('error')
       })
   }
 }
 
-export const deleteFile = (id, callback = () => {}) => {
+export const deleteFile = (id, callback) => {
   const url = `${FILE_APIS.fileItem}/${id}/`
   return (dispatch, getState) => {
     dispatch(apiDispatch(DELETE_FILE_PENDING, true))
@@ -99,12 +93,12 @@ export const deleteFile = (id, callback = () => {}) => {
         oldCurrentFolder.files = newfiles
         dispatch(setCurrentFolder(oldCurrentFolder))
         dispatch(apiDispatch(GET_ALL_FILES, newfiles))
-        callback(id)
+        // callback(id)
       })
       .catch(error => {
         dispatch(apiError(error))
         dispatch(apiDispatch(DELETE_FILE_PENDING, false))
-        // toast.error('error occured in deleting the request file ')
+        callback('error')
       })
   }
 }

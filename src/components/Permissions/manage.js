@@ -124,7 +124,6 @@ export default function ManagePermissionForm () {
   const handleDelete = id => {
     dispatch(
       deletePermission(id, res => {
-        console.log(res)
         if (res.status === 200) {
           const data = {}
           if (role === 'Node Maintainer') data.role = 'nod'
@@ -135,15 +134,18 @@ export default function ManagePermissionForm () {
           } else data.pk = selectedFolder
           dispatch(
             getPermission(data, res => {
-              if (res.status === 200) {
-                setPermissionData(res.data)
-                generateToast('success', 'Permission Deleted')
-                setDisabled(false)
-                handleReset()
-              } else {
-                generateToast('error', 'Unable to delete Permission')
-                setPermissionListStatus(res.status)
-                showToast(res.status)
+              switch (res.status) {
+                case GRANT_SUCCESS:
+                  setPermissionData(res.data)
+                  generateToast('success', 'Permission Deleted')
+                  setDisabled(false)
+                  handleReset()
+                  break
+                default:
+                  generateToast('error', 'Unable to delete Permission')
+                  setPermissionListStatus(res.status)
+                  showToast(res.status)
+                  break
               }
             })
           )

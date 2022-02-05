@@ -93,7 +93,7 @@ export const deleteFile = (id, callback) => {
         oldCurrentFolder.files = newfiles
         dispatch(setCurrentFolder(oldCurrentFolder))
         dispatch(apiDispatch(GET_ALL_FILES, newfiles))
-        // callback(id)
+        callback(id)
       })
       .catch(error => {
         dispatch(apiError(error))

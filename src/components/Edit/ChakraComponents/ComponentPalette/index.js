@@ -97,7 +97,8 @@ const ICON_LIST = [
   'Iframe',
   'TitleBar',
   'Table',
-  'Image'
+  'Image',
+  'Gallery'
 ]
 
 export function GetIcon (props) {
@@ -198,6 +199,8 @@ export function GetIcon (props) {
       return <TableIcon className={className} />
     case 'Image':
       return <ImageComponentIcon className={className} />
+    case 'Gallery':
+      return <GalleryIcon className={className} />
     default:
       return null
   }

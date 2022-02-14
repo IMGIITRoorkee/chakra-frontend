@@ -76,6 +76,18 @@ const ItemDetailsModal = ({ showModal, close }) => {
                   </StyledTypographyPewterBlue>
                 </TableCell>
               </TableRow>
+              {activeItem && activeItem.obj.link && (
+                <TableRow>
+                  <TableCell>
+                    <StyledTypographyIndigo>Link</StyledTypographyIndigo>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypographyPewterBlue>
+                      {activeItem ? activeItem.obj.link : ''}
+                    </StyledTypographyPewterBlue>
+                  </TableCell>
+                </TableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>

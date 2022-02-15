@@ -171,7 +171,7 @@ export default function ManagePermissionForm() {
       })
     )
   }, [])
-  React.useEffect(() => {}, [permissionData])
+  React.useEffect(() => { }, [permissionData])
 
   const handleReset = event => {
     setSelectedPage('')

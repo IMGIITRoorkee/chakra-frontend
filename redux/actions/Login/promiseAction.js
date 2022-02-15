@@ -1,6 +1,5 @@
 import getUser from '../../../src/utils/getUser'
-import LoginActionCreator from './loginUserAction'
-import { PROMISE } from '../../types'
+import { PROMISE, CHECK_LOGIN } from '../../types'
 
 const PromiseAction = code => {
   return dispatch => {
@@ -9,7 +8,10 @@ const PromiseAction = code => {
       payload: getUser(code)
     })
     response.payload.then(data => {
-      dispatch(LoginActionCreator(data))
+      dispatch({
+        type: CHECK_LOGIN,
+        payload: data
+      })
     })
   }
 }

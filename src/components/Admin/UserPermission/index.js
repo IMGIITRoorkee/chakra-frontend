@@ -277,8 +277,8 @@ function UserPermissionManagement({ activeSpecialNode }) {
         pk:
           selectedNodes.length > 0
             ? selectedNodes.map(node => {
-                return node.id
-              })
+              return node.id
+            })
             : [specialNode.id]
       }
     } else if (grantRole === CHAKRA_ROLES.PAGE_MAINTAINER) {

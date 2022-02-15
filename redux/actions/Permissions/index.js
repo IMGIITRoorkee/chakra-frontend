@@ -26,7 +26,6 @@ export const getJoshFolders = (callback) => {
 export const createPermission = (data, callback) => {
     return async dispatch => {
         try {
-            console.log(data)
             const res = await apiClient.post(createPermissionAPIUrl(), data)
             callback(res)
         } catch (err) {

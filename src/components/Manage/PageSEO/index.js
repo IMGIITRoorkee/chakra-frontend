@@ -44,7 +44,7 @@ const PageSEO = ({ pid }) => {
     })
   }, [pageJson])
 
-  useEffect(() => {}, [data])
+  useEffect(() => { }, [data])
 
   const handleChange = name => e => {
     const value = e.target.value

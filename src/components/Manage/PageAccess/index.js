@@ -1,9 +1,11 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
+
 import { Box, Grid, Typography } from '@material-ui/core'
 import { colors } from '../../../../styles/colors.module.css'
-import {useStyles} from '../index.module.css'
+import { useStyles } from '../index.module.css'
+
 import { getModifiedDate } from '../../../utils/format_date'
-import { useSelector } from 'react-redux'
 
 const PageAccess = () => {
   const classes = useStyles()

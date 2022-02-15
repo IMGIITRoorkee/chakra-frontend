@@ -1,4 +1,6 @@
 import * as React from 'react'
+import Router, { useRouter } from 'next/router'
+import { useSelector, useDispatch } from 'react-redux'
 import {
   AppBar,
   Toolbar,
@@ -6,36 +8,30 @@ import {
   Avatar,
   ListItemIcon,
   ListItemText,
-  IconButton
+  IconButton,
+  Menu,
+  MenuItem,
+  Divider
 } from '@material-ui/core'
-import DefaultImage from '../../../../public/assets/logo.svg'
 import ExitToAppIcon from '@material-ui/icons/ExitToApp'
-import Menu from '@material-ui/core/Menu'
-import MenuItem from '@material-ui/core/MenuItem'
-import Divider from '@material-ui/core/Divider'
+
 import useStyles from './navbar.module.css.js'
-import { useSelector, useDispatch, shallowEqual } from 'react-redux'
-import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
-import Router, { useRouter } from 'next/router'
 import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 
-function Navbar () {
+import LogoutApiAction from '../../../../redux/actions/Login/logoutApiAction'
+
+import DefaultImage from '../../../../public/assets/logo.svg'
+import { CHAKRA_UI_LIBRARY_URL } from '../../../../urls.js'
+
+function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const open = Boolean(anchorEl)
-  const { loggedIn, user, login } = useSelector(
-    state => ({
-      loggedIn: state.login.loggedIn,
-      user: state.login.user,
-      login: state.login
-    }),
-    shallowEqual
-  )
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
 
-  React.useEffect(() => {}, [loginStore])
+  React.useEffect(() => { }, [loginStore])
 
   const dispatch = useDispatch()
   const handleClick = event => {
@@ -50,7 +46,7 @@ function Navbar () {
   }
   const openLibrary = () => {
     window.open(
-      'https://channeli.in/media/Component_CMS_UI_library.pdf',
+      CHAKRA_UI_LIBRARY_URL,
       '_blank'
     )
   }

@@ -1,20 +1,25 @@
 /* eslint-disable no-unused-vars */
 /* eslint-disable react/prop-types */
-import { Dialog, DialogActions, DialogContent, Box } from '@material-ui/core'
+
 import React, { useEffect, useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
-import UploadIcon from '../../../../public/assets/icons/upload.svg'
-import { StyledButton } from '../../../../styles/button.module.css'
-import useStyles from './upload.module.css'
-import AttachFileIcon from '@material-ui/icons/AttachFile'
-import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+
+import { Dialog, DialogActions, DialogContent, Box } from '@material-ui/core'
+
 import CloseIcon from '@material-ui/icons/Close'
 import IconButton from '@material-ui/core/IconButton'
+import AttachFileIcon from '@material-ui/icons/AttachFile'
+
+import { StyledButton } from '../../../../styles/button.module.css'
+import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import { colors } from '../../../../styles/colors.module.css'
+import useStyles from './upload.module.css'
+
+import UploadIcon from '../../../../public/assets/icons/upload.svg'
 
 function UploadFilesModal({
   files = [],
-  setFiles = () => {},
+  setFiles = () => { },
   isMultiple = false,
   acceptedFiles,
   handleUpload,

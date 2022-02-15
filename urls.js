@@ -169,3 +169,8 @@ export const USER_APIS = {
   login: 'cms_auth/oauth_redirect',
   logout: 'cms_auth/logout'
 }
+
+// Constant Chakra Urls
+export const OAUTH_URL = `https://stage.channeli.in/oauth/authorise?client_id=${process.env.NEXT_PUBLIC_CLIENT_ID}&redirect_uri=${process.env.NEXT_PUBLIC_OAUTH_REDIRECT_URI}`
+export const CHAKRA_GUIDE_URL = 'https://channeli.in/media/chakra_guide.pdf'
+export const CHAKRA_UI_LIBRARY_URL = 'https://channeli.in/media/Component_CMS_UI_library.pdf'

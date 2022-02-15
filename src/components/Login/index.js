@@ -1,17 +1,19 @@
 import React from 'react'
 import Button from '@material-ui/core/Button'
-import { CLIENT_ID, REDIRECT_URI } from '../../utils/auth_cred'
-import ManOnStandIcon from '../../../public/assets/ManOnStand.svg'
-import ImgIcon from '../../../public/assets/imgLogo.svg'
-import useStyles from './index.module.css'
+
 import Typography from '@material-ui/core/Typography'
+import useStyles from './index.module.css'
 import Footer from '../../components/common/Footer'
 import Navbar from '../../components/common/Navbar'
 
-function Login () {
+import ImgIcon from '../../../public/assets/imgLogo.svg'
+import ManOnStandIcon from '../../../public/assets/ManOnStand.svg'
+import { OAUTH_URL } from '../../../urls'
+
+function Login() {
   const classes = useStyles()
   const redirect = () => {
-    window.location.href = `https://stage.channeli.in/oauth/authorise?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}`
+    window.location.href = `${OAUTH_URL}`
   }
   return (
     <div>

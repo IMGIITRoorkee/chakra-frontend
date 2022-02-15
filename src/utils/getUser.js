@@ -1,8 +1,7 @@
 import { apiClient } from './apiClient'
 import { getOauthAPIUrl, getWhoAmIAPIUrl } from '../../urls'
-import { CodeOutlined } from '@material-ui/icons'
 
-async function getUser (code) {
+async function getUser(code) {
   let log = false
   let user = null
   if (code !== undefined && code !== null) {

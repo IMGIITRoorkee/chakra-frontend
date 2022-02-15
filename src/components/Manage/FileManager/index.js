@@ -1,15 +1,19 @@
 import React, { useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import { Box, Grid, Typography } from '@material-ui/core'
 import { colors } from '../../../../styles/colors.module.css'
-import DeleteIcon from '../../../../public/assets/icons/delete.svg'
-import AddImageIcon from '../../../../public/assets/icons/addImage.svg'
-import {useStyles} from '../index.module.css'
-import { useDispatch, useSelector } from 'react-redux'
+import { useStyles } from '../index.module.css'
+
+
 import {
   deletePageFile,
   createPageFile
 } from '../../../../redux/actions/Manage'
 import UploadFilesModal from '../Upload'
+
+import DeleteIcon from '../../../../public/assets/icons/delete.svg'
+import AddImageIcon from '../../../../public/assets/icons/addImage.svg'
 
 const FileManager = ({ pid }) => {
   const classes = useStyles()

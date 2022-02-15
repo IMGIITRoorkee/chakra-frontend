@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import { Box, TextField, Typography, Snackbar } from '@material-ui/core'
 import { useStyles } from '../index.module.css'
-import { useDispatch, useSelector } from 'react-redux'
-import { updateManagePageJson } from '../../../../redux/actions/Manage'
 import { StyledButton } from '../../../../styles/button.module.css'
+
+import { updateManagePageJson } from '../../../../redux/actions/Manage'
 import { useToast } from '../../../hooks/toastProvider'
 
 const PageSEO = ({ pid }) => {
@@ -14,6 +16,12 @@ const PageSEO = ({ pid }) => {
   const [data, setData] = useState({ title: '', description: '', search: '' })
   const dispatch = useDispatch()
 
+  const getJson = (children) => {
+    const titleJson = children.find(child => child.name === 'title')
+    const descriptionJson = children.find(child => child.name === 'description')
+    const searchJson = children.find(child => child.name === 'keywords')
+    return [titleJson, descriptionJson, searchJson]
+  }
   useEffect(() => {
     let newTitle = ''
     let newDescription = ''
@@ -23,9 +31,7 @@ const PageSEO = ({ pid }) => {
     const head = pageJson.children.find(child => child.label === 'Head')
     if (head === undefined) return
     const children = head.children
-    const titleJson = children.find(child => child.name === 'title')
-    const descriptionJson = children.find(child => child.name === 'description')
-    const searchJson = children.find(child => child.name === 'keywords')
+    let [titleJson, descriptionJson, searchJson] = getJson(children)
     if (titleJson) newTitle = titleJson.content
     if (descriptionJson) newDescription = descriptionJson.content
     if (searchJson) newSearch = searchJson.content
@@ -36,7 +42,7 @@ const PageSEO = ({ pid }) => {
     })
   }, [pageJson])
 
-  useEffect(() => {}, [data])
+  useEffect(() => { }, [data])
 
   const handleChange = name => e => {
     const value = e.target.value
@@ -47,7 +53,6 @@ const PageSEO = ({ pid }) => {
   const DRAFT_NOT_FOUND = 404
 
   const [updateLoading, setUpdateLoading] = useState(false)
-  const [updateState, setUpdateState] = useState(UPDATE_SUCCESS)
 
   const showToast = status => {
     switch (status) {
@@ -70,18 +75,20 @@ const PageSEO = ({ pid }) => {
     if (Object.keys(pageJson).length === 0) return
 
     const head = pageJson.children.find(child => child.label === 'Head')
-    if (head === undefined) return
+    const body = pageJson.children.find(child => child.label === 'Body')
+
+    if (head === undefined || body === undefined) return
+
     const children = head.children
-    const titleJson = children.find(child => child.name === 'title')
-    const descriptionJson = children.find(child => child.name === 'description')
-    const searchJson = children.find(child => child.name === 'keywords')
+    let [titleJson, descriptionJson, searchJson] = getJson(children)
+
     titleJson.content = data.title
     descriptionJson.content = data.description
     searchJson.content = data.search
+
     head.children = [titleJson, descriptionJson, searchJson]
     pageJson.children[0] = head
-    const body = pageJson.children.find(child => child.label === 'Body')
-    if (body === undefined) return
+
     if (body.children[0]) {
       const titleBox = body.children[2].children[0]
       if (titleBox && titleBox.label === 'TitleBox') {
@@ -98,7 +105,6 @@ const PageSEO = ({ pid }) => {
 
     dispatch(
       updateManagePageJson(pid, pageJson, status => {
-        setUpdateState(status)
         setUpdateLoading(false)
         showToast(status)
       })

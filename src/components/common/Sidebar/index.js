@@ -1,20 +1,21 @@
+import React from 'react'
+import { useRouter } from 'next/router'
+import { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 import List from '@material-ui/core/List'
 import ListItem from '@material-ui/core/ListItem'
 import ListItemText from '@material-ui/core/ListItemText'
 import Divider from '@material-ui/core/Divider'
-import React from 'react'
 import sideStyles from './Sidebar.module.css'
-import { useSelector, useDispatch } from 'react-redux'
 import clsx from 'clsx'
-import { useEffect, useState } from 'react'
+
 import {
   getRootNodes,
   setActiveNode,
   setNodeData
 } from '../../../../redux/actions/Home'
-import { useRouter } from 'next/router'
 
-function Sidebar () {
+function Sidebar() {
   const classes = sideStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
@@ -28,7 +29,6 @@ function Sidebar () {
     if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
       dispatch(
         getRootNodes(status => {
-          // console.log(status)
         })
       )
     } else if (homeStore.rootNodes !== {}) {
@@ -40,7 +40,7 @@ function Sidebar () {
     <div className={classes.sideList}>
       <List>
         {loginStore.user && loginStore.user.is_chakra_admin && (
-          <>
+          <React.Fragment>
             <ListItem
               key={folders.length + 1}
               button
@@ -84,10 +84,10 @@ function Sidebar () {
               />
             </ListItem>
             <Divider style={{ margin: '10px 0px' }} />
-          </>
+          </React.Fragment>
         )}
         {loginStore.user && loginStore.user.is_josh_user && (
-          <>
+          <React.Fragment>
             <ListItem
               key={folders.length + 3}
               button
@@ -110,10 +110,10 @@ function Sidebar () {
               />
             </ListItem>
             <Divider style={{ margin: '10px 0px' }} />
-          </>
+          </React.Fragment>
         )}
         {loginStore.user && (
-          <>
+          <React.Fragment>
             <ListItem
               key={folders.length + 5}
               button
@@ -136,7 +136,7 @@ function Sidebar () {
               />
             </ListItem>
             <Divider style={{ margin: '10px 0px' }} />
-          </>
+          </React.Fragment>
         )}
         {folders.map((opt, index) => {
           return (
@@ -153,7 +153,7 @@ function Sidebar () {
                 dispatch(
                   setActiveNode(opt.id, status => {
                     if (status === 200) {
-                      dispatch(setNodeData(opt.id, () => {}))
+                      dispatch(setNodeData(opt.id, () => { }))
                     }
                   })
                 )

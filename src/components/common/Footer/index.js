@@ -1,17 +1,21 @@
 import React from 'react'
-import useStyles from './Footer.module.css'
+import clsx from 'clsx'
+
+import Box from '@material-ui/core/Box'
 import Typography from '@material-ui/core/Typography'
+import useStyles from './Footer.module.css'
+
+
 import GuideIcon from '../../../../public/assets/icons/guide.svg'
 import HeartIcon from '../../../../public/assets/icons/heart.svg'
 import SiteMapIcon from '../../../../public/assets/icons/sitemap.svg'
 import WebsiteIcon from '../../../../public/assets/icons/website.svg'
-import Box from '@material-ui/core/Box'
-import clsx from 'clsx'
+import { CHAKRA_GUIDE_URL } from '../../../../urls'
 
-function Footer () {
+function Footer() {
   const classes = useStyles()
   const openGuide = () => {
-    window.open('https://channeli.in/media/chakra_guide.pdf', '_blank')
+    window.open(CHAKRA_GUIDE_URL, '_blank')
   }
 
   return (

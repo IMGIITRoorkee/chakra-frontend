@@ -10,7 +10,6 @@ import {
   Tab,
   Tabs,
   TextField,
-  Snackbar
 } from '@material-ui/core'
 import React, { useEffect, useState } from 'react'
 import useStyles from './index.module.css'
@@ -39,12 +38,10 @@ import { getUserSearchAPIUrl } from '../../../../urls'
 import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
 import ViewPermission from './viewPermission'
 import { useToast } from '../../../hooks/toastProvider'
+import { CHAKRA_ROLES, GRANT_SUCCESS_201 } from '../../../constants'
 
-const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
-const GRANT_SUCCESS = 201
-
-function UserPermissionManagement ({ activeSpecialNode }) {
+function UserPermissionManagement({ activeSpecialNode }) {
   const classes = useStyles()
   const { generateToast } = useToast()
 
@@ -70,7 +67,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
   const [selectedFolder, setSelectedFolder] = useState({})
 
   // Grant Request states
-  const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
+  const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS_201)
   const [grantLoading, setGrantLoading] = useState(false)
 
   // Manage Permission
@@ -173,7 +170,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
       if (nodeData.parentNodes) {
         let parentNode = nodeData.parentNodes
         if (
-          grantRole === 'Page Maintainer' ||
+          grantRole === CHAKRA_ROLES.PAGE_MAINTAINER ||
           activeSpecialNode === 'Manage Permission'
         )
           parentNode = [...parentNode, specialNode]
@@ -223,14 +220,14 @@ function UserPermissionManagement ({ activeSpecialNode }) {
     ) {
       return true
     } else {
-      if (grantRole === 'Josh User') {
+      if (grantRole === CHAKRA_ROLES.JOSH_USER) {
         if (selectedFolder === {} || selectedFolder.id === undefined)
           return true
       } else {
         if (specialNode === {} || specialNode === '') {
           return true
         } else {
-          if (grantRole === 'Page Maintainer') {
+          if (grantRole === CHAKRA_ROLES.PAGE_MAINTAINER) {
             if (selectedPages === undefined || selectedPages.length === 0)
               return true
           }
@@ -270,21 +267,21 @@ function UserPermissionManagement ({ activeSpecialNode }) {
       grantRole === ''
     )
       return
-    if (grantRole === 'Node Maintainer') {
+    if (grantRole === CHAKRA_ROLES.NODE_MAINTAINER) {
       data = {
-        role: 'nod',
+        role: CHAKRA_ROLES.NODE_MAINTAINER.toLowerCase().slice(0, 3),
         users_pk: selectedName,
         pk:
           selectedNodes.length > 0
             ? selectedNodes.map(node => {
-                return node.id
-              })
+              return node.id
+            })
             : [specialNode.id]
       }
-    } else if (grantRole === 'Page Maintainer') {
+    } else if (grantRole === CHAKRA_ROLES.PAGE_MAINTAINER) {
       if (selectedPages.length === 0) return
       data = {
-        role: 'pag',
+        role: 'nod',
         users_pk: selectedName,
         pk:
           selectedPages &&
@@ -292,7 +289,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
             return page.id
           })
       }
-    } else if (grantRole === 'Josh User') {
+    } else if (grantRole === CHAKRA_ROLES.JOSH_USER) {
       if (selectedFolder.id === undefined) return
       data = {
         role: 'jos',
@@ -312,7 +309,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
 
   const showToast = status => {
     switch (status) {
-      case GRANT_SUCCESS:
+      case GRANT_SUCCESS_201:
         generateToast('success', 'Permission Granted Successfully')
         break
       default:
@@ -500,7 +497,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
           </Box>
         </Box>
 
-        {grantRole === 'Node Maintainer' && (
+        {grantRole === CHAKRA_ROLES.NODE_MAINTAINER && (
           <>
             {renderSpecialNodeSelect()}
             <Box
@@ -564,7 +561,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
           </>
         )}
 
-        {grantRole === 'Page Maintainer' && (
+        {grantRole === CHAKRA_ROLES.PAGE_MAINTAINER && (
           <>
             {renderSpecialNodeSelect()}
             {renderSelectSingleParentNode()}
@@ -626,7 +623,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
           </>
         )}
 
-        {grantRole === 'Josh User' && (
+        {grantRole === CHAKRA_ROLES.JOSH_USER && (
           <Box
             className={clsx(classes.fieldBox, classes.select, classes.dropDown)}
           >
@@ -709,8 +706,8 @@ function UserPermissionManagement ({ activeSpecialNode }) {
             aria-label='simple tabs example'
             className={classes.tabs}
           >
-            <Tab label='Node Maintainer' {...a11yProps(0)} />
-            <Tab label='Josh User' {...a11yProps(1)} />
+            <Tab label={CHAKRA_ROLES.NODE_MAINTAINER} {...a11yProps(0)} />
+            <Tab label={CHAKRA_ROLES.JOSH_USER} {...a11yProps(1)} />
           </Tabs>
         </AppBar>
         <TabPanel value={tabIndex} index={0}>

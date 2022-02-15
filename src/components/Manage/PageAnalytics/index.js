@@ -1,7 +1,6 @@
 import React from "react";
-import { Box, Grid, Typography } from "@material-ui/core";
-import { colors } from "../../../../styles/colors.module.css";
-import {useStyles} from "../index.module.css";
+import { Box, Typography } from "@material-ui/core";
+import { useStyles } from "../index.module.css";
 
 const PageAnalytics = () => {
   const classes = useStyles();

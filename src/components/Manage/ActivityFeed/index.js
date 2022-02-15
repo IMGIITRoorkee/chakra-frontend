@@ -1,8 +1,10 @@
 import React from 'react'
+import { useSelector } from 'react-redux'
+
 import { Box, Grid, Typography } from '@material-ui/core'
 import { colors } from '../../../../styles/colors.module.css'
-import {useStyles} from '../index.module.css'
-import { useSelector } from 'react-redux'
+import { useStyles } from '../index.module.css'
+
 import { getModifiedDate } from '../../../utils/format_date'
 
 const ActivityFeed = () => {
@@ -30,7 +32,7 @@ const ActivityFeed = () => {
                   <Grid item xs={2}>
                     <Typography
                       style={{
-                        background: 'rgb(255, 199, 0, 0.25)',
+                        background: colors.draftBackgroundColor,
                         color: colors.yellowDraftColor
                       }}
                       className={classes.statusInfo}
@@ -43,7 +45,7 @@ const ActivityFeed = () => {
                   <Grid item xs={2}>
                     <Typography
                       style={{
-                        background: '#5FFB2940',
+                        background: colors.publishBackgroundColor,
                         color: colors.greenCompletedColor
                       }}
                       className={classes.statusInfo}

@@ -1,47 +1,40 @@
+import React, { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import clsx from 'clsx'
+
 import {
-  AppBar,
   Box,
   Chip,
   FormControl,
-  Input,
   InputLabel,
   MenuItem,
   Select,
-  Tab,
-  Tabs,
   TextField,
-  Snackbar
 } from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
+import { Autocomplete } from '@material-ui/lab'
 import useStyles from './index.module.css'
-import SearchIcon from '../../../public/assets/icons/search.svg'
-import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
-import SpecialNodeIcon from '../../../public/assets/icons/SpecialNode.svg'
-import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
-import clsx from 'clsx'
-import CloseIcon from '@material-ui/icons/Close'
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
-import { useDispatch, useSelector } from 'react-redux'
-import { Autocomplete } from '@material-ui/lab'
-import { getAllNodes } from '../../../redux/actions/Home'
+
 import {
   getPages,
   getJoshFolders,
   createPermission
 } from '../../../redux/actions/Permissions'
 import { apiClient } from '../../utils/apiClient'
-import { getUserSearchAPIUrl } from '../../../urls'
-import { colors } from '../../../styles/colors.module.css'
 import { useToast } from '../../hooks/toastProvider'
+import { getAllNodes } from '../../../redux/actions/Home'
 
-const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
+import SearchIcon from '../../../public/assets/icons/search.svg'
+import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
+import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
+import { getUserSearchAPIUrl } from '../../../urls'
+import { CHAKRA_ROLES, GRANT_SUCCESS_201 } from '../../constants'
 
-const GRANT_SUCCESS = 201
 
-export default function GrantPermissionForm () {
+export default function GrantPermissionForm() {
   const classes = useStyles()
   const { generateToast } = useToast()
 
@@ -55,8 +48,6 @@ export default function GrantPermissionForm () {
   const [searchName, setsearchName] = useState('')
   const [searchedOption, setSearchedOption] = useState([])
   const [disabled, setDisabled] = useState(false)
-  const [grantStatus, setGrantStatus] = useState(GRANT_SUCCESS)
-  const GRANT_SUCCESS = 201
 
   const dispatch = useDispatch()
   React.useEffect(() => {
@@ -93,19 +84,11 @@ export default function GrantPermissionForm () {
     ) {
       return true
     } else {
-      if (
-        selectedFolder === null ||
-        selectedFolder === undefined ||
-        selectedFolder === ''
-      ) {
+      if (!selectedFolder) {
         return true
       } else {
-        if (role === 'Page Maintainer') {
-          if (
-            selectedPage === undefined ||
-            selectedPage === null ||
-            selectedPage === ''
-          )
+        if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
+          if (!selectedPage)
             return true
         }
       }
@@ -119,7 +102,7 @@ export default function GrantPermissionForm () {
 
   const handleChangeFolder = (event, value) => {
     if (value) {
-      if (role === 'Page Maintainer') {
+      if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
         dispatch(
           getPages(value.id, res => {
             if (res.status === 200) setPages(res.data)
@@ -170,7 +153,7 @@ export default function GrantPermissionForm () {
 
   const showToast = status => {
     switch (status) {
-      case GRANT_SUCCESS:
+      case GRANT_SUCCESS_201:
         generateToast('success', 'Permission Granted Successfully')
         break
       default:
@@ -183,17 +166,19 @@ export default function GrantPermissionForm () {
     setDisabled(true)
     if (selectedName === undefined || selectedName.length === 0 || role === '')
       return
+
     let data = {}
-    if (role === 'Node Maintainer') data.role = 'nod'
-    else if (role === 'Page Maintainer') data.role = 'pag'
-    else if (role === 'Josh User') data.role = 'jos'
-    if (role === 'Page Maintainer') {
+    if (role === CHAKRA_ROLES.NODE_MAINTAINER) data.role = 'nod'
+    else if (role === CHAKRA_ROLES.PAGE_MAINTAINER) data.role = 'pag'
+    else if (role === CHAKRA_ROLES.JOSH_USER) data.role = 'jos'
+
+    if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
       data.pk = [selectedPage]
     } else data.pk = [selectedFolder]
     data.users_pk = selectedName
+
     dispatch(
       createPermission(data, res => {
-        setGrantStatus(res.status)
         showToast(res.status)
         setDisabled(false)
       })
@@ -254,12 +239,12 @@ export default function GrantPermissionForm () {
               Grant Role
             </InputLabel>
             <Select
-              defaultValue='Node Maintainer'
+              defaultValue={CHAKRA_ROLES.NODE_MAINTAINER}
               value={role}
               onChange={handleRoleChange}
               label='Grant Role'
             >
-              {ROLES.map((role, index) => {
+              {Object.values(CHAKRA_ROLES).map((role, index) => {
                 return (
                   <MenuItem key={index} value={role}>
                     {role}
@@ -276,7 +261,7 @@ export default function GrantPermissionForm () {
         </span>
         <FormControl className={clsx(classes.formControl)}>
           <Autocomplete
-            options={role === 'Josh User' ? joshFolders : nodes}
+            options={role === CHAKRA_ROLES.JOSH_USER ? joshFolders : nodes}
             getOptionLabel={option => option.path}
             key={role === '' ? true : false}
             renderInput={params => (
@@ -292,7 +277,7 @@ export default function GrantPermissionForm () {
           />
         </FormControl>
       </Box>
-      {role === 'Page Maintainer' && pages.length > 0 && (
+      {role === CHAKRA_ROLES.PAGE_MAINTAINER && pages.length > 0 && (
         <Box className={clsx(classes.fieldBox, classes.searchField)}>
           <span className={classes.fieldIcon}>
             <PageNodeIcon />

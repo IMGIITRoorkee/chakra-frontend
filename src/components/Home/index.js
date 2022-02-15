@@ -1,28 +1,27 @@
 import React, { useEffect } from 'react'
-import { alpha, withStyles } from '@material-ui/core/styles'
-import TreeView from '@material-ui/lab/TreeView'
-import TreeItem from '@material-ui/lab/TreeItem'
 import { useDispatch, useSelector } from 'react-redux'
+import { TreeView } from '@material-ui/lab/'
+import { TreeItem } from '@material-ui/lab/'
 import { Box, Typography, Grid } from '@material-ui/core'
-import AddPageModal from '../AddPageModal'
+import { alpha, withStyles } from '@material-ui/core/styles'
 
-import ExpandIcon from '../../../public/assets/icons/expand.svg'
-import CollapseIcon from '../../../public/assets/icons/collapse.svg'
-import { setNodeData } from '../../../redux/actions/Home'
 import {
-  StyledTypographyDark,
   StyledTypographyPewterBlue,
   StyledTypographyIndigo
 } from '../../../styles/typography.module.css'
 import { useStyles } from './index.module.css'
-
 import { colors } from '../../../styles/colors.module.css'
+
+import { setNodeData } from '../../../redux/actions/Home'
+
+import AddPageModal from '../AddPageModal'
+import DuplicatePageModal from './duplicate'
 
 import EditIcon from '../../../public/assets/icons/edit.svg'
 import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
-import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
-import DuplicatePageModal from './duplicate'
+import ExpandIcon from '../../../public/assets/icons/expand.svg'
+import CollapseIcon from '../../../public/assets/icons/collapse.svg'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -52,7 +51,7 @@ const PageLabel = props => {
         {props.page.status === 'draft' && (
           <Typography
             style={{
-              background: 'rgb(255, 199, 0, 0.25)',
+              background: colors.draftBackgroundColor,
               color: colors.yellowDraftColor
             }}
             className={classes.statusInfo}
@@ -63,7 +62,7 @@ const PageLabel = props => {
         {props.page.status === 'completed' && (
           <Typography
             style={{
-              background: 'rgb(95, 251, 41, 0.25)',
+              background: colors.publishBackgroundColor,
               color: colors.greenCompletedColor
             }}
             className={classes.statusInfo}
@@ -94,7 +93,6 @@ const PageLabel = props => {
             }}
           />
           {props.page.can_duplicate && (
-            // <DuplicateIcon style={{ cursor: 'pointer' }} />
             <DuplicatePageModal page={props.page} />
           )}
           <SettingIcon
@@ -125,18 +123,17 @@ const StyledTreeItem = withStyles(theme => ({
   }
 }))(props => <TreeItem {...props} />)
 
-export default function Home () {
+export default function Home() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const homeStore = useSelector(state => state.home)
 
   useEffect(() => {
     if (
-      homeStore.activeNodeId !== null &&
-      homeStore.activeNodeId !== undefined &&
+      homeStore.activeNodeId &&
       homeStore.activeNodeData === null
     ) {
-      dispatch(setNodeData(homeStore.activeNodeId, status => {}))
+      dispatch(setNodeData(homeStore.activeNodeId, status => { }))
     }
   }, [homeStore])
   const renderTree = node => {
@@ -160,7 +157,7 @@ export default function Home () {
   }
 
   return (
-    <>
+    <React.Fragment>
       <Box className={classes.headerFlex}>
         <StyledTypographyIndigo>
           Craft and maintain the website pages!
@@ -175,6 +172,6 @@ export default function Home () {
       >
         {homeStore.activeNodeData && renderTree(homeStore.activeNodeData)}
       </TreeView>
-    </>
+    </React.Fragment>
   )
 }

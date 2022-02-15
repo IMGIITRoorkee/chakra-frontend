@@ -18,5 +18,7 @@ export const colors = {
   componentPaletteTextColor: '#333333',
   screensBgColor: '#E5E5E5',
   gridItemHeadingColor: '#030D45',
-  dropdownColor: '#B8C4D6'
+  dropdownColor: '#B8C4D6',
+  draftBackgroundColor: 'rgb(255, 199, 0, 0.25)',
+  publishBackgroundColor: '#5FFB2940'
 }

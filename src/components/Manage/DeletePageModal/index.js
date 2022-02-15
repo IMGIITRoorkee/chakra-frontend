@@ -1,4 +1,7 @@
 import * as React from 'react'
+import Router from 'next/router'
+import { useDispatch } from 'react-redux'
+
 import {
   Dialog,
   DialogActions,
@@ -9,20 +12,17 @@ import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
+
 import { deletePage } from '../../../../redux/actions/Manage'
-import Router from 'next/router'
-import { useDispatch } from 'react-redux'
 import { useToast } from '../../../hooks/toastProvider'
 
-export default function DeletePageModal (props) {
+export default function DeletePageModal(props) {
   const dispatch = useDispatch()
   const { generateToast } = useToast()
-  const [disabled, setDisabled] = React.useState(false)
 
   const DELETE_SUCCESS = 200
 
   const [deleteLoading, setDeleteLoading] = React.useState(false)
-  const [deleteState, setDeleteState] = React.useState(DELETE_SUCCESS)
 
   const showToast = status => {
     switch (status) {
@@ -35,17 +35,13 @@ export default function DeletePageModal (props) {
     }
   }
 
-  React.useEffect(() => {}, [disabled])
   const handleDelete = () => {
     dispatch(
       deletePage(props.pageId, status => {
-        setDeleteState(status)
         setDeleteLoading(false)
         showToast(status)
         if (status === 200) {
           Router.push('/home/')
-        } else {
-          console.log('Error deleting page!')
         }
       })
     )

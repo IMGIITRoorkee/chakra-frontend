@@ -1,8 +1,8 @@
-import * as React from 'react'
-import { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { FormGroup } from '@material-ui/core'
+
 import useStyles from './ChakraComponent.module.css'
 import {
   TextEditField,
@@ -14,6 +14,7 @@ import { components } from './config'
 
 export function DescriptionEditForm (props) {
   const classes = useStyles()
+  
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 

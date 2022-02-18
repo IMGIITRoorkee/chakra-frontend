@@ -1,4 +1,8 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+
+import { setPageJson } from '../../../../redux/actions/Edit'
+
 import useStyles from './ChakraComponent.module.css'
 import {
   TextEditField,
@@ -7,20 +11,21 @@ import {
 } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
 import ComponentPalette from './ComponentPalette'
+
 import { addChildComponentJSON, getParent } from './utils'
-import { useSelector, useDispatch } from 'react-redux'
-import { setPageJson } from '../../../../redux/actions/Edit'
+import { STATUS_200 } from '../../../constants'
 
 export function TabContainerEditForm (props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
 
   const menu = [
     { value: 'secondary', label: 'Secondary', key: 'secondary' },
     { value: 'primary', label: 'Primary', key: 'primary' }
   ]
+
   const onChange = e => {
     setData({
       ...data,
@@ -28,20 +33,20 @@ export function TabContainerEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Tabs Container'
@@ -62,16 +67,16 @@ export function TabContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function TabEditForm (props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
-  React.useEffect(() => {}, [props])
+  useEffect(() => {}, [props])
 
   const onChange = e => {
     setData({
@@ -80,13 +85,13 @@ export function TabEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -100,7 +105,7 @@ export function TabEditForm (props) {
     )
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
+        if (status !== STATUS_200) {
           console.log('Error setting page JSON')
         }
       })
@@ -117,7 +122,7 @@ export function TabEditForm (props) {
     } else return 'active_secondary'
   }
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Tabs'
@@ -145,6 +150,6 @@ export function TabEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

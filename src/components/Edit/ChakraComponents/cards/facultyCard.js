@@ -1,13 +1,15 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+
 import { StyledButton } from '../../../../../styles/button.module.css'
+
 import useStyles from '../ChakraComponent.module.css'
 import { TextEditField, FormHeader, ImageEditField } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
-export function FacultyCardEditForm (props) {
+export function FacultyCardEditForm(props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -30,25 +32,27 @@ export function FacultyCardEditForm (props) {
     })
     setData({ ...newData })
   }
+
   const onClickRemoveDesc = e => {
     const newData = data
     newData.children.splice(2, 2)
     setData({ ...newData })
   }
-  React.useEffect(() => {
+
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Faculty Card'
@@ -56,7 +60,7 @@ export function FacultyCardEditForm (props) {
         />
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <ImageEditField
             fieldName='Image Select'
             src={data.children[0].src}
@@ -149,7 +153,7 @@ export function FacultyCardEditForm (props) {
             </StyledButton>
           )}
           {data.children.length === 4 && (
-            <>
+            <React.Fragment>
               <TextEditField
                 onChange={e => {
                   const newData = data
@@ -178,11 +182,10 @@ export function FacultyCardEditForm (props) {
               <StyledButton variant='outlined' onClick={onClickRemoveDesc}>
                 Remove Description and Link
               </StyledButton>
-            </>
+            </React.Fragment>
           )}
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -190,6 +193,6 @@ export function FacultyCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

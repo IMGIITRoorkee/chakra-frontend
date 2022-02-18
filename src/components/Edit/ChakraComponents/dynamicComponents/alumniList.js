@@ -1,15 +1,13 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
 import {
   TextEditField,
   FormHeader,
   DropdownWithCaptionField
 } from '../editFormFields'
-
 import { degreeChoices } from './utils/degreeChoices'
-
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function AlumniListEditForm (props) {
@@ -34,7 +32,7 @@ export function AlumniListEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Alumni List'
@@ -74,6 +72,6 @@ export function AlumniListEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

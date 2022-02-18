@@ -1,31 +1,35 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
+import { StyledTypographyLight } from '../../../../styles/typography.module.css'
+
 import useStyles from './ChakraComponent.module.css'
 import { FormHeader } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
-import { StyledTypographyLight } from '../../../../styles/typography.module.css'
+
 export function FlexBoxEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
+  
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='FlexBox'
@@ -41,7 +45,6 @@ export function FlexBoxEditForm (props) {
       {(data.children === undefined || data.children.length === 0) && (
         <ComponentPalette componentLabel='FlexBox' pageId={props.pageId} />
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -49,6 +52,6 @@ export function FlexBoxEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

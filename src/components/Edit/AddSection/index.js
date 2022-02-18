@@ -1,25 +1,26 @@
-import * as React from 'react'
+import React, { useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
 
 import {
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
-  // MuiDialogTitle,
   IconButton,
   Grid,
   Paper,
-  Box
-  // experimentalStyled as styled
+  Box,
+  DialogTitle
 } from '@material-ui/core'
-import MuiDialogTitle from '@material-ui/core/DialogTitle'
-
 import { styled } from '@material-ui/core/styles'
 
-import { useSelector, useDispatch } from 'react-redux'
+import { StyledButton } from '../../../../styles/button.module.css'
+import { colors } from '../../../../styles/colors.module.css'
 
-import { addNewSection } from '../ChakraComponents/utils'
 import { setPageJson } from '../../../../redux/actions/Edit'
+
+import useStyles from './AddSection.module.css'
+import { components } from '../ChakraComponents/config'
 
 import CloseIcon from '../../../../public/assets/icons/close.svg'
 import FullWidthIcon from '../../../../public/assets/icons/container-icons/fullwidth.svg'
@@ -28,10 +29,8 @@ import SixtyFortyIcon from '../../../../public/assets/icons/container-icons/sixt
 import FortySixtyIcon from '../../../../public/assets/icons/container-icons/fortysixty.svg'
 import EightyTwentyIcon from '../../../../public/assets/icons/container-icons/eightytwenty.svg'
 import TwentyEightyIcon from '../../../../public/assets/icons/container-icons/twentyeighty.svg'
-import useStyles from './AddSection.module.css'
-import { StyledButton } from '../../../../styles/button.module.css'
-import { colors } from '../../../../styles/colors.module.css'
-import { components } from '../ChakraComponents/config'
+import { addNewSection } from '../ChakraComponents/utils'
+import { STATUS_200 } from '../../../constants'
 
 const Item = styled(Paper)(({ theme }) => ({
   ...theme.typography.body2,
@@ -53,9 +52,9 @@ const containerIdxMapping = {
   5: 'FortySixtyContainer'
 }
 
-export default function AddSection (props) {
-  const [open, setOpen] = React.useState(false)
-  const [selected, setSelected] = React.useState(0)
+export default function AddSection(props) {
+  const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState(0)
 
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
@@ -73,7 +72,7 @@ export default function AddSection (props) {
     const newJson = addNewSection(data, editStore.pageJson)
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
+        if (status !== STATUS_200) {
           console.log('Error updating pageJson')
         }
       })
@@ -101,14 +100,14 @@ export default function AddSection (props) {
         Add New Section
       </StyledButton>
       <Dialog open={open} onClose={handleClose}>
-        <MuiDialogTitle>
+        <DialogTitle>
           <Box className={classes.dialogTitle}>
             <span>Add new section:</span>
             <IconButton onClick={handleClose}>
               <CloseIcon />
             </IconButton>
           </Box>
-        </MuiDialogTitle>
+        </DialogTitle>
         <DialogContent>
           <DialogContentText className={classes.dialogContentText}>
             Choose a type of container to bind all the components

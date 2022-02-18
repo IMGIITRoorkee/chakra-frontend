@@ -1,8 +1,11 @@
 import { setPageJson } from '../../../../redux/actions/Edit'
-import { apiClient } from '../../../utils/apiClient'
+
 import { components } from './config'
 
-const SUCCESS = 200
+import { apiClient } from '../../../utils/apiClient'
+import { TOAST_STATUS } from '../../../constants'
+import { STATUS_200 as SUCCESS } from '../../../constants'
+import { getImageAPIUrl } from '../../../../urls'
 
 // Let's write a linear search too!
 export const componentSearchLinear = (childrenArray, componentId) => {
@@ -203,10 +206,10 @@ export const save = (
       status => {
         switch (status) {
           case SUCCESS:
-            generateToast('success', 'Saved Successfully', 1000)
+            generateToast(TOAST_STATUS.SUCCESS, 'Saved Successfully', 1000)
             break
           default:
-            generateToast('error', 'Error setting page', 1000)
+            generateToast(TOAST_STATUS.ERROR, 'Error setting page', 1000)
             break
         }
       }
@@ -229,21 +232,19 @@ export const saveAndAdd = (
     setPageJson(pageId, newJson, status => {
       switch (status) {
         case SUCCESS:
-          generateToast('success', 'Saved Successfully', 1000)
+          generateToast(TOAST_STATUS.SUCCESS, 'Saved Successfully', 1000)
           break
         default:
-          generateToast('error', 'Error setting page', 1000)
+          generateToast(TOAST_STATUS.ERROR, 'Error setting page', 1000)
           break
       }
     })
   )
 }
 
-export async function getImages (pageId, callback) {
+export async function getImages(pageId, callback) {
   try {
-    const res = await apiClient.get(
-      `/api/generator/image?xml_page_pk=${pageId.toString()}`
-    )
+    const res = await apiClient.get(getImageAPIUrl(pageId.toString()))
     callback(res.data.images)
   } catch (err) {
     console.log(err)
@@ -338,7 +339,7 @@ export const getParentContainer = (componentId, completeJsonData) => {
       }
       return getParentContainer(parent.id, completeJsonData)
     }
-  } catch (_err) {
+  } catch (err) {
     return null
   }
   return null

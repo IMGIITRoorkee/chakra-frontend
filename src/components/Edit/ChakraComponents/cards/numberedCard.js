@@ -1,9 +1,8 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
 import { TextEditField, FormHeader } from '../editFormFields'
-
-import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function NumberedCardEditForm (props) {
@@ -24,13 +23,13 @@ export function NumberedCardEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -39,14 +38,14 @@ export function NumberedCardEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <div>
           <FormHeader title='Numbered Card' description='This is a desc' />
         </div>
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <TextEditField
             name='title'
             onChange={onChangeTitle}
@@ -65,9 +64,8 @@ export function NumberedCardEditForm (props) {
             value={data.children[0].innerText ? data.children[0].innerText : ''}
             maxLength={400}
           />
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -75,6 +73,6 @@ export function NumberedCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

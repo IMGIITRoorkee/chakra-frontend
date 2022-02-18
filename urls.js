@@ -21,6 +21,10 @@ export const getPageJsonAPIUrl = id => {
   return `${BaseGeneratorAPIUrl()}/xml_pages/${id}/`
 }
 
+export const getImageAPIUrl= id => {
+  return `${BaseGeneratorAPIUrl()}/image?xml_page_pk=${id}`
+}
+
 export const getPublishAPIUrl = () => {
   return `${BaseGeneratorAPIUrl()}/publish_page/`
 }
@@ -168,6 +172,13 @@ export const USER_APIS = {
   whoAmI: 'cms_auth/whoami',
   login: 'cms_auth/oauth_redirect',
   logout: 'cms_auth/logout'
+}
+
+//Frontend
+export const PAGES ={
+  edit : '/edit/',
+  preview:'/preview/',
+  manage:'/manage/'
 }
 
 // Constant Chakra Urls

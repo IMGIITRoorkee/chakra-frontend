@@ -1,18 +1,20 @@
-import * as React from 'react'
-import useStyles from './ChakraComponent.module.css'
-import { FormHeader, ImageEditField, TextEditField } from './editFormFields'
-import ComponentPalette from './ComponentPalette'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { SaveButtonGroup } from './saveButtonGroup'
+
+import useStyles from './ChakraComponent.module.css'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
 
+import { FormHeader, ImageEditField, TextEditField } from './editFormFields'
+import ComponentPalette from './ComponentPalette'
+import { SaveButtonGroup } from './saveButtonGroup'
 import { getParent, addChildComponentJSON } from './utils'
+import { STATUS_200 } from '../../../constants'
 
 export function NormalAccordionEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
@@ -21,13 +23,13 @@ export function NormalAccordionEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -35,7 +37,7 @@ export function NormalAccordionEditForm (props) {
 
   const dispatch = useDispatch()
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Accordian'
@@ -58,14 +60,14 @@ export function NormalAccordionEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function ImageAccordionEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
   const onChange = e => {
@@ -74,13 +76,13 @@ export function ImageAccordionEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -88,7 +90,7 @@ export function ImageAccordionEditForm (props) {
 
   const dispatch = useDispatch()
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Image Accordian'
@@ -111,7 +113,7 @@ export function ImageAccordionEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
@@ -122,9 +124,9 @@ export function ImageAccordionEditForm (props) {
 // Quite a hacky way and I am ashamed to do it :p -- Rishi
 
 export function AccordionItemEditForm (props) {
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
-  const [isImageItem, setIsImageItem] = React.useState(false)
+  const [isImageItem, setIsImageItem] = useState(false)
 
   const onChangeImage = e => {
     const newData = data
@@ -142,16 +144,11 @@ export function AccordionItemEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
-    console.log(
-      getParent(editStore.activeComponentId, editStore.pageJson),
-      getParent(editStore.activeComponentId, editStore.pageJson).label,
-      getParent(editStore.activeComponentId, editStore.pageJson).label ===
-        'ImageAccordion'
-    )
+    
     if (
       isImageItem === false &&
       getParent(editStore.activeComponentId, editStore.pageJson) !== null &&
@@ -162,9 +159,9 @@ export function AccordionItemEditForm (props) {
     }
   }, [])
 
-  React.useEffect(() => {}, [isImageItem])
+  useEffect(() => {}, [isImageItem])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -197,7 +194,7 @@ export function AccordionItemEditForm (props) {
     }
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
+        if (status !== STATUS_200) {
           console.log('Error setting page JSON')
         }
       })
@@ -227,16 +224,14 @@ export function AccordionItemEditForm (props) {
   }
 
   return (
-    <>
+    <React.Fragment>
       {isImageItem === true && (
-        <>
           <ImageEditField
             fieldName='Image Select'
             src={data.children[0].src}
             pageId={props.pageId}
             onChange={onChangeImage}
           />
-        </>
       )}
       <TextEditField
         fieldName='Item Title'
@@ -260,6 +255,6 @@ export function AccordionItemEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

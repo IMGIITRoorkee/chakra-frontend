@@ -1,38 +1,42 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
 
-import { Box, Snackbar } from '@material-ui/core'
+import { Box } from '@material-ui/core'
+
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
-import { useStyles } from './PublishBar.module.css'
-import { useDispatch } from 'react-redux'
+
+import useStyles from './PublishBar.module.css'
 import { publishPage } from '../../../../redux/actions/Edit'
 import { useToast } from '../../../hooks/toastProvider'
+import {
+  TOAST_STATUS,
+  STATUS_200 as PUBLISH_SUCCESS,
+  STATUS_404 as DRAFT_NOT_FOUND
+} from '../../../constants'
+import { PAGES } from '../../../../urls'
 
-const PUBLISH_SUCCESS = 200
-const DRAFT_NOT_FOUND = 404
-
-export default function PublishBar (props) {
+export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
 
-  const [publishLoading, setPublishLoading] = React.useState(false)
-  const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
+  const [publishLoading, setPublishLoading] = useState(false)
 
   const showToast = status => {
     switch (status) {
       case PUBLISH_SUCCESS:
-        generateToast('success', 'Published Page successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Published Page successfully')
         break
       case DRAFT_NOT_FOUND:
         generateToast(
-          'warning',
+          TOAST_STATUS.WARNING,
           'Please edit and save something to Publish the page'
         )
       default:
-        generateToast('error', 'Publish Page failed')
+        generateToast(TOAST_STATUS.ERROR, 'Publish Page failed')
         break
     }
   }
@@ -41,14 +45,13 @@ export default function PublishBar (props) {
     setPublishLoading(true)
     dispatch(
       publishPage(props.pageId, status => {
-        setPublishState(status)
         setPublishLoading(false)
         showToast(status)
       })
     )
   }
 
-  React.useEffect(() => {}, [showToast])
+  useEffect(() => {}, [showToast])
 
   return (
     <Box className={classes.bar}>
@@ -57,7 +60,7 @@ export default function PublishBar (props) {
           variant='outlined'
           onClick={e => {
             window.open(
-              `/manage/${props.pageId}`,
+              `${PAGES.manage}${props.pageId}`,
               e.ctrlKey ? '_blank' : '_self'
             )
           }}
@@ -70,7 +73,7 @@ export default function PublishBar (props) {
           <StyledButton
             onClick={e => {
               window.open(
-                `/preview/${props.pageId}`,
+                `${PAGES.preview}${props.pageId}`,
                 e.ctrlKey ? '_blank' : '_self'
               )
             }}

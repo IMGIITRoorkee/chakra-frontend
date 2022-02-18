@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
@@ -10,9 +10,9 @@ import {
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
-export function ImageCardEditForm (props) {
+export function ImageCardEditForm(props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -38,25 +38,26 @@ export function ImageCardEditForm (props) {
     newData.children[1].children[2][e.target.name] = e.target.value
     setData({ ...newData })
   }
-  React.useEffect(() => {
+
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Image Card' description='This is a desc' />
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <ImageEditField
             fieldName='Image Select'
             src={data.children[0].src}
@@ -97,9 +98,8 @@ export function ImageCardEditForm (props) {
               maxLength={20}
             />
           )}
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -107,13 +107,13 @@ export function ImageCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
-export function SpotlightCardEditForm (props) {
+export function SpotlightCardEditForm(props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -135,27 +135,27 @@ export function SpotlightCardEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <div>
           <FormHeader title='Spotlight Card' description='This is a desc' />
         </div>
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <ImageEditField
             fieldName='Image Select'
             src={data.children[0].src}
@@ -178,7 +178,7 @@ export function SpotlightCardEditForm (props) {
             rows={1}
             value={data.link ? data.link : ''}
           />
-        </>
+        </React.Fragment>
       )}
 
       <SaveButtonGroup
@@ -188,6 +188,6 @@ export function SpotlightCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

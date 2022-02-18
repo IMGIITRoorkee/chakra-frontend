@@ -11,7 +11,7 @@ import { useToast } from '../../src/hooks/toastProvider'
 import BasicLayout from '../../layouts/BasicLayout'
 import Component404 from '../../src/components/common/Component404'
 
-export default function FilemanagerView () {
+export default function FilemanagerView() {
   const [pid, setPid] = useState(null)
   const router = useRouter()
   const { generateToast } = useToast()

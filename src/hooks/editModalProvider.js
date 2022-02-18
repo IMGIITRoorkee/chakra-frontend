@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react'
+
 import EditModal from '../components/Filemanager/EditModal'
 
 const EditModalContext = createContext({
@@ -10,7 +11,7 @@ const EditModalEditProvider = ({ children }) => {
   const [showEditModal, setShowEditModal] = useState(false)
 
   return (
-    <>
+    <React.Fragment>
       <EditModal
         showModal={showEditModal}
         close={() => {
@@ -20,7 +21,7 @@ const EditModalEditProvider = ({ children }) => {
       <EditModalContext.Provider value={{ showEditModal, setShowEditModal }}>
         {children}
       </EditModalContext.Provider>
-    </>
+    </React.Fragment>
   )
 }
 

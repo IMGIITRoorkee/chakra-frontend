@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
@@ -12,7 +12,7 @@ import { iconList } from '../icon'
 
 export function StatsCardEditForm (props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -33,25 +33,25 @@ export function StatsCardEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Stats Card' description='This is a desc' />
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           {iconList.length !== 0 && (
             <DropdownWithCaptionField
               name='data-icon'
@@ -87,9 +87,8 @@ export function StatsCardEditForm (props) {
             }
             maxLength={32}
           />
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -97,6 +96,6 @@ export function StatsCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

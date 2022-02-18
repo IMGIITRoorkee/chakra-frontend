@@ -1,4 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles'
+
 import { colors } from '../../../../styles/colors.module.css'
 
 export const useStyles = makeStyles({
@@ -18,3 +19,5 @@ export const useStyles = makeStyles({
     paddingRight: '1.5%'
   }
 })
+
+export default useStyles

@@ -1,26 +1,29 @@
+import React, { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+
 import { Box } from '@material-ui/core'
-import useStyles from './viewComp.module.css'
 import LaptopIcon from '@material-ui/icons/Laptop'
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
-import React, { useEffect, useState } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import Router from 'next/router'
-import { publishPage } from '../../../redux/actions/Edit'
-import { fetchData } from '../../../redux/actions/Preview/index'
-import Component404 from '../common/Component404'
-import { getPageInfo } from '../../../redux/actions/Common'
-import Header from '../common/Header'
+
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../styles/button.module.css'
+
+import { publishPage } from '../../../redux/actions/Edit'
+import { fetchData } from '../../../redux/actions/Preview/index'
+import { getPageInfo } from '../../../redux/actions/Common'
+
+import useStyles from './index.module.css'
+import Component404 from '../common/Component404'
+import Header from '../common/Header'
 import { useToast } from '../../hooks/toastProvider'
 
-const PUBLISH_SUCCESS = 200
-const DRAFT_NOT_FOUND = 404
+import { TOAST_STATUS, STATUS_200, STATUS_400 as DRAFT_NOT_FOUND } from '../../constants'
+import { PAGES } from '../../../urls'
 
-function Iframe (props) {
+function Iframe(props) {
   const classes = useStyles()
   useEffect(() => {})
 
@@ -35,22 +38,19 @@ function Iframe (props) {
   )
 }
 
-function PreviewComp (props) {
+function PreviewComp(props) {
   const dispatch = useDispatch()
   const { generateToast } = useToast()
 
-  const [errorfetching, setErrorFetching] = React.useState(false)
-  const [htmlBlobUrl, setHtmlBlobUrl] = React.useState('')
+  const [errorfetching, setErrorFetching] = useState(false)
+  const [htmlBlobUrl, setHtmlBlobUrl] = useState('')
   const previewStore = useSelector(state => state.preview)
-  const pageInfo = useSelector(state => state.common.pageInfo)
-  const [publishLoading, setPublishLoading] = React.useState(false)
-  const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
+  const [publishLoading, setPublishLoading] = useState(false)
 
   const handlePublish = event => {
     setPublishLoading(true)
     dispatch(
       publishPage(props.pageId, status => {
-        setPublishState(status)
         setPublishLoading(false)
         showToast(status)
       })
@@ -60,15 +60,15 @@ function PreviewComp (props) {
   const showToast = status => {
     switch (status) {
       case PUBLISH_SUCCESS:
-        generateToast('success', 'Published Page successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Published Page successfully')
         break
       case DRAFT_NOT_FOUND:
         generateToast(
-          'warning',
+          TOAST_STATUS.WARNING,
           'Please edit and save something to Publish the page'
         )
       default:
-        generateToast('error', 'Publish Page failed')
+        generateToast(TOAST_STATUS.ERROR, 'Publish Page failed')
         break
     }
   }
@@ -77,7 +77,7 @@ function PreviewComp (props) {
     if (props.pageId !== null) {
       dispatch(
         fetchData(props.pageId, status => {
-          if (status !== 200) {
+          if (status !== STATUS_200) {
             setErrorFetching(true)
           }
         })
@@ -148,7 +148,7 @@ function PreviewComp (props) {
               <StyledButton
                 onClick={e => {
                   window.open(
-                    `/edit/${props.pageId}`,
+                    `${PAGES.edit}${props.pageId}`,
                     e.ctrlKey ? '_blank' : '_self'
                   )
                 }}

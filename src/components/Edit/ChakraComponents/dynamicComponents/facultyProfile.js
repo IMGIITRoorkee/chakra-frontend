@@ -1,9 +1,8 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
 import { TextEditField, FormHeader } from '../editFormFields'
-
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function FacultyProfileEditForm (props) {
@@ -28,7 +27,7 @@ export function FacultyProfileEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Faculty Profile'
@@ -51,6 +50,6 @@ export function FacultyProfileEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

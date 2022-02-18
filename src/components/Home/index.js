@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+
 import { TreeView } from '@material-ui/lab/'
 import { TreeItem } from '@material-ui/lab/'
 import { Box, Typography, Grid } from '@material-ui/core'
@@ -9,11 +10,11 @@ import {
   StyledTypographyPewterBlue,
   StyledTypographyIndigo
 } from '../../../styles/typography.module.css'
-import { useStyles } from './index.module.css'
 import { colors } from '../../../styles/colors.module.css'
 
 import { setNodeData } from '../../../redux/actions/Home'
 
+import useStyles from './index.module.css'
 import AddPageModal from '../AddPageModal'
 import DuplicatePageModal from './duplicate'
 
@@ -22,6 +23,7 @@ import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
+import {PAGES} from '../../../urls'
 
 const NodeLabel = props => {
   const classes = useStyles()
@@ -78,7 +80,7 @@ const PageLabel = props => {
             onClick={e => {
               // Open in a new Tab if ctrl + click is the event
               window.open(
-                `/edit/${props.page.id}`,
+                `${PAGES.edit}${props.page.id}`,
                 e.ctrlKey ? '_blank' : '_self'
               )
             }}
@@ -87,19 +89,17 @@ const PageLabel = props => {
             style={{ cursor: 'pointer' }}
             onClick={e => {
               window.open(
-                `/preview/${props.page.id}`,
+                `${PAGES.preview}${props.page.id}`,
                 e.ctrlKey ? '_blank' : '_self'
               )
             }}
           />
-          {props.page.can_duplicate && (
-            <DuplicatePageModal page={props.page} />
-          )}
+          {props.page.can_duplicate && <DuplicatePageModal page={props.page} />}
           <SettingIcon
             style={{ cursor: 'pointer' }}
             onClick={e => {
               window.open(
-                `/manage/${props.page.id}`,
+                `${PAGES.manage}${props.page.id}`,
                 e.ctrlKey ? '_blank' : '_self'
               )
             }}
@@ -129,11 +129,8 @@ export default function Home() {
   const homeStore = useSelector(state => state.home)
 
   useEffect(() => {
-    if (
-      homeStore.activeNodeId &&
-      homeStore.activeNodeData === null
-    ) {
-      dispatch(setNodeData(homeStore.activeNodeId, status => { }))
+    if (homeStore.activeNodeId && homeStore.activeNodeData === null) {
+      dispatch(setNodeData(homeStore.activeNodeId, status => {}))
     }
   }, [homeStore])
   const renderTree = node => {

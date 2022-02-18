@@ -1,14 +1,12 @@
-import * as React from 'react'
-import useStyles from '../ChakraComponent.module.css'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 
+import useStyles from '../ChakraComponent.module.css'
 import {
   TextEditField,
   DropdownWithCaptionField,
   FormHeader
 } from '../editFormFields'
-
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { iconList } from '../icon'
 
@@ -17,22 +15,25 @@ export function ProfilePlaceholderEditForm (props) {
 
   const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
-  const [desc, setDesc] = useState(props.data.children[1])
+  
   const onChangeIcon = e => {
     const newJson = data
     newJson.children[0]['data-icon'] = e.target.value
     setData({...newJson})
   }
+
   const onChangeHeading = e => {
     const newJson = data
     newJson.children[1].children[0].innerText = e.target.value
     setData({ ...newJson })
   }
+  
   const onChangeLink = e => {
     const newJson = data
     newJson.link = e.target.value
     setData({ ...newJson })
   }
+
   const onChangeDesc = e => {
     const newJson = data
     newJson.children[1].children[1].innerText = e.target.value
@@ -48,7 +49,7 @@ export function ProfilePlaceholderEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Profile Placeholder'
@@ -100,7 +101,7 @@ export function ProfilePlaceholderEditForm (props) {
         value={data.link ? data.link : ''}
         onChange={onChangeLink}
         maxLength={200}
-      />
+      />      
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -108,6 +109,6 @@ export function ProfilePlaceholderEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

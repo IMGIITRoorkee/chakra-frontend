@@ -1,4 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles'
+
 import { colors } from '../../../styles/colors.module.css'
 
 const useStyles = makeStyles({
@@ -59,10 +60,6 @@ const useStyles = makeStyles({
     overflowY: 'hidden',
     scrollbarWidth: 'none',
     msOverflowStyle: 'none',
-    // '&::-webkit-scrollbar': {
-    //   width: '0!important',
-    //   color: 'transparent'
-    // },
     alignItems: 'center',
     justifyContent: 'center'
   },

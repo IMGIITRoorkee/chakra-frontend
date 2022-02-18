@@ -9,7 +9,7 @@ import {
   InputLabel,
   MenuItem,
   Select,
-  TextField,
+  TextField
 } from '@material-ui/core'
 import { Autocomplete } from '@material-ui/lab'
 import useStyles from './index.module.css'
@@ -31,8 +31,7 @@ import SearchIcon from '../../../public/assets/icons/search.svg'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
 import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
 import { getUserSearchAPIUrl } from '../../../urls'
-import { CHAKRA_ROLES, GRANT_SUCCESS_201 } from '../../constants'
-
+import { CHAKRA_ROLES, STATUS_201 as GRANT_SUCCESS_201, TOAST_STATUS, STATUS_200 } from '../../constants'
 
 export default function GrantPermissionForm() {
   const classes = useStyles()
@@ -53,13 +52,13 @@ export default function GrantPermissionForm() {
   React.useEffect(() => {
     dispatch(
       getAllNodes(res => {
-        if (res.status === 200) setNodes(res.data)
+        if (res.status === STATUS_200) setNodes(res.data)
         else console.log(res)
       })
     )
     dispatch(
       getJoshFolders(res => {
-        if (res.status === 200) setJoshFolders(res.data)
+        if (res.status === STATUS_200) setJoshFolders(res.data)
         else console.log(res)
       })
     )
@@ -88,8 +87,7 @@ export default function GrantPermissionForm() {
         return true
       } else {
         if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
-          if (!selectedPage)
-            return true
+          if (!selectedPage) return true
         }
       }
     }
@@ -105,7 +103,7 @@ export default function GrantPermissionForm() {
       if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
         dispatch(
           getPages(value.id, res => {
-            if (res.status === 200) setPages(res.data)
+            if (res.status === STATUS_200) setPages(res.data)
             else console.log(res)
           })
         )
@@ -154,10 +152,10 @@ export default function GrantPermissionForm() {
   const showToast = status => {
     switch (status) {
       case GRANT_SUCCESS_201:
-        generateToast('success', 'Permission Granted Successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Permission Granted Successfully')
         break
       default:
-        generateToast('error', 'Permission Grant Failed')
+        generateToast(TOAST_STATUS.ERROR, 'Permission Grant Failed')
         break
     }
   }

@@ -1,25 +1,23 @@
-import * as React from 'react'
-import useStyles from '../ChakraComponent.module.css'
-import { FormHeader, DropdownWithCaptionField } from '../editFormFields'
-import ComponentPalette from '../ComponentPalette'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+
+import useStyles from '../ChakraComponent.module.css'
+import { FormHeader } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
-import { components } from '../config'
 
 export function SixtyFortyContainerEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -27,7 +25,7 @@ export function SixtyFortyContainerEditForm (props) {
 
   const dispatch = useDispatch()
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Sixty Forty Width Container'
@@ -41,31 +39,32 @@ export function SixtyFortyContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function FortySixtyContainerEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
+  
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Forty Sixty Container'
@@ -79,6 +78,6 @@ export function FortySixtyContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

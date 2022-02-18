@@ -1,11 +1,9 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from './ChakraComponent.module.css'
-
 import {
   TextEditField,
-  DropdownWithCaptionField,
   FormHeader,
   ImageEditField
 } from './editFormFields'
@@ -13,7 +11,7 @@ import { SaveButtonGroup } from './saveButtonGroup'
 
 export function ImageEditForm (props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
 
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
@@ -25,25 +23,20 @@ export function ImageEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
-  const menu = [
-    { value: 'Image', key: '1', label: 'Image' },
-    { value: 'FluidImage', key: '2', label: 'Fluid Image' }
-  ]
-
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Image' description='This is a desc' />
       </div>
@@ -68,6 +61,6 @@ export function ImageEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

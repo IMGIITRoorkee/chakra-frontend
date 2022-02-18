@@ -1,4 +1,5 @@
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+
 import { getParent } from '../ChakraComponents/utils'
 
 export const getChildren = node => {
@@ -36,6 +37,7 @@ export const blacklistChildren = [
   'TitleBox',
   'MultiButton'
 ]
+
 export const blacklistFirstChild = ['NormalAccordion', 'Item', 'ImageAccordion']
 
 export const getTitle = props => {

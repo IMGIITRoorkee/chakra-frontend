@@ -1,28 +1,40 @@
 import React, { useState, useEffect } from 'react'
-import TextField from '@material-ui/core/TextField'
-import InputLabel from '@material-ui/core/InputLabel'
-import MenuItem from '@material-ui/core/MenuItem'
-import FormControl from '@material-ui/core/FormControl'
-import Select from '@material-ui/core/Select'
+import { useDispatch } from 'react-redux'
+
+import {
+  TextField,
+  InputLabel,
+  MenuItem,
+  FormControl,
+  Select,
+  Box,
+  Chip,
+  IconButton,
+  Dialog
+} from '@material-ui/core'
 import CloseIcon from '@material-ui/icons/Close'
-import Box from '@material-ui/core/Box'
-import Chip from '@material-ui/core/Chip'
-import useStyles from './index.css'
-import IconButton from '@material-ui/core/IconButton'
-import Dialog from '@material-ui/core/Dialog'
 import Autocomplete from '@material-ui/lab/Autocomplete'
-import { getUserSearchAPIUrl } from '../../../urls'
+
 import { StyledButton } from '../../../styles/button.module.css'
-import { useDispatch, useSelector } from 'react-redux'
+
 import {
   getAllNodes,
   createPage,
   getTemplates
 } from '../../../redux/actions/Home'
-import { apiClient } from '../../utils/apiClient'
+
+import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
-export default function AddPageModal () {
+import { getUserSearchAPIUrl } from '../../../urls'
+import { apiClient } from '../../utils/apiClient'
+import {
+  STATUS_201 as CREATE_SUCCESS,
+  STATUS_200,
+  TOAST_STATUS
+} from '../../constants'
+
+export default function AddPageModal() {
   const styles = useStyles()
   const { generateToast } = useToast()
 
@@ -35,11 +47,9 @@ export default function AddPageModal () {
   const [nodes, setNodes] = useState({})
   const [searchName, setsearchName] = useState('')
   const [options, setOptions] = useState([])
-  const CREATE_SUCCESS = 201
 
   const [createLoading, setCreateLoading] = useState(false)
   const [createState, setCreateState] = useState(CREATE_SUCCESS)
-  const [createMsg, setCreateMsg] = useState('')
 
   const dispatch = useDispatch()
   const handleSearchRequest = () => {
@@ -87,18 +97,20 @@ export default function AddPageModal () {
   }
   const handleClose = () => {
     setOpen(false)
+    setTemplate()
+    setPersonName()
   }
 
   const showToast = res => {
     switch (res.status) {
       case CREATE_SUCCESS:
-        generateToast('success', 'Created Page successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Created Page successfully')
         break
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Create Page failed')
+          generateToast(TOAST_STATUS.ERROR, 'Create Page failed')
         } else {
-          generateToast('error', res.data.msg)
+          generateToast(TOAST_STATUS.ERROR, res.data.msg)
         }
         break
     }
@@ -115,8 +127,9 @@ export default function AddPageModal () {
     dispatch(
       createPage(data, res => {
         setOpen(false)
+        setTemplate()
+        setPersonName()
         setCreateState(res.status)
-        setCreateMsg(res.data)
         setCreateLoading(false)
         showToast(res)
       })
@@ -126,7 +139,7 @@ export default function AddPageModal () {
     setOpen(true)
     dispatch(
       getAllNodes(res => {
-        if (res.status === 200) setNodes(res.data)
+        if (res.status === STATUS_200) setNodes(res.data)
         else {
           console.log(res)
         }
@@ -134,7 +147,7 @@ export default function AddPageModal () {
     )
     dispatch(
       getTemplates(res => {
-        if (res.status === 200) {
+        if (res.status === STATUS_200) {
           setTemplates(res.data)
         }
       })

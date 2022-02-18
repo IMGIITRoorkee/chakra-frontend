@@ -422,5 +422,18 @@ export const CHAKRA_ROLES = Object.freeze({
   JOSH_USER: 'Josh User'
 })
 
-export const GRANT_SUCCESS_201 = 201
-export const GRANT_SUCCESS_200 = 200
+export const STATUS_201 = 201
+export const STATUS_200 = 200
+export const STATUS_400 = 400
+export const STATUS_404 = 404
+
+export const TOAST_STATUS = Object.freeze({
+  SUCCESS: 'success',
+  ERROR: 'error',
+  WARNING: 'warning'
+})
+
+export const POSITION = Object.freeze({
+  VERTICAL : 'top',
+  HORIZONTAL : 'center'
+})

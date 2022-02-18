@@ -1,6 +1,8 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
+
 import {
   TextEditField,
   LinkEditField,
@@ -10,9 +12,9 @@ import {
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { iconList } from '../icon'
 
-export function CompleteInfoCardEditForm (props) {
+export function CompleteInfoCardEditForm(props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -38,20 +40,21 @@ export function CompleteInfoCardEditForm (props) {
     newData.children[1].children[0][e.target.name] = e.target.value
     setData({ ...newData })
   }
-  React.useEffect(() => {
+
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Complete Info Card' description='This is a desc' />
       </div>
@@ -96,7 +99,6 @@ export function CompleteInfoCardEditForm (props) {
           />
         </>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -104,6 +106,6 @@ export function CompleteInfoCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

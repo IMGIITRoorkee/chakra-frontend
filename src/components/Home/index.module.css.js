@@ -1,7 +1,8 @@
 import { makeStyles } from '@material-ui/core/styles'
+
 import { colors } from '../../../styles/colors.module.css'
 
-export const useStyles = makeStyles({
+const useStyles = makeStyles({
   accordion: {
     boxShadow: 'none',
     '&:before': {
@@ -177,3 +178,5 @@ export const useStyles = makeStyles({
     flexWrap: 'wrap'
   }
 })
+
+export default useStyles

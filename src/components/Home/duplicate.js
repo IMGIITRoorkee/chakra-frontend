@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { useStyles } from './index.module.css'
 import { useDispatch, useSelector } from 'react-redux'
+
 import CloseIcon from '@material-ui/icons/Close'
 import {
   Box,
@@ -11,13 +11,19 @@ import {
   TextField,
   Snackbar
 } from '@material-ui/core'
-import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
-import { setNodeData } from '../../../redux/actions/Home'
+
 import { StyledButton } from '../../../styles/button.module.css'
+
 import { duplicatePage } from '../../../redux/actions/Home'
+import { setNodeData } from '../../../redux/actions/Home'
+
+import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
-export default function DuplicatePageModal (props) {
+import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
+import { TOAST_STATUS,STATUS_201 as CREATE_SUCCESS } from '../../constants'
+
+export default function DuplicatePageModal(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
 
@@ -31,8 +37,6 @@ export default function DuplicatePageModal (props) {
       dispatch(
         duplicatePage(props.page.id, duplicateNodeTitle, res => {
           dispatch(setNodeData(homeStore.activeNodeId, () => {}))
-          setCreateState(res.status)
-          setCreateMsg(res.data)
           setCreateLoading(false)
           showToast(res)
         })
@@ -41,7 +45,6 @@ export default function DuplicatePageModal (props) {
     handleCloseDialog()
   }
 
-  //   useEffect(() => {}, [props.page])
   const handleOpenDialog = () => {
     setOpenDialog(true)
   }
@@ -50,28 +53,25 @@ export default function DuplicatePageModal (props) {
     setOpenDialog(false)
   }
 
-  const CREATE_SUCCESS = 201
   const [createLoading, setCreateLoading] = useState(false)
-  const [createState, setCreateState] = useState(CREATE_SUCCESS)
-  const [createMsg, setCreateMsg] = useState('')
 
   const showToast = res => {
     switch (res.status) {
       case CREATE_SUCCESS:
-        generateToast('success', 'Page Duplicated successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Page Duplicated successfully')
         break
       default:
         if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Page Duplication failed')
+          generateToast(TOAST_STATUS.ERROR, 'Page Duplication failed')
         } else {
-          generateToast('error', res.data.msg)
+          generateToast(TOAST_STATUS.ERROR, res.data.msg)
         }
         break
     }
   }
 
   return (
-    <>
+    <React.Fragment>
       <IconButton onClick={handleOpenDialog} style={{ padding: '0px' }}>
         <DuplicateIcon />
       </IconButton>
@@ -121,6 +121,6 @@ export default function DuplicatePageModal (props) {
           </Box>
         </Box>
       </Dialog>
-    </>
+    </React.Fragment>
   )
 }

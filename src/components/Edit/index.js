@@ -1,12 +1,18 @@
-import Grid from '@material-ui/core/Grid'
+import { useEffect } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+
+import { 
+  Box,
+  Grid 
+} from '@material-ui/core'
+
+import { getPageJson } from '../../../redux/actions/Edit'
+
+import useStyles from './index.module.css'
 import EditForm from './ChakraComponents'
 import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
-import { getPageJson } from '../../../redux/actions/Edit'
-import useStyles from './Edit.module.css'
-import { useSelector, useDispatch } from 'react-redux'
-import { useEffect } from 'react'
-import { Box } from '@material-ui/core'
+import { STATUS_200 } from '../../constants'
 
 export default function Edit (props) {
   const classes = useStyles()
@@ -16,7 +22,7 @@ export default function Edit (props) {
   useEffect(() => {}, [pageJson])
 
   const callback = res => {
-    if (res !== 200) {
+    if (res !== STATUS_200) {
       console.log(res)
     }
   }
@@ -34,7 +40,6 @@ export default function Edit (props) {
       container
       direction='row'
       className={classes.editGrid}
-      // spacing={4}
     >
       <Grid xs={3} key='0' item className={classes.gridItem}>
         <ComponentTree pageId={props.pageId} />

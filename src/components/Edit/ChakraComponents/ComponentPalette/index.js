@@ -1,4 +1,6 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import clsx from 'clsx'
 
 import {
   Box,
@@ -10,7 +12,10 @@ import {
 } from '@material-ui/core'
 import { withStyles } from '@material-ui/core/styles'
 
-// import AccordianIcon from '../../../../../public/assets/icons/component-icons/accordian.svg'
+import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
+
+import { setPageJson } from '../../../../../redux/actions/Edit'
+
 import useStyles from './ComponentPalette.module.css'
 import DescriptionIcon from '../../../../../public/assets/icons/component-icons/description.svg'
 import { components } from '../config'
@@ -55,11 +60,8 @@ import AlumniList from '../../../../../public/assets/icons/component-icons/alumn
 import StudentList from '../../../../../public/assets/icons/component-icons/student_list.svg'
 import ProfilePlaceholder from '../../../../../public/assets/icons/component-icons/placeholder_card.svg'
 import GalleryIcon from '../../../../../public/assets/icons/component-icons/gallery.svg'
-import { useSelector, useDispatch } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
-import clsx from 'clsx'
-import { setPageJson } from '../../../../../redux/actions/Edit'
-import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
+import { STATUS_200 } from '../../../../constants'
 
 const StyledMenu = withStyles({
   list: {
@@ -103,13 +105,15 @@ const ICON_LIST = [
 
 export function GetIcon (props) {
   const classes = useStyles()
-  const [className, setClassName] = React.useState(classes.paletteIcon)
-  React.useEffect(() => {
+  const [className, setClassName] = useState(classes.paletteIcon)
+
+  useEffect(() => {
     if (props.open === true) setClassName(classes.paletteIconOpen)
     else {
       setClassName(classes.paletteIcon)
     }
   }, [props.open])
+
   switch (props.component) {
     case 'Description':
       return <DescriptionIcon className={className} />
@@ -207,21 +211,22 @@ export function GetIcon (props) {
 }
 
 export default function ComponentPalette (props) {
-  const [open, setOpen] = React.useState({})
-  const [activeButtons, setActiveButtons] = React.useState([])
-  const [anchorEl, setAnchorEl] = React.useState(null)
+  const [open, setOpen] = useState({})
+  const [activeButtons, setActiveButtons] = useState([])
+  const [anchorEl, setAnchorEl] = useState(null)
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const dispatch = useDispatch()
 
-  React.useEffect(() => {
+  useEffect(() => {
     const activeKeyword = props.activeKeyword ? props.activeKeyword : 'active'
     const active = getActive(props.componentLabel, activeKeyword)
     if (active !== null) {
       setActiveButtons(active)
     }
   }, [props])
-  React.useEffect(() => {}, [activeButtons])
+
+  useEffect(() => {}, [activeButtons])
 
   const onClick = (e, entry) => {
     if (entry[1].types) {
@@ -234,6 +239,7 @@ export default function ComponentPalette (props) {
       else addComponent(entry)
     }
   }
+
   const addComponent = entry => {
     const newJson = addChildComponentJSON(
       editStore.activeComponentId,
@@ -242,12 +248,13 @@ export default function ComponentPalette (props) {
     )
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
+        if (status !== STATUS_200) {
           console.log('Error setting page JSON')
         }
       })
     )
   }
+  
   return (
     <Box display='flex' alignItems='center'>
       <StyledTypographyLight
@@ -290,9 +297,10 @@ export default function ComponentPalette (props) {
                 }}
                 onKeyDown={e => e.stopPropagation()}
               >
+                
                 {Object.entries(entry[1].types).map(childEntry => (
                   <MenuItem
-                    key={childEntry.key}
+                    key={childEntry.keys}
                     disableRipple
                     onClick={e => {
                       onClick(e, childEntry)

@@ -1,5 +1,6 @@
-import { Snackbar } from '@material-ui/core'
 import React, { createContext, useContext, useState } from 'react'
+
+import { Snackbar } from '@material-ui/core'
 import MuiAlert from '@material-ui/lab/Alert'
 
 const vertical = 'top'
@@ -23,7 +24,7 @@ const ToastProvider = ({ children }) => {
   }
 
   return (
-    <>
+    <React.Fragment>
       <ToastContext.Provider value={{ generateToast: generateToast }}>
         <Snackbar
           anchorOrigin={{ vertical, horizontal }}
@@ -42,7 +43,7 @@ const ToastProvider = ({ children }) => {
         </Snackbar>
         {children}
       </ToastContext.Provider>
-    </>
+    </React.Fragment>
   )
 }
 export default ToastProvider

@@ -1,12 +1,10 @@
-import * as React from 'react'
-import { Box, Divider } from '@material-ui/core'
-import useStyles from './ChakraComponent.module.css'
-
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { getComponentJson, getParentContainer } from './utils'
 
+import { Box, Divider } from '@material-ui/core'
+
+import useStyles from './ChakraComponent.module.css'
 import { ContainerInfoHeader } from './editFormFields'
-
 import { DescriptionEditForm } from './description'
 import { TabEditForm, TabContainerEditForm } from './tabs'
 import { LinkEditForm } from './link'
@@ -66,11 +64,13 @@ import {
 } from './accordian'
 import { IframeEditForm } from './iframe'
 
+import { getComponentJson, getParentContainer } from './utils'
+
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
-  const [componentData, setComponentData] = React.useState({})
+  const [componentData, setComponentData] = useState({})
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (editStore.isLoaded === true) {
       if (editStore.activeComponentId) {
         setComponentData(
@@ -158,7 +158,6 @@ function SelectFormType (props) {
             data={componentData}
           />
         )
-
       case 'StatsCard':
         return <StatsCardEditForm pageId={props.pageId} data={componentData} />
       case 'NumberedCard':
@@ -303,26 +302,26 @@ function SelectFormType (props) {
           <MultiButtonEditForm pageId={props.pageId} data={componentData} />
         )
       default:
-        return <></>
+        return <React.Fragment></React.Fragment>
     }
   } else {
     // Correct this to return correct loaded screen
-    return <></>
+    return <React.Fragment></React.Fragment>
   }
 }
 
 export default function EditForm (props) {
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
-  // const containerType = 'HalfWidthContainer' // Will come from props
-  const [containerType, setContainerType] = React.useState('FullWidthContainer')
-  React.useEffect(() => {
+  const [containerType, setContainerType] = useState('FullWidthContainer')
+
+  useEffect(() => {
     setContainerType(
       getParentContainer(editStore.activeComponentId, editStore.pageJson)
     )
   }, [editStore])
+  
   return (
-    // <div>
     <Box fullWidth className={classes.editBox}>
       <Box className={classes.innerBox}>
         <ContainerInfoHeader containerType={containerType} />
@@ -332,6 +331,5 @@ export default function EditForm (props) {
         <SelectFormType pageId={props.pageId} />
       </Box>
     </Box>
-    // </div>
   )
 }

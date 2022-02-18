@@ -1,7 +1,8 @@
 import { makeStyles } from '@material-ui/core/styles'
+
 import { colors } from '../../../styles/colors.module.css'
 
-export const useStyles = makeStyles({
+const useStyles = makeStyles({
   menuEditorContainer: {
     display: 'flex',
     flexDirection: 'column',
@@ -102,3 +103,5 @@ export const useStyles = makeStyles({
     }
   }
 })
+
+export default useStyles

@@ -1,3 +1,6 @@
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import {
   Box,
   Divider,
@@ -8,27 +11,30 @@ import {
   Select,
   TextField
 } from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
+import SaveIcon from '@material-ui/icons/Save'
+
 import { StyledButton } from '../../../styles/button.module.css'
 import {
   StyledTypographyDark,
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
-import { useStyles } from './index.module.css'
-import DeleteIcon from '../../../public/assets/icons/delete.svg'
-import EditIcon from '../../../public/assets/icons/edit.svg'
 import { colors } from '../../../styles/colors.module.css'
-import SaveIcon from '@material-ui/icons/Save'
-import { useDispatch, useSelector } from 'react-redux'
+
 import {
   getAllMenus,
   getMenu,
   resetMenu,
   updateMenu
 } from '../../../redux/actions/Menu'
+
+import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
-export default function MenuEditor () {
+import DeleteIcon from '../../../public/assets/icons/delete.svg'
+import EditIcon from '../../../public/assets/icons/edit.svg'
+import { TOAST_STATUS, STATUS_200 } from '../../constants'
+
+export default function MenuEditor() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const { generateToast } = useToast()
@@ -114,7 +120,7 @@ export default function MenuEditor () {
     menuItems.map(item => {
       if (item.title === newNode.title) {
         isTitleAvailable = false
-        generateToast('error', 'Node with same name already exists')
+        generateToast(TOAST_STATUS.ERROR, 'Node with same name already exists')
         return
       }
     })
@@ -143,9 +149,7 @@ export default function MenuEditor () {
         updatedMenu.menu[selectedNode.node].sub_menu[selectedNode.subNode]
       subMenu.link = menuItems[rootIndex].link
     } else if (selectedNode.node !== '' && selectedNode.node !== undefined) {
-      rootIndex = menuItems.findIndex(
-        item => item.title === selectedNode.node
-      )
+      rootIndex = menuItems.findIndex(item => item.title === selectedNode.node)
       subMenu = updatedMenu.menu[selectedNode.node]
       subMenu.link = menuItems[rootIndex].link
     }
@@ -165,8 +169,8 @@ export default function MenuEditor () {
     subMenu.sub_menu = newObj
     dispatch(
       updateMenu(menuStore.menu.id, updatedMenu.menu, status => {
-        if (status === 200) generateToast('success', 'Menu updated')
-        else generateToast('error', 'Menu updation failed')
+        if (status === STATUS_200) generateToast(TOAST_STATUS.SUCCESS, 'Menu updated')
+        else generateToast(TOAST_STATUS.ERROR, 'Menu updation failed')
       })
     )
   }

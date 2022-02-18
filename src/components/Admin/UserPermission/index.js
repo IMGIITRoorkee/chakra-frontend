@@ -9,7 +9,7 @@ import {
   Select,
   Tab,
   Tabs,
-  TextField,
+  TextField
 } from '@material-ui/core'
 import React, { useEffect, useState } from 'react'
 import useStyles from './index.module.css'
@@ -38,8 +38,11 @@ import { getUserSearchAPIUrl } from '../../../../urls'
 import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
 import ViewPermission from './viewPermission'
 import { useToast } from '../../../hooks/toastProvider'
-import { CHAKRA_ROLES, GRANT_SUCCESS_201 } from '../../../constants'
-
+import {
+  CHAKRA_ROLES,
+  STATUS_201 as GRANT_SUCCESS_201,
+  TOAST_STATUS
+} from '../../../constants'
 
 function UserPermissionManagement({ activeSpecialNode }) {
   const classes = useStyles()
@@ -274,8 +277,8 @@ function UserPermissionManagement({ activeSpecialNode }) {
         pk:
           selectedNodes.length > 0
             ? selectedNodes.map(node => {
-              return node.id
-            })
+                return node.id
+              })
             : [specialNode.id]
       }
     } else if (grantRole === CHAKRA_ROLES.PAGE_MAINTAINER) {
@@ -310,10 +313,10 @@ function UserPermissionManagement({ activeSpecialNode }) {
   const showToast = status => {
     switch (status) {
       case GRANT_SUCCESS_201:
-        generateToast('success', 'Permission Granted Successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Permission Granted Successfully')
         break
       default:
-        generateToast('error', 'Permission Grant Failed')
+        generateToast(TOAST_STATUS.ERROR, 'Permission Grant Failed')
         break
     }
   }

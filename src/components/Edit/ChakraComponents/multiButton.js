@@ -1,13 +1,11 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from './ChakraComponent.module.css'
 import {
   FormHeader,
-  DropdownWithCaptionField,
   LinkEditField
 } from './editFormFields'
-
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 
 export function MultiButtonEditForm (props) {
@@ -37,7 +35,7 @@ export function MultiButtonEditForm (props) {
   }
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='MultiButton' description='This is MultiButton' />
       </div>
@@ -62,6 +60,6 @@ export function MultiButtonEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

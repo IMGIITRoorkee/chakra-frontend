@@ -1,25 +1,25 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
+import { components } from '../config'
 import { FormHeader, DropdownWithCaptionField } from '../editFormFields'
 import ComponentPalette from '../ComponentPalette'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
-import { components } from '../config'
 
 export function HalfWidthContainerEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -27,14 +27,13 @@ export function HalfWidthContainerEditForm (props) {
 
   const dispatch = useDispatch()
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Half Width Container'
           description='Basic Half Width container to put two components parallely in equal partitions'
         />
       </div>
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -42,23 +41,23 @@ export function HalfWidthContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function FirstContainerEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -66,7 +65,7 @@ export function FirstContainerEditForm (props) {
 
   const dispatch = useDispatch()
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='First Half Container'
@@ -90,13 +89,11 @@ export function FirstContainerEditForm (props) {
             : components.FirstContainer.optional_fields['background'][0]
         }
       />
-
       <ComponentPalette
         componentLabel='FirstContainer'
         pageId={props.pageId}
         activeKeyword={data.activeKeyword}
       />
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -104,31 +101,32 @@ export function FirstContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function SecondContainerEditForm (props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
+  
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Second Half Container'
@@ -157,7 +155,6 @@ export function SecondContainerEditForm (props) {
         pageId={props.pageId}
         activeKeyword={data.activeKeyword}
       />
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -165,6 +162,6 @@ export function SecondContainerEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

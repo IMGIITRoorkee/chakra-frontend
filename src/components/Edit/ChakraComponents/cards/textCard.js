@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
@@ -7,7 +7,7 @@ import { SaveButtonGroup } from '../saveButtonGroup'
 
 export function TextCardEditForm (props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -27,20 +27,20 @@ export function TextCardEditForm (props) {
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Text Card'
@@ -48,7 +48,7 @@ export function TextCardEditForm (props) {
         />
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <TextEditField
             name='leftTitle'
             onChange={onChangeLeftTitle}
@@ -84,9 +84,8 @@ export function TextCardEditForm (props) {
             value={data.children[2].innerText ? data.children[2].innerText : ''}
             maxLength={80}
           />
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -94,6 +93,6 @@ export function TextCardEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

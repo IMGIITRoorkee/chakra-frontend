@@ -1,32 +1,34 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
 import useStyles from '../ChakraComponent.module.css'
+import { components } from '../config'
 import { FormHeader, DropdownWithCaptionField } from '../editFormFields'
 import ComponentPalette from '../ComponentPalette'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from '../saveButtonGroup'
-import { components } from '../config'
 
 export function FullWidthContainerEditForm(props) {
   const classes = useStyles()
 
-  const [data, setData] = React.useState(props.data)
+  const [data, setData] = useState(props.data)
   const editStore = useSelector(state => state.edit)
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   const dispatch = useDispatch()
+
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Full Width Container'
@@ -68,6 +70,6 @@ export function FullWidthContainerEditForm(props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

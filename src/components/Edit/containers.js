@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React from 'react'
 
 import FullWidthIcon from '../../../public/assets/icons/container-icons-small/fullwidth.svg'
 import HalfWidthIcon from '../../../public/assets/icons/container-icons-small/halfwidth.svg'

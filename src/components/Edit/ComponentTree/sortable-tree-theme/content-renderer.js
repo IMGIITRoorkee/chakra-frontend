@@ -1,5 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+
 import styles from './content-renderer.module.scss'
 
 function isDescendant (older, younger) {
@@ -12,9 +13,8 @@ function isDescendant (older, younger) {
   )
 }
 
-// eslint-disable-next-line react/prefer-stateless-function
+
 function FileThemeNodeContentRenderer (props) {
-  // render () {
   const {
     scaffoldBlockPxWidth,
     toggleChildrenVisibility,
@@ -113,7 +113,6 @@ function FileThemeNodeContentRenderer (props) {
           }
         />
       )}
-
       <div
         className={
           styles.rowWrapper +
@@ -150,7 +149,7 @@ function FileThemeNodeContentRenderer (props) {
                   <div className={styles.rowToolbar}>
                     {icons.map((icon, index) => (
                       <div
-                        key={index} // eslint-disable-line react/no-array-index-key
+                        key={index} 
                         className={styles.toolbarButton}
                       >
                         {icon}
@@ -176,7 +175,7 @@ function FileThemeNodeContentRenderer (props) {
                 >
                   {buttons.map((btn, index) => (
                     <div
-                      key={index} // eslint-disable-line react/no-array-index-key
+                      key={index}
                       className={styles.toolbarButton}
                     >
                       {btn}
@@ -190,7 +189,6 @@ function FileThemeNodeContentRenderer (props) {
       </div>
     </div>
   )
-
   return canDrag
     ? connectDragSource(nodeContent, { dropEffect: 'copy' })
     : nodeContent

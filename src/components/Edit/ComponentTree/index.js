@@ -1,17 +1,22 @@
-import * as React from 'react'
-import { useEffect } from 'react'
-import 'react-sortable-tree/style.css'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import SortableTree from 'react-sortable-tree'
+import 'react-sortable-tree/style.css'
+
 import { Divider, Box } from '@material-ui/core'
-import AddSection from '../AddSection'
+
+import { StyledTypographyDark } from '../../../../styles/typography.module.css'
+
 import {
   setActiveComponentId,
   setPageJson
 } from '../../../../redux/actions/Edit'
+
+import AddSection from '../AddSection'
 import useStyles from './ComponentTree.module.css'
+import CustomTheme from './sortable-tree-theme'
+
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'
-import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 import {
   getTitle,
   getChildren,
@@ -19,15 +24,13 @@ import {
   blacklistChildren,
   blacklistFirstChild
 } from './utils'
-
 import {
   getActive,
   getComponentJson,
   deleteComponent,
   getParent
 } from '../ChakraComponents/utils'
-
-import CustomTheme from './sortable-tree-theme'
+import { STATUS_200 } from '../../../constants'
 
 const deleteBlacklist = [
   'FirstContainer',
@@ -39,7 +42,7 @@ const deleteBlacklist = [
 export default function ComponentTree(props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
-  const [data, setData] = React.useState([])
+  const [data, setData] = useState([])
   const dispatch = useDispatch()
 
   const setComponentId = id => {
@@ -240,6 +243,7 @@ export default function ComponentTree(props) {
   const onMoveNode = ({ treeData }) => {
     const newBodyChildren = generateJsonBack([...treeData])
     const newJson = editStore.pageJson
+
     // First Insert the Menu child, and then the Header child at the start of array
     if (newJson.children[1].children[1].label === 'Menu') {
       newBodyChildren.unshift(newJson.children[1].children[1])
@@ -251,7 +255,7 @@ export default function ComponentTree(props) {
     newJson.children[1].children = newBodyChildren
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) console.log(status)
+        if (status !== STATUS_200) console.log(status)
       })
     )
   }
@@ -271,6 +275,7 @@ export default function ComponentTree(props) {
     })
     return nodes
   }
+
   const refactorTree = nodes => {
     nodes = nodes?.map(node => {
       return {
@@ -281,6 +286,7 @@ export default function ComponentTree(props) {
     })
     return nodes
   }
+
   const setExpanded = nodes => {
     let exp = false
     nodes = nodes?.map(node => {
@@ -301,6 +307,7 @@ export default function ComponentTree(props) {
     })
     return [nodes, exp]
   }
+  
   useEffect(() => {}, [data])
 
   useEffect(() => {
@@ -387,13 +394,13 @@ export default function ComponentTree(props) {
   }
 
   return (
-    <div className={classes.box}>
+    <Box className={classes.box}>
       <Box height='92%'>
         <StyledTypographyDark className={classes.heading}>
           Page Index
         </StyledTypographyDark>
         <Divider variant='middle' style={{ marginBottom: '3%' }} />
-        <div className={classes.treeBox}>
+        <Box className={classes.treeBox}>
           <SortableTree
             theme={CustomTheme}
             treeData={[...data]}
@@ -413,9 +420,9 @@ export default function ComponentTree(props) {
             canDrop={canDrop}
             canDrag={canDrag}
           />
-        </div>
+        </Box>
       </Box>
       <AddSection pageId={props.pageId} />
-    </div>
+    </Box>
   )
 }

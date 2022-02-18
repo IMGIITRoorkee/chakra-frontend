@@ -16,6 +16,8 @@ import {
 import { deletePage } from '../../../../redux/actions/Manage'
 import { useToast } from '../../../hooks/toastProvider'
 
+import { TOAST_STATUS } from '../../../constants'
+
 export default function DeletePageModal(props) {
   const dispatch = useDispatch()
   const { generateToast } = useToast()
@@ -27,10 +29,10 @@ export default function DeletePageModal(props) {
   const showToast = status => {
     switch (status) {
       case DELETE_SUCCESS:
-        generateToast('success', 'Deleted Page successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Deleted Page successfully')
         break
       default:
-        generateToast('error', 'Delete Page failed')
+        generateToast(TOAST_STATUS.ERROR, 'Delete Page failed')
         break
     }
   }

@@ -1,22 +1,24 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+
+import { StyledTypographyLight } from '../../../../styles/typography.module.css'
+
+import { setPageJson } from '../../../../redux/actions/Edit'
+
 import useStyles from './ChakraComponent.module.css'
 import {
   TextEditField,
   FormHeader,
   DropdownWithCaptionField
 } from './editFormFields'
-
-import { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 import { iconList } from './icon'
 
-import { setPageJson } from '../../../../redux/actions/Edit'
 import { addChildComponentJSON } from './utils'
-import { StyledTypographyLight } from '../../../../styles/typography.module.css'
+import { STATUS_200 } from '../../../constants'
 
 export function ListEditForm (props) {
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
   const dispatch = useDispatch()
@@ -26,7 +28,7 @@ export function ListEditForm (props) {
     { value: 'BlueBasicList', key: '2', label: 'Blue Basic List' }
   ]
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -88,14 +90,14 @@ export function ListEditForm (props) {
     )
     dispatch(
       setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
+        if (status !== STATUS_200) {
           console.log('Error setting page JSON')
         }
       })
     )
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -107,7 +109,7 @@ export function ListEditForm (props) {
   ]
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Icon' description='This is a desc' />
       </div>
@@ -142,16 +144,16 @@ export function ListEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
 export function BulletedListEditForm (props) {
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
   const dispatch = useDispatch()
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -164,14 +166,14 @@ export function BulletedListEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader title='Icon' description='This is a desc' />
       </div>
@@ -191,7 +193,7 @@ export function BulletedListEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
@@ -231,7 +233,7 @@ export function ListItemEditForm (props) {
     }
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (props.data.children && props.data.children[0].label === 'Content') {
       setData({
         ...props.data.children[0]
@@ -245,14 +247,14 @@ export function ListItemEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <div>
           <FormHeader title='List Item' description='This is a desc' />
         </div>
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <TextEditField
             name='title'
             onChange={onChangeTitle}
@@ -281,9 +283,8 @@ export function ListItemEditForm (props) {
               }
             />
           )}
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -300,7 +301,7 @@ export function ListItemEditForm (props) {
         }
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
@@ -316,6 +317,7 @@ export function NoticeItemEditForm (props) {
       ...newData
     })
   }
+
   const onNoticeTitleChange = e => {
     const newData = data
     newData.children[0].children[0].innerText = e.target.value
@@ -323,6 +325,7 @@ export function NoticeItemEditForm (props) {
       ...newData
     })
   }
+  
   const onNoticeDateChange = e => {
     const newData = data
     newData.children[0].children[1].innerText = e.target.value
@@ -331,7 +334,7 @@ export function NoticeItemEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -340,14 +343,13 @@ export function NoticeItemEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Noticeboard Item'
           description='Add tour notice item here. Dont forget to fill the title bar child!'
         />
       </div>
-
       <TextEditField
         fieldName='Notice Title'
         size='large'
@@ -384,7 +386,7 @@ export function NoticeItemEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
@@ -400,6 +402,7 @@ export function EventItemEditForm (props) {
       ...newData
     })
   }
+
   const onEventDescChange = e => {
     const newData = data
     newData.children[0].children[1].innerText = e.target.value
@@ -416,7 +419,7 @@ export function EventItemEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -425,14 +428,13 @@ export function EventItemEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Event Item'
           description='Add your Event Item here!'
         />
       </div>
-
       <TextEditField
         fieldName='Event Title'
         size='large'
@@ -486,7 +488,7 @@ export function EventItemEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }
 
@@ -502,6 +504,7 @@ export function PublicationItemEditForm (props) {
       ...newData
     })
   }
+
   const onButtonTextChange = e => {
     const newData = data
     newData.children[0].children[1].innerText = e.target.value
@@ -509,6 +512,7 @@ export function PublicationItemEditForm (props) {
       ...newData
     })
   }
+  
   const onAuthorChange = e => {
     const newData = data
     newData.children[1].innerText = e.target.value
@@ -516,6 +520,7 @@ export function PublicationItemEditForm (props) {
       ...newData
     })
   }
+  
   const onTitleChange = e => {
     const newData = data
     newData.children[2].innerText = e.target.value
@@ -532,7 +537,7 @@ export function PublicationItemEditForm (props) {
     })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
@@ -541,14 +546,13 @@ export function PublicationItemEditForm (props) {
   const dispatch = useDispatch()
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Publication Item'
           description='Add your Publication here!'
         />
       </div>
-
       <TextEditField
         fieldName='ISBN Code'
         size='large'
@@ -602,6 +606,6 @@ export function PublicationItemEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

@@ -1,5 +1,6 @@
 import React, { Children, cloneElement } from 'react'
 import PropTypes from 'prop-types'
+
 import styles from './tree-node-renderer.module.scss'
 
 function FileThemeTreeNodeRenderer (props) {

@@ -8,6 +8,8 @@ import { StyledButton } from '../../../../styles/button.module.css'
 import { updateManagePageJson } from '../../../../redux/actions/Manage'
 import { useToast } from '../../../hooks/toastProvider'
 
+import { TOAST_STATUS } from '../../../constants'
+
 const PageSEO = ({ pid }) => {
   const classes = useStyles()
   const { generateToast } = useToast()
@@ -16,7 +18,7 @@ const PageSEO = ({ pid }) => {
   const [data, setData] = useState({ title: '', description: '', search: '' })
   const dispatch = useDispatch()
 
-  const getJson = (children) => {
+  const getJson = children => {
     const titleJson = children.find(child => child.name === 'title')
     const descriptionJson = children.find(child => child.name === 'description')
     const searchJson = children.find(child => child.name === 'keywords')
@@ -42,7 +44,7 @@ const PageSEO = ({ pid }) => {
     })
   }, [pageJson])
 
-  useEffect(() => { }, [data])
+  useEffect(() => {}, [data])
 
   const handleChange = name => e => {
     const value = e.target.value
@@ -57,16 +59,16 @@ const PageSEO = ({ pid }) => {
   const showToast = status => {
     switch (status) {
       case UPDATE_SUCCESS:
-        generateToast('success', 'Updated Page successfully')
+        generateToast(TOAST_STATUS.SUCCESS, 'Updated Page successfully')
         break
       case DRAFT_NOT_FOUND:
         generateToast(
-          'warning',
+          TOAST_STATUS.WARNING,
           'Please edit and save something to Update the page'
         )
         break
       default:
-        generateToast('error', 'Update Page failed')
+        generateToast(TOAST_STATUS.ERROR, 'Update Page failed')
         break
     }
   }
@@ -117,7 +119,7 @@ const PageSEO = ({ pid }) => {
       flexDirection='column'
       className={classes.gridItemContainer}
     >
-      <Typography className={classes.gridItemHeading}>Page SEO</Typography>
+      <Typography className={classes.gridItemHeading}> Page SEO </Typography>{' '}
       <Box
         display='flex'
         flexDirection='column'
@@ -126,7 +128,7 @@ const PageSEO = ({ pid }) => {
         <Box className={classes.inputFieldContainer}>
           <Typography className={classes.inputFieldTitle}>
             Add meta title here:
-          </Typography>
+          </Typography>{' '}
           <TextField
             fullWidth
             id='outlined-basic'
@@ -135,12 +137,12 @@ const PageSEO = ({ pid }) => {
             className={classes.inputField}
             onChange={handleChange('title')}
             value={data.title}
-          />
-        </Box>
+          />{' '}
+        </Box>{' '}
         <Box className={classes.inputFieldContainer}>
           <Typography className={classes.inputFieldTitle}>
             Add meta description here:
-          </Typography>
+          </Typography>{' '}
           <TextField
             fullWidth
             id='outlined-basic'
@@ -149,12 +151,12 @@ const PageSEO = ({ pid }) => {
             value={data.description}
             onChange={handleChange('description')}
             className={classes.inputField}
-          />
-        </Box>
+          />{' '}
+        </Box>{' '}
         <Box className={classes.inputFieldContainer}>
           <Typography className={classes.inputFieldTitle}>
             Add search keywords here:
-          </Typography>
+          </Typography>{' '}
           <TextField
             fullWidth
             id='outlined-basic'
@@ -163,18 +165,18 @@ const PageSEO = ({ pid }) => {
             value={data.search}
             onChange={handleChange('search')}
             className={classes.inputField}
-          />
-        </Box>
+          />{' '}
+        </Box>{' '}
         <Box display='flex' justifyContent='end'>
           <StyledButton
             variant='contained'
             onClick={handleSubmit}
             disabled={updateLoading}
           >
-            Update
-          </StyledButton>
-        </Box>
-      </Box>
+            Update{' '}
+          </StyledButton>{' '}
+        </Box>{' '}
+      </Box>{' '}
     </Box>
   )
 }

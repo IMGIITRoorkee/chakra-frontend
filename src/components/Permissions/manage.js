@@ -35,13 +35,11 @@ import { useToast } from '../../hooks/toastProvider'
 import DeleteIcon from '../../../public/assets/icons/delete.svg'
 import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
-import { CHAKRA_ROLES, GRANT_SUCCESS_200 } from '../../constants'
-
+import { CHAKRA_ROLES, STATUS_200 as GRANT_SUCCESS_200, TOAST_STATUS } from '../../constants'
 
 const NODE_MAINTAINER = 'nod'
 const PAGE_MAINTAINER = 'pag'
 const JOSH_USER = 'jos'
-
 
 const getRoleDisplayName = role => {
   switch (role) {
@@ -57,8 +55,7 @@ const getRoleDisplayName = role => {
 function PermissionsTable(props) {
   const classes = useStyles()
 
-  React.useEffect(() => {
-  }, [props, props.permission])
+  React.useEffect(() => {}, [props, props.permission])
 
   return (
     <Box className={classes.gridItemContainer}>
@@ -134,12 +131,12 @@ export default function ManagePermissionForm() {
               switch (res.status) {
                 case GRANT_SUCCESS_200:
                   setPermissionData(res.data)
-                  generateToast('success', 'Permission Deleted')
+                  generateToast(TOAST_STATUS.SUCCESS, 'Permission Deleted')
                   setDisabled(false)
                   handleReset()
                   break
                 default:
-                  generateToast('error', 'Unable to delete Permission')
+                  generateToast(TOAST_STATUS.ERROR, 'Unable to delete Permission')
                   showToast(res.status)
                   break
               }
@@ -174,7 +171,7 @@ export default function ManagePermissionForm() {
       })
     )
   }, [])
-  React.useEffect(() => { }, [permissionData])
+  React.useEffect(() => {}, [permissionData])
 
   const handleReset = event => {
     setSelectedPage('')
@@ -191,8 +188,7 @@ export default function ManagePermissionForm() {
         return true
       } else {
         if (role === CHAKRA_ROLES.PAGE_MAINTAINER) {
-          if (!selectedPage)
-            return true
+          if (!selectedPage) return true
         }
       }
     }

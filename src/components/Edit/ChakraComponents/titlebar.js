@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from './ChakraComponent.module.css'
@@ -12,7 +12,7 @@ import { components } from './config'
 
 export function TitleBarEditForm (props) {
   const classes = useStyles()
-  const [data, setData] = React.useState({})
+  const [data, setData] = useState({})
   const dispatch = useDispatch()
   const editStore = useSelector(state => state.edit)
 
@@ -21,26 +21,27 @@ export function TitleBarEditForm (props) {
     newData.children[0].innerText = e.target.value
     setData({ ...newData })
   }
+
   const onChangeLink = e => {
     const newData = data
     newData.children[1][e.target.name] = e.target.value
     setData({ ...newData })
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     setData({
       ...props.data
     })
   }, [props.data, editStore])
 
   return (
-    <>
+    <React.Fragment>
       <div className={classes.typeSelectHeader}>
         <FormHeader
           title='Title Bar'
@@ -48,7 +49,7 @@ export function TitleBarEditForm (props) {
         />
       </div>
       {data.children && (
-        <>
+        <React.Fragment>
           <TextEditField
             name='leftTitle'
             onChange={onChangeLeftTitle}
@@ -89,9 +90,8 @@ export function TitleBarEditForm (props) {
             value={data.children[1].innerText ? data.children[1].innerText : ''}
             maxLength={40}
           />
-        </>
+        </React.Fragment>
       )}
-
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}
@@ -99,6 +99,6 @@ export function TitleBarEditForm (props) {
         data={data}
         pageJson={editStore.pageJson}
       />
-    </>
+    </React.Fragment>
   )
 }

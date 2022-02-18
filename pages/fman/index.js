@@ -11,7 +11,7 @@ import { getAllRootFoldersRequest } from '../../redux/actions/Filemanager/Folder
 import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
 
-export default function FilemanagerRootView () {
+export default function FilemanagerRootView() {
   const loggedIn = useSelector(state => state.login)
   const { generateToast } = useToast()
   const dispatch = useDispatch()

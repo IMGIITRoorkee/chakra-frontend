@@ -1,4 +1,6 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
+import clsx from 'clsx'
+
 import {
   Box,
   TextField,
@@ -6,17 +8,20 @@ import {
   FormControl,
   TextareaAutosize
 } from '@material-ui/core'
-import ContainerIcon, { containers } from '../containers'
-import useStyles from './ChakraComponent.module.css'
+
 import {
   StyledTypographyLight,
   StyledTypographyDark
 } from '../../../../styles/typography.module.css'
+
+import ContainerIcon, { containers } from '../containers'
+import useStyles from './ChakraComponent.module.css'
+
 import { getImages } from './utils'
-import clsx from 'clsx'
 
 export function TextEditField (props) {
   const classes = useStyles()
+
   return (
     <FormControl className={classes.textEditFormControl}>
       <StyledTypographyLight
@@ -91,6 +96,7 @@ export function DropdownWithCaptionField (props) {
 
 export function ContainerInfoHeader (props) {
   const classes = useStyles()
+  
   return (
     <Box component='span' className={classes.containerInfoHeader}>
       <span style={{ display: 'flex', alignItems: 'center' }}>
@@ -146,14 +152,14 @@ export function FormHeader (props) {
 }
 
 export function ImageEditField (props) {
-  const [imagesList, setImagesList] = React.useState([])
+  const [imagesList, setImagesList] = useState([])
 
-  React.useEffect(() => {
+  useEffect(() => {
     getImages(props.pageId, setImagesList)
   }, [props.pageId])
 
-  React.useEffect(() => {}, [props])
-  if (imagesList.length === 0) return <></>
+  useEffect(() => {}, [props])
+  if (imagesList.length === 0) return <React.Fragment></React.Fragment>
   return (
     <DropdownWithCaptionField
       name='src'

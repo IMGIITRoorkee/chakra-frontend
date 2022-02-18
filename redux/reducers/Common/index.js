@@ -1,4 +1,4 @@
-import * as types from '../../types'
+import { SET_PAGE_INFO } from '../../types'
 
 const initialState = {
   pageInfo: null
@@ -6,7 +6,7 @@ const initialState = {
 
 const commonReducer = (state = initialState, { type, payload }) => {
   switch (type) {
-    case types.SET_PAGE_INFO:
+    case SET_PAGE_INFO:
       return {
         ...state,
         pageInfo: payload

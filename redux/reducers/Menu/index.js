@@ -1,4 +1,4 @@
-import { GET_ALL_MENUS, GET_MENU, RESET_MENU, UPDATE_MENU } from '../../types'
+import { GET_ALL_MENUS, GET_MENU, UPDATE_MENU } from '../../types'
 
 const initialState = {
   availableMenus: [],
@@ -12,22 +12,18 @@ const menuReducer = (state = initialState, action) => {
         ...state,
         availableMenus: action.payload
       }
-      break
     case GET_MENU:
       return {
         ...state,
         menu: action.payload
       }
-      break
     case UPDATE_MENU:
       return {
         ...state,
         menu: action.payload
       }
-      break
     default:
       return state
-      break
   }
 }
 

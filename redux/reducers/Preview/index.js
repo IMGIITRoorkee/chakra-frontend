@@ -1,6 +1,4 @@
-import {
-  FETCH_DATA_SUCCESS,
-} from '../../types.js'
+import { FETCH_DATA_SUCCESS } from '../../types.js'
 
 const initialState = {
   loading: true,
@@ -12,7 +10,7 @@ const previewReducer = (state = initialState, action) => {
     case FETCH_DATA_SUCCESS:
       return {
         loading: false,
-        data: action.payload,
+        data: action.payload
       }
     default:
       return state

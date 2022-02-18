@@ -1,15 +1,15 @@
-// import { initState } from '../../initialState'
 import {
   GET_PAGE_ACTIVITY,
   GET_PAGE_MAINTAINERS,
   GET_PAGE_FILES,
-  SET_MANAGE_PAGE_JSON,
+  SET_MANAGE_PAGE_JSON
 } from '../../types'
+
 const initState = {
   activities: [],
   maintainers: [],
   files: [],
-  pageJson: {},
+  pageJson: {}
 }
 
 export default function ManageReducer(state = initState, { type, payload }) {
@@ -17,12 +17,12 @@ export default function ManageReducer(state = initState, { type, payload }) {
     case GET_PAGE_ACTIVITY:
       return {
         ...state,
-        activities: payload,
+        activities: payload
       }
     case GET_PAGE_MAINTAINERS:
       return {
         ...state,
-        maintainers: payload,
+        maintainers: payload
       }
     case GET_PAGE_FILES:
       return { ...state, files: payload }

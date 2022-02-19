@@ -178,7 +178,13 @@ export const USER_APIS = {
 export const PAGES ={
   edit : '/edit/',
   preview:'/preview/',
-  manage:'/manage/'
+  manage:'/manage/',
+  home : '/home/',
+  grantPermission : '/permissions/grant/',
+  managePermission: '/permissions/manage/',
+  fileManager : '/fman/',
+  menu : '/menu/',
+  login : '/login/'
 }
 
 // Constant Chakra Urls

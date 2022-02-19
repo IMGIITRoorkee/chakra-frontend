@@ -1,21 +1,24 @@
 import { useEffect, useState } from 'react'
-
-import CircularProgress from '@material-ui/core/CircularProgress'
-import Router, { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
+import Router, { useRouter } from 'next/router'
+
+import { Box, CircularProgress } from '@material-ui/core'
+
 import PromiseAction from '../../redux/actions/Login/promiseAction'
-import { Box } from '@material-ui/core'
 import { getFolder } from '../../redux/actions/Filemanager/Folder/folderActions'
+
 import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
 import BasicLayout from '../../layouts/BasicLayout'
 import Component404 from '../../src/components/common/Component404'
 
+import { TOAST_STATUS } from '../../src/constants'
+import {PAGES} from '../../urls'
+
 export default function FilemanagerView() {
   const [pid, setPid] = useState(null)
   const router = useRouter()
   const { generateToast } = useToast()
-
   const loggedIn = useSelector(state => state.login)
   const dispatch = useDispatch()
   const folder = useSelector(state => state.folders.selectedFolder)
@@ -40,8 +43,8 @@ export default function FilemanagerView() {
     if (pid !== null) {
       dispatch(
         getFolder(pid, status => {
-          status === 'error' &&
-            generateToast('error', 'Error occured in fetching requested folder')
+          status === TOAST_STATUS.ERROR
+            generateToast(TOAST_STATUS.ERROR, 'Error occured in fetching requested folder')
         })
       )
     }
@@ -60,7 +63,7 @@ export default function FilemanagerView() {
 
   useEffect(() => {
     if (!loggedIn) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loggedIn])
 
@@ -80,3 +83,4 @@ export default function FilemanagerView() {
     <Filemanager />
   )
 }
+

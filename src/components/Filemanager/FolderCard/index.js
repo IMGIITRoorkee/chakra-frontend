@@ -1,12 +1,14 @@
 import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import FolderIcon from '@material-ui/icons/Folder'
-import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
-import { ITEM_TYPE } from '../../../constants'
 import { useRouter } from 'next/router'
+import { useDispatch, useSelector } from 'react-redux'
+
+import FolderIcon from '@material-ui/icons/Folder'
 import { useStyles } from './index.css'
 import { colors } from '../../../../styles/colors.module.css'
 import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
+
+import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
+import { ITEM_TYPE } from '../../../constants'
 
 const FolderCard = ({ folder, index }) => {
   const dispatch = useDispatch()

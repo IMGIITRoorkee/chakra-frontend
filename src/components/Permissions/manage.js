@@ -13,6 +13,7 @@ import {
   Divider
 } from '@material-ui/core'
 import { Autocomplete } from '@material-ui/lab'
+
 import {
   StyledButton,
   StyledButtonGroup
@@ -30,8 +31,8 @@ import {
   deletePermission
 } from '../../../redux/actions/Permissions'
 import { getAllNodes } from '../../../redux/actions/Home'
-import { useToast } from '../../hooks/toastProvider'
 
+import { useToast } from '../../hooks/toastProvider'
 import DeleteIcon from '../../../public/assets/icons/delete.svg'
 import PageNodeIcon from '../../../public/assets/icons/pageNode.svg'
 import GrantRoleIcon from '../../../public/assets/icons/grantRole.svg'
@@ -152,7 +153,7 @@ export default function ManagePermissionForm() {
       case GRANT_SUCCESS_200:
         break
       default:
-        generateToast('error', 'Something went wrong!')
+        generateToast(TOAST_STATUS.ERROR, 'Something went wrong!')
         break
     }
   }

@@ -1,5 +1,5 @@
-import Backdrop from '@material-ui/core/Backdrop'
-import CircularProgress from '@material-ui/core/CircularProgress'
+import { Backdrop, CircularProgress,Box } from '@material-ui/core'
+
 import { makeStyles } from '@material-ui/core/styles'
 
 const useStyles = makeStyles(theme => ({
@@ -9,14 +9,14 @@ const useStyles = makeStyles(theme => ({
   }
 }))
 
-export default function Loader ({ open, handleClose }) {
+export default function Loader({ open, handleClose }) {
   const classes = useStyles()
 
   return (
-    <div>
+    <Box>
       <Backdrop className={classes.backdrop} open={open} onClick={handleClose}>
         <CircularProgress color='inherit' />
       </Backdrop>
-    </div>
+    </Box>
   )
 }

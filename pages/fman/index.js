@@ -1,15 +1,18 @@
 import { useEffect } from 'react'
-
-import CircularProgress from '@material-ui/core/CircularProgress'
 import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import PromiseAction from '../../redux/actions/Login/promiseAction'
 
-import { Box } from '@material-ui/core'
+import { Box, CircularProgress } from '@material-ui/core'
+
+import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { getAllRootFilesRequest } from '../../redux/actions/Filemanager/File/fileActions'
 import { getAllRootFoldersRequest } from '../../redux/actions/Filemanager/Folder/folderActions'
+
 import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
+
+import { TOAST_STATUS } from '../../src/constants'
+import {PAGES} from '../../urls'
 
 export default function FilemanagerRootView() {
   const loggedIn = useSelector(state => state.login)
@@ -37,15 +40,18 @@ export default function FilemanagerRootView() {
     dispatch(getAllRootFilesRequest())
     dispatch(
       getAllRootFoldersRequest(status => {
-        status === 'error' &&
-          generateToast('error', 'Error occured in fetching root folders')
+        status === TOAST_STATUS.ERROR &&
+          generateToast(
+            TOAST_STATUS.ERROR,
+            'Error occured in fetching root folders'
+          )
       })
     )
   }, [])
 
   useEffect(() => {
     if (!loggedIn) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loggedIn])
 

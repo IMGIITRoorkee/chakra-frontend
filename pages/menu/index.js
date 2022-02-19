@@ -1,13 +1,17 @@
 import { useEffect } from 'react'
-import SidebarLayout from '../../layouts/SidebarLayout'
-import { useRouter } from 'next/router'
 import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
+
+import { CircularProgress, Box } from '@material-ui/core'
+
 import PromiseAction from '../../redux/actions/Login/promiseAction'
+
+import SidebarLayout from '../../layouts/SidebarLayout'
 import MenuEditor from '../../src/components/MenuEditor'
 
-export default function Menu () {
+import {PAGES} from '../../urls'
+
+export default function Menu() {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
@@ -21,7 +25,7 @@ export default function Menu () {
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loginStore])
 
@@ -32,6 +36,6 @@ export default function Menu () {
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
   ) : (
-    <div></div>
+    <Box></Box>
   )
 }

@@ -1,10 +1,11 @@
+import React from 'react'
+
 import {
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle
 } from '@material-ui/core'
-import React from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
 import {
   StyledTypographyIndigo,
@@ -17,7 +18,7 @@ const modalTypes = item => ({
   remove: {
     header: `Remove ${item}`,
     messeageObject: {
-      main: <div>Are you sure you want to remove following {item} ?</div>,
+      main: <React.Fragment>Are you sure you want to remove following {item} ?</React.Fragment>,
       extras: ''
     },
     buttonColor: 'negative',
@@ -26,7 +27,7 @@ const modalTypes = item => ({
   save: {
     header: `Save ${item}`,
     messeageObject: {
-      main: <>Are you sure you want to save {item} ?</>,
+      main: <React.Fragment>Are you sure you want to save {item} ?</React.Fragment>,
       extras: ''
     },
     buttonLabel: 'Save',
@@ -35,7 +36,7 @@ const modalTypes = item => ({
   update: {
     header: `Update ${item}`,
     messeageObject: {
-      main: <>Are you sure you want to update {item} ?</>,
+      main: <React.Fragment>Are you sure you want to update {item} ?</React.Fragment>,
       extras: ''
     },
     buttonLabel: 'Update',
@@ -44,7 +45,7 @@ const modalTypes = item => ({
   reject: {
     header: `Reject ${item}`,
     messeageObject: {
-      main: <>Are you sure you want to Reject {item} ?</>,
+      main: <React.Fragment>Are you sure you want to Reject {item} ?</React.Fragment>,
       extras: ''
     },
     buttonLabel: 'Reject',
@@ -53,7 +54,7 @@ const modalTypes = item => ({
   cancel: {
     header: `Cancel ${item}`,
     messeageObject: {
-      main: <>Are you sure you want to cancel {item} ?</>,
+      main: <React.Fragment>Are you sure you want to cancel {item} ?</React.Fragment>,
       extras: ''
     },
     buttonLabel: 'Cancel',

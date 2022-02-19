@@ -1,20 +1,27 @@
-import { Box, Typography } from '@material-ui/core'
-import MuiAccordion from '@material-ui/core/Accordion'
-import MuiAccordionSummary from '@material-ui/core/AccordionSummary'
-import MuiAccordionDetails from '@material-ui/core/AccordionDetails'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import Divider from '@material-ui/core/Divider'
+
+import {
+  Box,
+  Typography,
+  Divider,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails
+} from '@material-ui/core'
+
 import useStyles from './index.module.css'
-import ArrowIcon from '../../../../public/assets/icons/arrow.svg'
 import { StyledTypographyLight } from '../../../../styles/typography.module.css'
-import DeleteIcon from '../../../../public/assets/icons/delete.svg'
+
 import {
   deletePermission,
   resetPermissions
 } from '../../../../redux/actions/Home/Permissions'
 
-export default function ViewPermission ({
+import ArrowIcon from '../../../../public/assets/icons/arrow.svg'
+import DeleteIcon from '../../../../public/assets/icons/delete.svg'
+
+export default function ViewPermission({
   specialNode,
   parentNode,
   page,
@@ -86,14 +93,14 @@ export default function ViewPermission ({
   }
 
   return (
-    <>
+    <React.Fragment>
       <Divider style={{ marginTop: '20px' }} />
       <Box className={classes.viewPermission}>
         {tabIndex === 0 ? (
-          <>
+          <React.Fragment>
             {specialNodeMaintainer.length > 0 && (
-              <MuiAccordion className={classes.accordion}>
-                <MuiAccordionSummary
+              <Accordion className={classes.accordion}>
+                <AccordionSummary
                   className={classes.accordionSummary}
                   expandIcon={<ArrowIcon />}
                   aria-controls='panel1a-content'
@@ -102,8 +109,8 @@ export default function ViewPermission ({
                   <StyledTypographyLight>
                     {specialNode.folder_name}
                   </StyledTypographyLight>
-                </MuiAccordionSummary>
-                <MuiAccordionDetails className={classes.accordionDetails}>
+                </AccordionSummary>
+                <AccordionDetails className={classes.accordionDetails}>
                   {specialNodeMaintainer.map(maintainer =>
                     renderAccordionDetail(
                       maintainer.user,
@@ -112,12 +119,12 @@ export default function ViewPermission ({
                       maintainer.id
                     )
                   )}
-                </MuiAccordionDetails>
-              </MuiAccordion>
+                </AccordionDetails>
+              </Accordion>
             )}
             {nodeMaintainer.length > 0 && (
-              <MuiAccordion className={classes.accordion}>
-                <MuiAccordionSummary
+              <Accordion className={classes.accordion}>
+                <AccordionSummary
                   className={classes.accordionSummary}
                   expandIcon={<ArrowIcon />}
                   aria-controls='panel1a-content'
@@ -126,8 +133,8 @@ export default function ViewPermission ({
                   <StyledTypographyLight>
                     {parentNode.folder_name}
                   </StyledTypographyLight>
-                </MuiAccordionSummary>
-                <MuiAccordionDetails className={classes.accordionDetails}>
+                </AccordionSummary>
+                <AccordionDetails className={classes.accordionDetails}>
                   {nodeMaintainer.map(maintainer =>
                     renderAccordionDetail(
                       maintainer.user,
@@ -136,20 +143,20 @@ export default function ViewPermission ({
                       maintainer.id
                     )
                   )}
-                </MuiAccordionDetails>
-              </MuiAccordion>
+                </AccordionDetails>
+              </Accordion>
             )}
             {pageMaintainer.length > 0 && (
-              <MuiAccordion className={classes.accordion}>
-                <MuiAccordionSummary
+              <Accordion className={classes.accordion}>
+                <AccordionSummary
                   className={classes.accordionSummary}
                   expandIcon={<ArrowIcon />}
                   aria-controls='panel1a-content'
                   id='panel1a-header'
                 >
                   <StyledTypographyLight>{page.title}</StyledTypographyLight>
-                </MuiAccordionSummary>
-                <MuiAccordionDetails className={classes.accordionDetails}>
+                </AccordionSummary>
+                <AccordionDetails className={classes.accordionDetails}>
                   {pageMaintainer.map(maintainer =>
                     renderAccordionDetail(
                       maintainer.user,
@@ -158,14 +165,14 @@ export default function ViewPermission ({
                       maintainer.id
                     )
                   )}
-                </MuiAccordionDetails>
-              </MuiAccordion>
+                </AccordionDetails>
+              </Accordion>
             )}
-          </>
+          </React.Fragment>
         ) : (
-          <>
+          <React.Fragment>
             {joshMaintainer.length > 0 && (
-              <MuiAccordionDetails
+              <AccordionDetails
                 style={{ paddingTop: '20px' }}
                 className={classes.accordionDetails}
               >
@@ -177,11 +184,11 @@ export default function ViewPermission ({
                     maintainer.id
                   )
                 )}
-              </MuiAccordionDetails>
+              </AccordionDetails>
             )}
-          </>
+          </React.Fragment>
         )}
       </Box>
-    </>
+    </React.Fragment>
   )
 }

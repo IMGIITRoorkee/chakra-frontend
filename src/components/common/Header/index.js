@@ -1,12 +1,16 @@
 import React from 'react'
+import { useRouter } from 'next/router'
+import { useDispatch, useSelector } from 'react-redux'
+
 import ArrowBackIcon from '@material-ui/icons/ArrowBack'
 import ArrowForwardIosIcon from '@material-ui/icons/ArrowForwardIos'
 import InsertLinkIcon from '@material-ui/icons/InsertLink'
 import { Box, Typography } from '@material-ui/core'
+
 import useStyles from './Header.module.css'
-import { useRouter } from 'next/router'
+
 import { getPageInfo } from '../../../../redux/actions/Common'
-import { useDispatch, useSelector } from 'react-redux'
+import { STATUS_200 } from '../../../constants'
 
 const Header = props => {
   const previewStyles = useStyles()
@@ -15,7 +19,7 @@ const Header = props => {
   const pageInfo = useSelector(state => state.common.pageInfo)
 
   const callback = res => {
-    if (res !== 200) {
+    if (res !== STATUS_200) {
       console.log(res)
     }
   }
@@ -24,16 +28,6 @@ const Header = props => {
       dispatch(getPageInfo(props.pageId))
     }
   }, [props.pageId])
-  // React.useEffect(() => {
-  //   const { pageId } = props
-  //   console.log("In USE EFFECT")
-  //   if (typeof pageId !== 'undefined' && pageInfo === {}) {
-  //     console.log("Calling")
-  //     dispatch(getPageInfo(pageId, callback))
-  //   } else {
-  //     console.log("No req")
-  //   }
-  // }, [])
 
   const renderParents = () => {
     let parents = []
@@ -42,24 +36,24 @@ const Header = props => {
       parents.shift()
     }
     return (
-      <>
+      <React.Fragment>
         {parents.map(parent => {
           return (
-            <>
+            <React.Fragment>
               <Typography className={previewStyles.specialNode}>
                 {parent}
               </Typography>
               <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-            </>
+            </React.Fragment>
           )
         })}
-      </>
+      </React.Fragment>
     )
   }
   return (
     <Box className={previewStyles.titleBlock}>
       {pageInfo && (
-        <>
+        <React.Fragment>
           <Box className={previewStyles.titleLeft}>
             <ArrowBackIcon
               className={previewStyles.arrowBack}
@@ -69,14 +63,6 @@ const Header = props => {
             />
             <span className={previewStyles.space1} />
             <Box className={previewStyles.titleGroup}>
-              {/* <Typography className={previewStyles.specialNode}>
-            {special_node}
-          </Typography>
-          <ArrowForwardIosIcon className={previewStyles.arrowFront} />
-          <Typography className={previewStyles.parentNode}>
-            {parent_node}
-          </Typography>
-          <ArrowForwardIosIcon className={previewStyles.arrowFront} /> */}
               {renderParents()}
               <Typography className={previewStyles.pageTitle}>
                 {pageInfo.title}
@@ -89,13 +75,13 @@ const Header = props => {
             <Typography
               className={previewStyles.pageLink}
               onClick={() => {
-                window.open(link, '_blank')
+                window.open(pageInfo.link, '_blank')
               }}
             >
               {pageInfo.link}
             </Typography>
           </Box>
-        </>
+        </React.Fragment>
       )}
     </Box>
   )

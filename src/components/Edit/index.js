@@ -6,9 +6,10 @@ import {
   Grid 
 } from '@material-ui/core'
 
+import useStyles from './index.module.css'
+
 import { getPageJson } from '../../../redux/actions/Edit'
 
-import useStyles from './index.module.css'
 import EditForm from './ChakraComponents'
 import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'

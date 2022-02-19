@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient'
 import { getOauthAPIUrl, getWhoAmIAPIUrl } from '../../urls'
+import { STATUS_200 } from '../constants'
 
 async function getUser(code) {
   let log = false
@@ -21,7 +22,7 @@ async function getUser(code) {
     await apiClient
       .get(getWhoAmIAPIUrl(), { withCredentials: true })
       .then(res => {
-        if (res.status === 200) {
+        if (res.status === STATUS_200) {
           user = res.data
           log = true
         } else {

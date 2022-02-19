@@ -1,14 +1,17 @@
-import ViewComp from '../../src/components/Preview'
+import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/router'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import React from 'react'
-import Router from 'next/router'
-import BasicLayout from '../../layouts/BasicLayout'
+import Router, { useRouter } from 'next/router'
+
+import { CircularProgress, Box } from '@material-ui/core'
+
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 
-export default function Preview (props) {
+import ViewComp from '../../src/components/Preview'
+import BasicLayout from '../../layouts/BasicLayout'
+
+import {PAGES} from '../../urls'
+
+export default function Preview(props) {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
@@ -22,7 +25,7 @@ export default function Preview (props) {
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loginStore])
 
@@ -46,6 +49,6 @@ export default function Preview (props) {
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
   ) : (
-    <div></div>
+    <Box></Box>
   )
 }

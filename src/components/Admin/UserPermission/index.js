@@ -1,3 +1,7 @@
+import React, { useEffect, useState } from 'react'
+import clsx from 'clsx'
+import { useDispatch, useSelector } from 'react-redux'
+
 import {
   AppBar,
   Box,
@@ -11,20 +15,17 @@ import {
   Tabs,
   TextField
 } from '@material-ui/core'
-import React, { useEffect, useState } from 'react'
-import useStyles from './index.module.css'
-import SearchIcon from '../../../../public/assets/icons/search.svg'
-import GrantRoleIcon from '../../../../public/assets/icons/grantRole.svg'
-import SpecialNodeIcon from '../../../../public/assets/icons/SpecialNode.svg'
-import PageNodeIcon from '../../../../public/assets/icons/pageNode.svg'
-import clsx from 'clsx'
 import CloseIcon from '@material-ui/icons/Close'
+import { Autocomplete } from '@material-ui/lab'
+
+import useStyles from './index.module.css'
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
-import { useDispatch, useSelector } from 'react-redux'
-import { Autocomplete } from '@material-ui/lab'
+
+import { resetNodes } from '../../../../redux/actions/Home/Permissions'
+import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
 import {
   addUserPermission,
   getAllJoshUsers,
@@ -32,12 +33,16 @@ import {
   getParentNodes,
   getRespectivePages
 } from '../../../../redux/actions/Home/Permissions'
-import { resetNodes } from '../../../../redux/actions/Home/Permissions'
+
+import ViewPermission from './viewPermission'
+
+import { useToast } from '../../../hooks/toastProvider'
 import { apiClient } from '../../../utils/apiClient'
 import { getUserSearchAPIUrl } from '../../../../urls'
-import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
-import ViewPermission from './viewPermission'
-import { useToast } from '../../../hooks/toastProvider'
+import SearchIcon from '../../../../public/assets/icons/search.svg'
+import GrantRoleIcon from '../../../../public/assets/icons/grantRole.svg'
+import SpecialNodeIcon from '../../../../public/assets/icons/SpecialNode.svg'
+import PageNodeIcon from '../../../../public/assets/icons/pageNode.svg'
 import {
   CHAKRA_ROLES,
   STATUS_201 as GRANT_SUCCESS_201,
@@ -277,8 +282,8 @@ function UserPermissionManagement({ activeSpecialNode }) {
         pk:
           selectedNodes.length > 0
             ? selectedNodes.map(node => {
-              return node.id
-            })
+                return node.id
+              })
             : [specialNode.id]
       }
     } else if (grantRole === CHAKRA_ROLES.PAGE_MAINTAINER) {
@@ -501,7 +506,7 @@ function UserPermissionManagement({ activeSpecialNode }) {
         </Box>
 
         {grantRole === CHAKRA_ROLES.NODE_MAINTAINER && (
-          <>
+          <React.Fragment>
             {renderSpecialNodeSelect()}
             <Box
               className={clsx(
@@ -561,11 +566,11 @@ function UserPermissionManagement({ activeSpecialNode }) {
                 </FormControl>
               </Box>
             </Box>
-          </>
+          </React.Fragment>
         )}
 
         {grantRole === CHAKRA_ROLES.PAGE_MAINTAINER && (
-          <>
+          <React.Fragment>
             {renderSpecialNodeSelect()}
             {renderSelectSingleParentNode()}
             <Box
@@ -623,7 +628,7 @@ function UserPermissionManagement({ activeSpecialNode }) {
                 </FormControl>
               </Box>
             </Box>
-          </>
+          </React.Fragment>
         )}
 
         {grantRole === CHAKRA_ROLES.JOSH_USER && (

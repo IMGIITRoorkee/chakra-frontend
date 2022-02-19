@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from './ChakraComponent.module.css'
+
 import {
   TextEditField,
   FormHeader,
   DropdownWithCaptionField
 } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
+
 import { components } from './config'
 
 export function TitleBarEditForm (props) {

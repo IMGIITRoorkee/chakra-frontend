@@ -3,8 +3,8 @@ import clsx from 'clsx'
 
 import Box from '@material-ui/core/Box'
 import Typography from '@material-ui/core/Typography'
-import useStyles from './Footer.module.css'
 
+import useStyles from './Footer.module.css'
 
 import GuideIcon from '../../../../public/assets/icons/guide.svg'
 import HeartIcon from '../../../../public/assets/icons/heart.svg'
@@ -51,9 +51,7 @@ function Footer() {
           variant='h6'
           component='p'
           className={clsx(classes.footerImg, classes.typography)}
-          onClick={() =>
-            (window.location = 'mailto:img@iitr.ac.in')
-          }
+          onClick={() => (window.location = 'mailto:img@iitr.ac.in')}
         >
           Contact IMG
         </Typography>

@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
+import useStyles from './ChakraComponent.module.css'
 import { StyledTypographyLight } from '../../../../styles/typography.module.css'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
 
-import useStyles from './ChakraComponent.module.css'
 import {
   TextEditField,
   FormHeader,
   DropdownWithCaptionField
 } from './editFormFields'
 import { SaveButtonGroup } from './saveButtonGroup'
-import { iconList } from './icon'
 
+import { iconList } from './icon'
 import { addChildComponentJSON } from './utils'
 import { STATUS_200 } from '../../../constants'
 

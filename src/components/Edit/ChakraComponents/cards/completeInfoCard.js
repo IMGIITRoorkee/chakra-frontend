@@ -10,6 +10,7 @@ import {
   DropdownWithCaptionField
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
+
 import { iconList } from '../icon'
 
 export function CompleteInfoCardEditForm(props) {

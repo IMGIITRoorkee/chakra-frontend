@@ -9,13 +9,13 @@ import {
   TextareaAutosize
 } from '@material-ui/core'
 
+import useStyles from './ChakraComponent.module.css'
 import {
   StyledTypographyLight,
   StyledTypographyDark
 } from '../../../../styles/typography.module.css'
 
 import ContainerIcon, { containers } from '../containers'
-import useStyles from './ChakraComponent.module.css'
 
 import { getImages } from './utils'
 

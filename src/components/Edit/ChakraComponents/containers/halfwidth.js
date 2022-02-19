@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
-import { components } from '../config'
+
 import { FormHeader, DropdownWithCaptionField } from '../editFormFields'
 import ComponentPalette from '../ComponentPalette'
 import { SaveButtonGroup } from '../saveButtonGroup'
+
+import { components } from '../config'
 
 export function HalfWidthContainerEditForm (props) {
   const classes = useStyles()

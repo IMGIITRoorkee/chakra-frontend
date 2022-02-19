@@ -1,12 +1,13 @@
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-
 import { FileIcon } from 'react-file-icon'
-import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
+
 import { useStyles } from './index.css'
+import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
+
+import { setActiveItems } from '../../../../redux/actions/Filemanager/Item/itemActions'
 import { getFileExtension } from '../../../utils/helperFunctions'
 import { ITEM_TYPE, FILE_TYPES } from '../../../constants'
-import { StyledTypographyIndigo } from '../../../../styles/typography.module.css'
 
 const Filecard = ({ file, index, handleDoubleClick }) => {
   const styles = useStyles()

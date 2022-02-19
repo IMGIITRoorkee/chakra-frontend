@@ -8,6 +8,7 @@ import {
   getAllNodesAPIUrl,
   getTemplatesAPIUrl
 } from '../../../urls'
+import { STATUS_200 } from '../../../src/constants'
 
 export const getRootNodes = callback => {
   return async dispatch => {
@@ -35,7 +36,7 @@ export const getAllNodes = callback => {
 export const setActiveNode = (activeNode, callback) => {
   return async dispatch => {
     dispatch({ type: SET_ACTIVE_NODE, payload: activeNode })
-    callback(200)
+    callback(STATUS_200)
   }
 }
 

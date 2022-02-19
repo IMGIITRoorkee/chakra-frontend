@@ -2,13 +2,18 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { Box, TextField, Typography, Snackbar } from '@material-ui/core'
+
 import { useStyles } from '../index.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 
 import { updateManagePageJson } from '../../../../redux/actions/Manage'
-import { useToast } from '../../../hooks/toastProvider'
 
-import { TOAST_STATUS } from '../../../constants'
+import { useToast } from '../../../hooks/toastProvider'
+import {
+  TOAST_STATUS,
+  STATUS_200 as UPDATE_SUCCESS,
+  STATUS_400 as DRAFT_NOT_FOUND
+} from '../../../constants'
 
 const PageSEO = ({ pid }) => {
   const classes = useStyles()
@@ -44,15 +49,12 @@ const PageSEO = ({ pid }) => {
     })
   }, [pageJson])
 
-  useEffect(() => { }, [data])
+  useEffect(() => {}, [data])
 
   const handleChange = name => e => {
     const value = e.target.value
     setData({ ...data, [name]: value })
   }
-
-  const UPDATE_SUCCESS = 200
-  const DRAFT_NOT_FOUND = 404
 
   const [updateLoading, setUpdateLoading] = useState(false)
 

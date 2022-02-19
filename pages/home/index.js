@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
-import SidebarLayout from '../../layouts/SidebarLayout'
-import { useRouter } from 'next/router'
-import Router from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import PromiseAction from '../../redux/actions/Login/promiseAction'
-import Home from '../../src/components/Home'
+import Router from 'next/router'
 
-export default function PageEditForm () {
-  const router = useRouter()
+import { CircularProgress } from '@material-ui/core'
+
+import PromiseAction from '../../redux/actions/Login/promiseAction'
+
+import SidebarLayout from '../../layouts/SidebarLayout'
+import Home from '../../src/components/Home'
+import {PAGES} from '../../urls'
+
+export default function PageEditForm() {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
@@ -22,7 +24,7 @@ export default function PageEditForm () {
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loginStore])
 

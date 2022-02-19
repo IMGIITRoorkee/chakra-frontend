@@ -16,13 +16,16 @@ import {
 import { deletePage } from '../../../../redux/actions/Manage'
 import { useToast } from '../../../hooks/toastProvider'
 
-import { TOAST_STATUS } from '../../../constants'
+import {
+  TOAST_STATUS,
+  STATUS_200 as DELETE_SUCCESS,
+  STATUS_200
+} from '../../../constants'
+import { PAGES } from '../../../../urls'
 
 export default function DeletePageModal(props) {
   const dispatch = useDispatch()
   const { generateToast } = useToast()
-
-  const DELETE_SUCCESS = 200
 
   const [deleteLoading, setDeleteLoading] = React.useState(false)
 
@@ -42,8 +45,8 @@ export default function DeletePageModal(props) {
       deletePage(props.pageId, status => {
         setDeleteLoading(false)
         showToast(status)
-        if (status === 200) {
-          Router.push('/home/')
+        if (status === STATUS_200) {
+          Router.push(PAGES.home)
         }
       })
     )

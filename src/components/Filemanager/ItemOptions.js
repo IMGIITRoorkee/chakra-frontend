@@ -6,25 +6,28 @@ import {
   pasteItem,
   setActiveItems
 } from '../../../redux/actions/Filemanager/Item/itemActions'
+import { Box, IconButton } from '@material-ui/core'
 import InfoIcon from '@material-ui/icons/Info'
 import EditIcon from '@material-ui/icons/Edit'
 import FileCopyIcon from '@material-ui/icons/FileCopy'
 import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 import DeleteIcon from '@material-ui/icons/Delete'
-import ConfirmModal from './ConfirmModal'
-import { deleteFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
-import { deleteFile } from '../../../redux/actions/Filemanager/File/fileActions'
-import { ITEM_TYPE } from '../../constants'
-import ItemDetailsModal from './ItemDetailModal'
-import { useGetIsRoot } from '../../hooks/getIsRoot'
-import { Box, IconButton } from '@material-ui/core'
-import { useHandleDownload } from '../../hooks/handleDownload'
-
 import SvgIcon from '@material-ui/core/SvgIcon'
-import CutIcon from '../../../public/assets/cut.svg'
-import CopyIcon from '../../../public/assets/copy.svg'
+
+import { useGetIsRoot } from '../../hooks/getIsRoot'
 import { useEditModal } from '../../hooks/editModalProvider'
 import { useToast } from '../../hooks/toastProvider'
+import { useHandleDownload } from '../../hooks/handleDownload'
+
+import { deleteFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
+import { deleteFile } from '../../../redux/actions/Filemanager/File/fileActions'
+
+import ItemDetailsModal from './ItemDetailModal'
+import ConfirmModal from './ConfirmModal'
+
+import CutIcon from '../../../public/assets/cut.svg'
+import CopyIcon from '../../../public/assets/copy.svg'
+import { ITEM_TYPE } from '../../constants'
 
 const ItemOptions = () => {
   const { generateToast } = useToast()

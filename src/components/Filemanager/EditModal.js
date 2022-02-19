@@ -2,19 +2,21 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import TextField from '@material-ui/core/TextField'
 
-import { renameFile } from '../../../redux/actions/Filemanager/File/fileActions'
-import { renameFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
-import { createFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
-import { ITEM_TYPE, fileFolderEditMode } from '../../constants'
 import { Dialog, DialogContent, DialogTitle } from '@material-ui/core'
+import { StyledButton } from '../../../styles/button.module.css'
+import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+
 import {
   checkFilesIfAlreadyExists,
   checkFolderIfAlreadyExists
 } from '../../utils/helperFunctions'
-// import toast from 'react-hot-toast'
-import { StyledButton } from '../../../styles/button.module.css'
-import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+
 import { useToast } from '../../hooks/toastProvider'
+
+import { renameFile } from '../../../redux/actions/Filemanager/File/fileActions'
+import { renameFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
+import { createFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
+import { ITEM_TYPE, fileFolderEditMode } from '../../constants'
 
 const modeProps = {
   [fileFolderEditMode.RENAME_FILE]: {

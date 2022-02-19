@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
+
 import {
   TextEditField,
   FormHeader,
   DropdownWithCaptionField
 } from '../editFormFields'
-import { degreeChoices } from './utils/degreeChoices'
 import { SaveButtonGroup } from '../saveButtonGroup'
+
+import { degreeChoices } from './utils/degreeChoices'
 
 export function AlumniListEditForm (props) {
   const classes = useStyles()

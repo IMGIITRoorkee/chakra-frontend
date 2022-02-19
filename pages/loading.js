@@ -6,7 +6,7 @@ import Router from 'next/router'
 import CircularProgress from '@material-ui/core/CircularProgress'
 
 export default function Loading (props) {
-  const { auth, loggedIn } = useSelector(
+  const { loggedIn } = useSelector(
     state => ({
       auth: state.login.auth,
       loggedIn: state.login.loggedIn
@@ -25,7 +25,7 @@ export default function Loading (props) {
 
   React.useEffect(() => {
     if (loggedIn === true) {
-      Router.push('/')
+      Router.push('/home')
     }
   }, [loggedIn])
 

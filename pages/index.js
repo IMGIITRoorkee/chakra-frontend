@@ -1,13 +1,15 @@
-import SidebarLayout from '../layouts/SidebarLayout'
-import { Box } from '@material-ui/core'
-import { shallowEqual, useDispatch, useSelector } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
-import React from 'react'
+import React, { useEffect } from 'react'
 import Router from 'next/router'
+import { shallowEqual, useDispatch, useSelector } from 'react-redux'
+
+import { Box, CircularProgress } from '@material-ui/core'
+
 import PromiseAction from '../redux/actions/Login/promiseAction'
 
-export default function Home (props) {
-  const { auth, loggedIn, user } = useSelector(
+import SidebarLayout from '../layouts/SidebarLayout'
+
+export default function Home(props) {
+  const { auth, loggedIn } = useSelector(
     state => ({
       auth: state.login.auth,
       loggedIn: state.login.loggedIn
@@ -15,21 +17,22 @@ export default function Home (props) {
     shallowEqual
   )
 
-  const dispatch = useDispatch()
-
   const gotoLogin = () => {
     return auth === false && loggedIn === false
   }
   const fromAuthForLogin = () => {
     return auth === true && loggedIn === false
   }
+  const dispatch=useDispatch()
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (loggedIn === undefined) {
-      Router.push('/login')
+      dispatch(PromiseAction()) //updates loggedIn state before router.push('/login')
+      // Router.push('/login')
     }
   }, [])
-  React.useEffect(() => {
+  
+  useEffect(() => {
     if (loggedIn === true) {
       Router.push('/home')
     }

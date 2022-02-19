@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { StyledTypographyLight } from '../../../../styles/typography.module.css'
 
 import useStyles from './ChakraComponent.module.css'
+
 import { FormHeader } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
 import { SaveButtonGroup } from './saveButtonGroup'

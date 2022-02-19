@@ -6,6 +6,7 @@ import LaptopIcon from '@material-ui/icons/Laptop'
 import TabletAndroidIcon from '@material-ui/icons/TabletAndroid'
 import PhoneAndroidIcon from '@material-ui/icons/PhoneAndroid'
 
+import useStyles from './index.module.css'
 import {
   StyledButton,
   StyledButtonGroup
@@ -15,12 +16,16 @@ import { publishPage } from '../../../redux/actions/Edit'
 import { fetchData } from '../../../redux/actions/Preview/index'
 import { getPageInfo } from '../../../redux/actions/Common'
 
-import useStyles from './index.module.css'
 import Component404 from '../common/Component404'
 import Header from '../common/Header'
-import { useToast } from '../../hooks/toastProvider'
 
-import { TOAST_STATUS, STATUS_200, STATUS_400 as DRAFT_NOT_FOUND } from '../../constants'
+import { useToast } from '../../hooks/toastProvider'
+import {
+  TOAST_STATUS,
+  STATUS_200 as PUBLISH_SUCCESS,
+  STATUS_200,
+  STATUS_400 as DRAFT_NOT_FOUND
+} from '../../constants'
 import { PAGES } from '../../../urls'
 
 function Iframe(props) {

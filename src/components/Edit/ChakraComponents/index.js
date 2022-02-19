@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux'
 import { Box, Divider } from '@material-ui/core'
 
 import useStyles from './ChakraComponent.module.css'
+
 import { ContainerInfoHeader } from './editFormFields'
 import { DescriptionEditForm } from './description'
 import { TabEditForm, TabContainerEditForm } from './tabs'

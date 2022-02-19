@@ -14,12 +14,12 @@ import {
 } from '@material-ui/core'
 import { styled } from '@material-ui/core/styles'
 
+import useStyles from './AddSection.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
 import { colors } from '../../../../styles/colors.module.css'
 
 import { setPageJson } from '../../../../redux/actions/Edit'
 
-import useStyles from './AddSection.module.css'
 import { components } from '../ChakraComponents/config'
 
 import CloseIcon from '../../../../public/assets/icons/close.svg'

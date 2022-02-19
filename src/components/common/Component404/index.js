@@ -1,11 +1,13 @@
 import React from 'react'
-import Button from '@material-ui/core/Button'
-import Box from '@material-ui/core/Box'
-import useStyles from './index.css'
-import Robot404 from '../../../../public/assets/icons/404Robot.svg'
 import { useRouter } from 'next/router'
 
-function Component404 () {
+import { Button, Box } from '@material-ui/core'
+
+import useStyles from './index.css'
+
+import Robot404 from '../../../../public/assets/icons/404Robot.svg'
+
+function Component404() {
   const router = useRouter()
   const styles = useStyles()
   return (

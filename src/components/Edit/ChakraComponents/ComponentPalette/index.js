@@ -12,11 +12,11 @@ import {
 } from '@material-ui/core'
 import { withStyles } from '@material-ui/core/styles'
 
+import useStyles from './ComponentPalette.module.css'
 import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
 
 import { setPageJson } from '../../../../../redux/actions/Edit'
 
-import useStyles from './ComponentPalette.module.css'
 import DescriptionIcon from '../../../../../public/assets/icons/component-icons/description.svg'
 import { components } from '../config'
 import CardIcon from '../../../../../public/assets/icons/component-icons/card.svg'

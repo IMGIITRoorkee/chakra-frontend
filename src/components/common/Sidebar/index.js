@@ -1,19 +1,19 @@
-import React from 'react'
-import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
-import { useSelector, useDispatch } from 'react-redux'
-import List from '@material-ui/core/List'
-import ListItem from '@material-ui/core/ListItem'
-import ListItemText from '@material-ui/core/ListItemText'
-import Divider from '@material-ui/core/Divider'
-import sideStyles from './Sidebar.module.css'
+import React, { useEffect, useState } from 'react'
 import clsx from 'clsx'
+import { useRouter } from 'next/router'
+import { useSelector, useDispatch } from 'react-redux'
+
+import { List, ListItem, ListItemText, Divider, Box } from '@material-ui/core'
+
+import sideStyles from './Sidebar.module.css'
 
 import {
   getRootNodes,
   setActiveNode,
   setNodeData
 } from '../../../../redux/actions/Home'
+import { PAGES } from '../../../../urls'
+import { STATUS_200 } from '../../../constants'
 
 function Sidebar() {
   const classes = sideStyles()
@@ -27,17 +27,14 @@ function Sidebar() {
 
   useEffect(() => {
     if (homeStore.rootNodes === null || homeStore.rootNodes === {}) {
-      dispatch(
-        getRootNodes(status => {
-        })
-      )
+      dispatch(getRootNodes(status => {}))
     } else if (homeStore.rootNodes !== {}) {
       setFolders(homeStore.rootNodes)
     }
   }, [homeStore])
 
   return (
-    <div className={classes.sideList}>
+    <Box className={classes.sideList}>
       <List>
         {loginStore.user && loginStore.user.is_chakra_admin && (
           <React.Fragment>
@@ -50,7 +47,7 @@ function Sidebar() {
                   homeStore.activeNode === 'Grant Permission'
               })}
               onClick={e => {
-                router.push('/permissions/grant', undefined, { shallow: true })
+                router.push(PAGES.grantPermission, undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -71,7 +68,7 @@ function Sidebar() {
                   homeStore.activeNode === 'Manage Permission'
               })}
               onClick={e => {
-                router.push('/permissions/manage', undefined, { shallow: true })
+                router.push(PAGES.managePermission, undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -79,7 +76,7 @@ function Sidebar() {
                 className={clsx({
                   [classes.listItem]: true,
                   [classes.listItemActive]:
-                    homeStore.activeNode === 'Manage Permission  '
+                    homeStore.activeNode === 'Manage Permission'
                 })}
               />
             </ListItem>
@@ -96,7 +93,7 @@ function Sidebar() {
                 [classes.listActive]: homeStore.activeNode === 'Filemanager'
               })}
               onClick={e => {
-                router.push('/fman/', undefined, { shallow: true })
+                router.push(PAGES.fileManager, undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -122,7 +119,7 @@ function Sidebar() {
                 [classes.listActive]: homeStore.activeNode === 'MenuEditor'
               })}
               onClick={e => {
-                router.push('/menu/', undefined, { shallow: true })
+                router.push(PAGES.menu, undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -146,19 +143,19 @@ function Sidebar() {
               className={clsx({
                 [classes.listItems]: true,
                 [classes.listActive]:
-                  window.location.pathname === '/home/' &&
+                  window.location.pathname === PAGES.home &&
                   homeStore.activeNode === opt.id
               })}
               onClick={e => {
                 dispatch(
                   setActiveNode(opt.id, status => {
-                    if (status === 200) {
-                      dispatch(setNodeData(opt.id, () => { }))
+                    if (status === STATUS_200) {
+                      dispatch(setNodeData(opt.id, () => {}))
                     }
                   })
                 )
-                window.location.pathname !== '/home/' &&
-                  router.push('/home', undefined, { shallow: true })
+                window.location.pathname !== PAGES.home &&
+                  router.push(PAGES.home, undefined, { shallow: true })
               }}
             >
               <ListItemText
@@ -166,7 +163,7 @@ function Sidebar() {
                 className={clsx({
                   [classes.listItem]: true,
                   [classes.listItemActive]:
-                    window.location.pathname === '/home/' &&
+                    window.location.pathname === PAGES.home &&
                     homeStore.activeNode === opt.id
                 })}
               />
@@ -174,7 +171,7 @@ function Sidebar() {
           )
         })}
       </List>
-    </div>
+    </Box>
   )
 }
 

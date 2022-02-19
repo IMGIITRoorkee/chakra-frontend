@@ -8,6 +8,7 @@ import { setPageJson } from '../../../../redux/actions/Edit'
 import { FormHeader, ImageEditField, TextEditField } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
 import { SaveButtonGroup } from './saveButtonGroup'
+
 import { getParent, addChildComponentJSON } from './utils'
 import { STATUS_200 } from '../../../constants'
 

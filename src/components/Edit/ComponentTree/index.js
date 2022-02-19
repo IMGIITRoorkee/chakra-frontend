@@ -5,6 +5,7 @@ import 'react-sortable-tree/style.css'
 
 import { Divider, Box } from '@material-ui/core'
 
+import useStyles from './ComponentTree.module.css'
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
 
 import {
@@ -13,7 +14,6 @@ import {
 } from '../../../../redux/actions/Edit'
 
 import AddSection from '../AddSection'
-import useStyles from './ComponentTree.module.css'
 import CustomTheme from './sortable-tree-theme'
 
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'

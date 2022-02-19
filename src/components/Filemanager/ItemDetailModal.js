@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
+
 import { useSelector } from 'react-redux'
 import {
   Dialog,
@@ -15,7 +17,6 @@ import {
   StyledTypographyIndigo,
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
-import Link from 'next/link'
 
 const ItemDetailsModal = ({ showModal, close }) => {
   const [activeItem, setActiveItem] = useState(null)

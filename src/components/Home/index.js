@@ -5,6 +5,7 @@ import { TreeItem } from '@material-ui/lab/'
 import { Box, Typography, Grid } from '@material-ui/core'
 import { alpha, withStyles } from '@material-ui/core/styles'
 
+import useStyles from './index.module.css'
 import {
   StyledTypographyPewterBlue,
   StyledTypographyIndigo
@@ -13,7 +14,6 @@ import { colors } from '../../../styles/colors.module.css'
 
 import { setNodeData } from '../../../redux/actions/Home'
 
-import useStyles from './index.module.css'
 import AddPageModal from '../AddPageModal'
 import DuplicatePageModal from './duplicate'
 

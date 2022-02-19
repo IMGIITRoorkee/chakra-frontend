@@ -2,12 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 
 import useStyles from '../ChakraComponent.module.css'
+
 import {
   TextEditField,
   DropdownWithCaptionField,
   FormHeader
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
+
 import { iconList } from '../icon'
 
 export function StatsCardEditForm (props) {

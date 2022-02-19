@@ -1,13 +1,14 @@
 import React, { useRef } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import Filecard from './FileCard'
+import { Box } from '@material-ui/core'
 
-import FolderCard from './FolderCard'
+import { useHandleDownload } from '../../hooks/handleDownload'
+
 import { setActiveItems } from '../../../redux/actions/Filemanager/Item/itemActions'
 
+import Filecard from './FileCard'
+import FolderCard from './FolderCard'
 import { ITEM_TYPE } from '../../constants'
-import { useHandleDownload } from '../../hooks/handleDownload'
-import { Box } from '@material-ui/core'
 
 const GridView = () => {
   const folderRef = useRef()
@@ -43,7 +44,6 @@ const GridView = () => {
             />
           ))}
       </Box>
-      {/* {folders.length === 0 || files.length === 0 ? '' : <Divider />} */}
       <Box display='flex' flexWrap='wrap' ref={fileRef} onClick={handleReset}>
         {files &&
           files

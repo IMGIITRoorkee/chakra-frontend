@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
+import useStyles from './ChakraComponent.module.css'
 import { StyledTypographyLight } from '../../../../styles/typography.module.css'
 
-import useStyles from './ChakraComponent.module.css'
 import { FormHeader } from './editFormFields'
 import ComponentPalette from './ComponentPalette'
 import { SaveButtonGroup } from './saveButtonGroup'

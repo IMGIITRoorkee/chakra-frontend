@@ -1,4 +1,7 @@
-import BasicLayout from '../../layouts/BasicLayout'
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import Router, { useRouter } from 'next/router'
+
 import {
   Box,
   Button,
@@ -6,20 +9,8 @@ import {
   Typography,
   CircularProgress
 } from '@material-ui/core'
-import { useStyles } from '../../src/components/Manage/index.module.css'
-import { colors } from '../../styles/colors.module.css'
-import LeftArrowIcon from '../../public/assets/icons/leftArrow.svg'
-import ActivityFeed from '../../src/components/Manage/ActivityFeed'
-import FileManager from '../../src/components/Manage/FileManager'
-import PageSEO from '../../src/components/Manage/PageSEO'
-import PageAccess from '../../src/components/Manage/PageAccess'
+
 import PromiseAction from '../../redux/actions/Login/promiseAction'
-import PageAnalytics from '../../src/components/Manage/PageAnalytics'
-import DeletePageModal from '../../src/components/Manage/DeletePageModal'
-import { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { useRouter } from 'next/router'
-import Router from 'next/router'
 import {
   deletePage,
   getManagePageJson,
@@ -30,7 +21,18 @@ import {
 import { getPageInfo } from '../../redux/actions/Common'
 import Component404 from '../../src/components/common/Component404'
 
-export default function Home () {
+import BasicLayout from '../../layouts/BasicLayout'
+import { useStyles } from '../../src/components/Manage/index.module.css'
+import { colors } from '../../styles/colors.module.css'
+import ActivityFeed from '../../src/components/Manage/ActivityFeed'
+import FileManager from '../../src/components/Manage/FileManager'
+import PageSEO from '../../src/components/Manage/PageSEO'
+import PageAccess from '../../src/components/Manage/PageAccess'
+import DeletePageModal from '../../src/components/Manage/DeletePageModal'
+import LeftArrowIcon from '../../public/assets/icons/leftArrow.svg'
+import {PAGES} from '../../urls'
+
+export default function Home() {
   const classes = useStyles()
   const dispatch = useDispatch()
   const [pid, setPid] = useState(null)
@@ -50,7 +52,7 @@ export default function Home () {
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loginStore])
 
@@ -142,7 +144,6 @@ export default function Home () {
                   <Box display='flex' flexDirection='column'>
                     <ActivityFeed />
                     <PageSEO pid={pid} />
-                    {/* <PageAnalytics /> */}
                   </Box>
                 </Grid>
                 <Grid item xs={5} className={classes.gridItem}>
@@ -160,6 +161,6 @@ export default function Home () {
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
   ) : (
-    <div></div>
+    <Box></Box>
   )
 }

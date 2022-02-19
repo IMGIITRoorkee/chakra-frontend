@@ -3,20 +3,21 @@ import { useDispatch } from 'react-redux'
 
 import { Box } from '@material-ui/core'
 
+import useStyles from './PublishBar.module.css'
 import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 
-import useStyles from './PublishBar.module.css'
-import { publishPage } from '../../../../redux/actions/Edit'
-import { useToast } from '../../../hooks/toastProvider'
+import { publishPage } from '../../../../redux/actions/Edit'  
+
 import {
   TOAST_STATUS,
   STATUS_200 as PUBLISH_SUCCESS,
   STATUS_404 as DRAFT_NOT_FOUND
 } from '../../../constants'
 import { PAGES } from '../../../../urls'
+import { useToast } from '../../../hooks/toastProvider'
 
 export default function PublishBar(props) {
   const classes = useStyles()

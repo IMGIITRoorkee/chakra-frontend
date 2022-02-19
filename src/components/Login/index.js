@@ -1,8 +1,8 @@
 import React from 'react'
-import Button from '@material-ui/core/Button'
+import {Button,Typography} from '@material-ui/core'
 
-import Typography from '@material-ui/core/Typography'
 import useStyles from './index.module.css'
+
 import Footer from '../../components/common/Footer'
 import Navbar from '../../components/common/Navbar'
 

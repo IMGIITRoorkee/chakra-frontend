@@ -1,13 +1,15 @@
-import React, { useRef } from 'react'
-import ItemOptions from './ItemOptions'
-import GridView from './GridView'
-import BreadCrumbs from './BreadCrumbs'
 import { useDispatch } from 'react-redux'
-import { setActiveItems } from '../../../redux/actions/Filemanager/Item/itemActions'
+import React, { useRef } from 'react'
 import { Box, Divider } from '@material-ui/core'
-import SidebarLayout from '../../../layouts/SidebarLayout'
-import Header from './Header'
+
+import { setActiveItems } from '../../../redux/actions/Filemanager/Item/itemActions'
 import EditModalEditProvider from '../../hooks/editModalProvider'
+
+import SidebarLayout from '../../../layouts/SidebarLayout'
+import GridView from './GridView'
+import ItemOptions from './ItemOptions'
+import BreadCrumbs from './BreadCrumbs'
+import Header from './Header'
 
 const Filemanager = () => {
   const dispatch = useDispatch()

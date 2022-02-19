@@ -12,14 +12,13 @@ import {
   Snackbar
 } from '@material-ui/core'
 
+import useStyles from './index.module.css'
 import { StyledButton } from '../../../styles/button.module.css'
 
 import { duplicatePage } from '../../../redux/actions/Home'
 import { setNodeData } from '../../../redux/actions/Home'
 
-import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
-
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
 import { TOAST_STATUS,STATUS_201 as CREATE_SUCCESS } from '../../constants'
 

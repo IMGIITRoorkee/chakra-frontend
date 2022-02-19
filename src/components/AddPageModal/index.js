@@ -15,6 +15,7 @@ import {
 import CloseIcon from '@material-ui/icons/Close'
 import Autocomplete from '@material-ui/lab/Autocomplete'
 
+import useStyles from './index.module.css'
 import { StyledButton } from '../../../styles/button.module.css'
 
 import {
@@ -23,7 +24,6 @@ import {
   getTemplates
 } from '../../../redux/actions/Home'
 
-import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
 import { getUserSearchAPIUrl } from '../../../urls'

@@ -13,6 +13,7 @@ import {
 } from '@material-ui/core'
 import SaveIcon from '@material-ui/icons/Save'
 
+import useStyles from './index.module.css'
 import { StyledButton } from '../../../styles/button.module.css'
 import {
   StyledTypographyDark,
@@ -27,9 +28,7 @@ import {
   updateMenu
 } from '../../../redux/actions/Menu'
 
-import useStyles from './index.module.css'
 import { useToast } from '../../hooks/toastProvider'
-
 import DeleteIcon from '../../../public/assets/icons/delete.svg'
 import EditIcon from '../../../public/assets/icons/edit.svg'
 import { TOAST_STATUS, STATUS_200 } from '../../constants'

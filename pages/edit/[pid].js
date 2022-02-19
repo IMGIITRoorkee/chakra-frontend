@@ -1,22 +1,24 @@
-import { useState, useEffect } from 'react'
-import BasicLayout from '../../layouts/BasicLayout'
-
-import Edit from '../../src/components/Edit'
-import { useRouter } from 'next/router'
-import Router from 'next/router'
+import React, { useState, useEffect } from 'react'
+import Router, { useRouter } from 'next/router'
 import { useSelector, useDispatch } from 'react-redux'
-import CircularProgress from '@material-ui/core/CircularProgress'
+
+import { CircularProgress, Box } from '@material-ui/core'
+
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import { getPageInfo } from '../../redux/actions/Common'
+
+import BasicLayout from '../../layouts/BasicLayout'
+import Edit from '../../src/components/Edit'
 import Header from '../../src/components/common/Header'
 import Component404 from '../../src/components/common/Component404'
 
-export default function PageEditForm () {
+import { PAGES } from '../../urls'
+
+export default function PageEditForm() {
   const [pageId, setPid] = useState(null)
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
   const [errorFetching, setErrorFetching] = useState(false)
-  const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
 
   const loginUser = () => {
@@ -29,7 +31,7 @@ export default function PageEditForm () {
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {
-      Router.push('/login')
+      Router.push(PAGES.login)
     }
   }, [loginStore])
 
@@ -54,10 +56,10 @@ export default function PageEditForm () {
   return loginStore.loggedIn === true ? (
     <BasicLayout>
       {pageId && pageId !== undefined && !errorFetching ? (
-        <>
+        <React.Fragment>
           <Header pageId={pageId} />
           <Edit pageId={pageId} />
-        </>
+        </React.Fragment>
       ) : (
         <Component404 />
       )}
@@ -65,6 +67,6 @@ export default function PageEditForm () {
   ) : loginStore.loggedIn === undefined ? (
     <CircularProgress />
   ) : (
-    <div></div>
+    <Box></Box>
   )
 }

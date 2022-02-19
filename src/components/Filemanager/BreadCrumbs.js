@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
 import { useDispatch, useSelector } from 'react-redux'
+
+import { Box, Breadcrumbs } from '@material-ui/core'
+import NavigateNextIcon from '@material-ui/icons/NavigateNext'
+import { StyledTypographyLight } from '../../../styles/typography.module.css'
 import {
   getParentFolders,
   setParentFolders
 } from '../../../redux/actions/Filemanager/Folder/folderActions'
-import { Box, Breadcrumbs } from '@material-ui/core'
-import NavigateNextIcon from '@material-ui/icons/NavigateNext'
-import { useRouter } from 'next/router'
-import Link from 'next/link'
-import { StyledTypographyLight } from '../../../styles/typography.module.css'
+
 import { useToast } from '../../hooks/toastProvider'
 
 const BreadCrumbs = () => {
@@ -22,7 +24,7 @@ const BreadCrumbs = () => {
   useEffect(() => {
     const x = router.query
     const y = x.pid
-    if (typeof y !== 'undefined') {
+    if (y !== undefined) {
       setId(y)
     }
   }, [router])

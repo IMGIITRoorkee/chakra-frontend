@@ -1,15 +1,19 @@
 import React, { useState } from 'react'
-import { checkFilesIfAlreadyExists } from '../../utils/helperFunctions'
-import { StyledButton } from '../../../styles/button.module.css'
+import { useDispatch, useSelector } from 'react-redux'
+
 import { Box, Menu, MenuItem } from '@material-ui/core'
+import { useToast } from '../../hooks/toastProvider'
+import { StyledButton } from '../../../styles/button.module.css'
+import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+
+import { useEditModal } from '../../hooks/editModalProvider'
+
 import { uploadFile } from '../../../redux/actions/Filemanager/File/fileActions'
 import { getFolder } from '../../../redux/actions/Filemanager/Folder/folderActions'
-import { useDispatch, useSelector } from 'react-redux'
-import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+
 import UploadFilesModal from '../Manage/Upload'
-import { useEditModal } from '../../hooks/editModalProvider'
+import { checkFilesIfAlreadyExists } from '../../utils/helperFunctions'
 import { VALID_STATIC_FILE_TYPES } from '../../constants'
-import { useToast } from '../../hooks/toastProvider'
 
 const Header = () => {
   const [anchorEl, setAnchorEl] = useState(null)

@@ -15,6 +15,7 @@ import {
   StyledTypographyIndigo,
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
+import Link from 'next/link'
 
 const ItemDetailsModal = ({ showModal, close }) => {
   const [activeItem, setActiveItem] = useState(null)
@@ -82,9 +83,13 @@ const ItemDetailsModal = ({ showModal, close }) => {
                     <StyledTypographyIndigo>Link</StyledTypographyIndigo>
                   </TableCell>
                   <TableCell>
-                    <StyledTypographyPewterBlue>
-                      {activeItem ? activeItem.obj.link : ''}
-                    </StyledTypographyPewterBlue>
+                    <Link href={activeItem ? activeItem.obj.link : ''}>
+                      <a target='_blank'>
+                        <StyledTypographyPewterBlue>
+                          {activeItem ? activeItem.obj.link : ''}
+                        </StyledTypographyPewterBlue>
+                      </a>
+                    </Link>
                   </TableCell>
                 </TableRow>
               )}

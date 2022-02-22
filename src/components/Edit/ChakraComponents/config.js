@@ -98,7 +98,12 @@ export const components = {
       'BulletedList',
       'NumberedList',
       'FlexBox',
-      'Image'
+      'Image',
+      'Links',
+      'ArrowLink',
+      'TextLink',
+      'MultiButton',
+      'Button'
     ],
     fortysixty: [
       'TitleBar',
@@ -112,6 +117,7 @@ export const components = {
       'ArrowLink',
       'TextLink',
       'MultiButton',
+      'Button',
       'Image'
     ],
     eightytwenty: [
@@ -159,6 +165,7 @@ export const components = {
       'TextLink',
       'TextCard',
       'MultiButton',
+      'Button',
       'NumberedList',
       'NoticeList',
       'Image'

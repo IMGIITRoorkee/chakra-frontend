@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { alpha, withStyles } from '@material-ui/core/styles'
 import TreeView from '@material-ui/lab/TreeView'
 import TreeItem from '@material-ui/lab/TreeItem'
@@ -19,6 +19,7 @@ import { useStyles } from './index.module.css'
 import { colors } from '../../../styles/colors.module.css'
 
 import EditIcon from '../../../public/assets/icons/edit.svg'
+import CopyIcon from '../../../public/assets/icons/copy.svg'
 import ViewIcon from '../../../public/assets/icons/view.svg'
 import SettingIcon from '../../../public/assets/icons/setting.svg'
 import DuplicateIcon from '../../../public/assets/icons/duplicate.svg'
@@ -41,6 +42,25 @@ const NodeLabel = props => {
 
 const PageLabel = props => {
   const classes = useStyles()
+  const [isCopied, setIsCopied] = useState('')
+
+  const handleCopyToClipboard = text => {
+    try {
+      var input = document.createElement('textarea')
+      input.innerHTML = text
+      document.body.appendChild(input)
+      input.select()
+      var result = document.execCommand('copy')
+      document.body.removeChild(input)
+      setIsCopied(text)
+      setTimeout(() => {
+        setIsCopied('')
+      }, 1500)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
   return (
     <Grid container key={props.page.id} className={classes.pageFlex}>
       <Grid item xs={5}>
@@ -74,6 +94,16 @@ const PageLabel = props => {
       </Grid>
       <Grid item xs={4}>
         <Box className={classes.iconFlex}>
+          {isCopied === props.page.title ? (
+            'Copied!'
+          ) : (
+            <CopyIcon
+              style={{ cursor: 'pointer' }}
+              onClick={e => {
+                handleCopyToClipboard(props.page.title)
+              }}
+            />
+          )}
           <EditIcon
             style={{ cursor: 'pointer' }}
             onClick={e => {

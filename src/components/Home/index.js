@@ -5,6 +5,7 @@ import TreeItem from '@material-ui/lab/TreeItem'
 import { useDispatch, useSelector } from 'react-redux'
 import { Box, Typography, Grid } from '@material-ui/core'
 import AddPageModal from '../AddPageModal'
+import InsertLinkIcon from '@material-ui/icons/InsertLink'
 
 import ExpandIcon from '../../../public/assets/icons/expand.svg'
 import CollapseIcon from '../../../public/assets/icons/collapse.svg'
@@ -80,7 +81,7 @@ const PageLabel = props => {
             {props.page.status}
           </Typography>
         )}
-        {props.page.status === 'completed' && (
+        {props.page.status === 'published' && (
           <Typography
             style={{
               background: 'rgb(95, 251, 41, 0.25)',
@@ -94,16 +95,16 @@ const PageLabel = props => {
       </Grid>
       <Grid item xs={4}>
         <Box className={classes.iconFlex}>
-          {isCopied === props.page.title ? (
-            'Copied!'
-          ) : (
-            <CopyIcon
-              style={{ cursor: 'pointer' }}
-              onClick={e => {
-                handleCopyToClipboard(props.page.title)
-              }}
-            />
-          )}
+          {isCopied === props.page.link
+            ? 'Copied!'
+            : props.page.link && (
+                <InsertLinkIcon
+                  style={{ cursor: 'pointer' }}
+                  onClick={e => {
+                    handleCopyToClipboard(props.page.link)
+                  }}
+                />
+              )}
           <EditIcon
             style={{ cursor: 'pointer' }}
             onClick={e => {

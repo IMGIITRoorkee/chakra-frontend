@@ -61,15 +61,13 @@ export function IframeEditForm (props) {
         name='title'
         value={data.title ? data.title : ''}
       />
-      { (
-        <DropdownWithCaptionField
-          name='height'
-          onChange={onChange}
-          fieldName='Option size select'
-          menu={iframeSizeList}
-          value={data.height}
-        />
-      )}
+      <DropdownWithCaptionField
+        name='height'
+        onChange={onChange}
+        fieldName='Option size select'
+        menu={iframeSizeList}
+        value={data.height}
+      />
       <SaveButtonGroup
         dispatch={dispatch}
         pageId={props.pageId}

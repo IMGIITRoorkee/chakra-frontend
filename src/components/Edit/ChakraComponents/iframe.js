@@ -1,6 +1,10 @@
 import * as React from 'react'
 import useStyles from './ChakraComponent.module.css'
-import { FormHeader, TextEditField, DropdownWithCaptionField } from './editFormFields'
+import {
+  FormHeader,
+  TextEditField,
+  DropdownWithCaptionField
+} from './editFormFields'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 

@@ -1,5 +1,8 @@
 import React, { useState } from 'react'
-import { checkFilesIfAlreadyExists } from '../../utils/helperFunctions'
+import {
+  checkFilesIfAlreadyExists,
+  getFileExtension,
+} from '../../utils/helperFunctions'
 import { StyledButton } from '../../../styles/button.module.css'
 import { Box, Menu, MenuItem } from '@material-ui/core'
 import { uploadFile } from '../../../redux/actions/Filemanager/File/fileActions'
@@ -17,8 +20,10 @@ const Header = () => {
   const [showModalCreateFileModal, setShowCreateFileModal] = useState(false)
   const [files, setFiles] = useState([])
   const currentFolder = useSelector(state => state.folders.selectedFolder)
+  const uploadFilePending = useSelector(state => state.files.uploadFilePending)
   const dispatch = useDispatch()
   const { setShowEditModal } = useEditModal()
+  const [isUnzip, setIsUnzip] = useState(false)
   const handleSubmit = e => {
     e.preventDefault()
     if (!checkFilesIfAlreadyExists(files, currentFolder.files, true)) {
@@ -28,7 +33,8 @@ const Header = () => {
           formdata.append(`upload`, file)
           formdata.append('file_name', file.name)
           formdata.append('folder', parseInt(currentFolder.id))
-          dispatch(uploadFile(formdata, handleSuccess))
+          const unZip = isUnzip && getFileExtension(file.name) == 'zip'
+          dispatch(uploadFile(formdata, unZip, handleSuccess))
         })
       }
     } else {
@@ -106,6 +112,7 @@ const Header = () => {
             isMultiple={false}
             handleUpload={handleSubmit}
             show={showModalCreateFileModal}
+            loading={uploadFilePending}
             acceptedFiles={
               !currentFolder.is_website_uploadable
                 ? VALID_STATIC_FILE_TYPES.join(', ')
@@ -114,6 +121,9 @@ const Header = () => {
             onHide={() => {
               setShowCreateFileModal(false)
             }}
+            isUnzip={isUnzip}
+            setIsUnzip={setIsUnzip}
+            showUnZippingOption={currentFolder.is_website_uploadable}
             label='Click or drag files to upload'
           />
         </div>

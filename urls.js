@@ -152,7 +152,9 @@ export const FILE_APIS = {
   download: '/download/',
   cut: 'move_file/',
   copy: 'copy_file/',
-  getRootFiles: '/api/filemanager/files/get_root_files/'
+  getRootFiles: '/api/filemanager/files/get_root_files/',
+  zip: '/api/filemanager/files/zip/',
+  update_content: '/update_content/',
 }
 
 export const FOLDER_APIS = {
@@ -161,11 +163,11 @@ export const FOLDER_APIS = {
   parents: 'parents/',
   renameFolder: 'rename_folder/',
   cut: 'move_folder/',
-  copy: 'copy_folder/'
+  copy: 'copy_folder/',
 }
 
 export const USER_APIS = {
   whoAmI: 'cms_auth/whoami',
   login: 'cms_auth/oauth_redirect',
-  logout: 'cms_auth/logout'
+  logout: 'cms_auth/logout',
 }

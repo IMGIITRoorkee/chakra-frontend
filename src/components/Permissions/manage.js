@@ -177,7 +177,7 @@ export default function ManagePermissionForm () {
         else console.log(res)
       })
     )
-  }, [])
+  }, [dispatch])
   React.useEffect(() => {}, [permissionData])
 
   const handleReset = event => {

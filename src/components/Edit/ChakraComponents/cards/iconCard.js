@@ -43,7 +43,7 @@ export function IconCardEditForm(props) {
       ...data,
       children: [icon, desc]
     })
-  }, [icon, desc])
+  }, [icon, desc, data])
 
   useEffect(() => {
     setData({

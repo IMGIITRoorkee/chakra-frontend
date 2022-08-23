@@ -7,19 +7,20 @@ import PromiseAction from '../../redux/actions/Login/promiseAction'
 import Home from '../../src/components/Home'
 import LoadingComponent from '../../src/components/common/Loading'
 import { setActiveNode, setNodeData, resetActiveNode } from '../../redux/actions/Home'
+import { useCallback } from 'react'
 
 export default function HomePage() {
   const router = useRouter()
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
   const folders = useSelector(state => state.home.rootNodes)
-  const loginUser = () => {
+  const loginUser = useCallback(() => {
     dispatch(PromiseAction(null))
-  }
+  },[dispatch])
 
   useEffect(() => {
     loginUser()
-  }, [])
+  }, [loginUser])
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {

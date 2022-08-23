@@ -40,11 +40,11 @@ function UploadFilesModal({
     return () => {
       setFiles([])
     }
-  }, [])
+  }, [setFiles])
 
   useEffect(() => {
     setFiles(tempFiles)
-  }, [tempFiles])
+  }, [tempFiles, setFiles])
 
   const onDrop = useCallback(acceptedFiles => {
     setTempFiles(

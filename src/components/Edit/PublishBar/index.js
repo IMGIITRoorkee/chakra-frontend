@@ -7,6 +7,7 @@ import {
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
 import { useDispatch } from 'react-redux'
+import { useCallback } from 'react'
 import {
   publishPage,
   restorePage,
@@ -30,7 +31,7 @@ export default function PublishBar (props) {
   const [publishLoading, setPublishLoading] = React.useState(false)
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
   const [isRestore, setIsRestore] = React.useState(false)
-  const showToast = status => {
+  const showToast = useCallback(status => {
     switch (status) {
       case PUBLISH_SUCCESS:
         generateToast('success', 'Published Page successfully')
@@ -44,7 +45,7 @@ export default function PublishBar (props) {
         generateToast('error', 'Publish Page failed')
         break
     }
-  }
+  },[generateToast])
 
   const showToastRestore = res => {
     switch (res.status) {

@@ -105,7 +105,7 @@ function PreviewComp (props) {
     if (previewStore.loading === false) {
       getGeneratedPageURL(`${previewStore.data}`, 'text/html')
     }
-  }, [previewStore.loading])
+  }, [previewStore.loading, previewStore.data])
 
   useEffect(() => {}, [htmlBlobUrl])
 

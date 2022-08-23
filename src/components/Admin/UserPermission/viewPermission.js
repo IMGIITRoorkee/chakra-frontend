@@ -14,7 +14,7 @@ import {
   resetPermissions
 } from '../../../../redux/actions/Home/Permissions'
 
-export default function ViewPermission ({
+export default function ViewPermission({
   specialNode,
   parentNode,
   page,
@@ -55,14 +55,14 @@ export default function ViewPermission ({
       })
       setJoshMaintainer(updatedJoshMaintainer)
     }
-  }, [nodeData])
+  }, [nodeData, parentNode, specialNode])
 
   useEffect(() => {
     setSpecialNodeMaintainer([])
     setPageMaintainer([])
     setNodeMaintainer([])
     dispatch(resetPermissions())
-  }, [specialNode, parentNode, page])
+  }, [specialNode, parentNode, page, dispatch])
 
   const handleDeleteUser = (user, pk, type, id) => {
     let data = {

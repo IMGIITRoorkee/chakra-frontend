@@ -14,6 +14,7 @@ import { useToast } from '../../../hooks/toastProvider'
 import { useDispatch } from 'react-redux'
 import { getPublishState, publishAll } from '../../../../redux/actions/Home'
 import NodeSearch from '../../common/NodeSearch'
+import { useCallback } from 'react'
 
 export const PublishAllModal = () => {
   const styles = useStyles()
@@ -27,7 +28,7 @@ export const PublishAllModal = () => {
 
   useEffect(() => {
     openPublishAll && checkPublishState(parentNode)
-  }, [parentNode, openPublishAll])
+  }, [parentNode, openPublishAll, checkPublishState])
 
   const handleChangeSelectDraft = event => {
     setWithDraft(event.target.value)
@@ -37,20 +38,23 @@ export const PublishAllModal = () => {
     setOpenPublishAll(false)
   }
 
-  const showToastPublishAll = res => {
-    switch (res.status) {
-      case SUCCESS_PUBLISH_ALL:
-        generateToast('success', 'Publishing folder in progress')
-        break
-      default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
-          generateToast('error', 'Publish Page failed')
-        } else {
-          generateToast('error', res.data.msg)
-        }
-        break
-    }
-  }
+  const showToastPublishAll = useCallback(
+    res => {
+      switch (res.status) {
+        case SUCCESS_PUBLISH_ALL:
+          generateToast('success', 'Publishing folder in progress')
+          break
+        default:
+          if (res.data.msg === '' || res.data.msg === undefined) {
+            generateToast('error', 'Publish Page failed')
+          } else {
+            generateToast('error', res.data.msg)
+          }
+          break
+      }
+    },
+    [generateToast]
+  )
 
   const handleOpen = () => {
     setOpenPublishAll(true)
@@ -59,7 +63,7 @@ export const PublishAllModal = () => {
   const handleSubmit = () => {
     let data = {
       folder_pk: parentNode,
-      include_draft: withDraft,
+      include_draft: withDraft
     }
     dispatch(
       publishAll(data, res => {
@@ -71,24 +75,27 @@ export const PublishAllModal = () => {
     setWithDraft(null)
   }
 
-  const checkPublishState = parentNode => {
-    dispatch(
-      getPublishState(parentNode, res => {
-        if (res.data.msg === 'SUCCESS') {
-          setPublishAllStatus(false)
-        } else if (res.data.msg === 'PENDING') {
-          let res = {
-            status: 201,
-            data: {
-              msg: 'Publishing of this folder is already in progress',
-            },
+  const checkPublishState = useCallback(
+    parentNode => {
+      dispatch(
+        getPublishState(parentNode, res => {
+          if (res.data.msg === 'SUCCESS') {
+            setPublishAllStatus(false)
+          } else if (res.data.msg === 'PENDING') {
+            let res = {
+              status: 201,
+              data: {
+                msg: 'Publishing of this folder is already in progress'
+              }
+            }
+            showToastPublishAll(res)
+            setPublishAllStatus(true)
           }
-          showToastPublishAll(res)
-          setPublishAllStatus(true)
-        }
-      })
-    )
-  }
+        })
+      )
+    },
+    [dispatch, showToastPublishAll]
+  )
 
   return (
     <Box>
@@ -102,10 +109,7 @@ export const PublishAllModal = () => {
 
       <Dialog open={openPublishAll} onClose={handleClose} fullScreen>
         <Box className={styles.container}>
-          <Box
-            className={clsx(styles.form, styles.publishAll)}
-            display='flex'
-          >
+          <Box className={clsx(styles.form, styles.publishAll)} display='flex'>
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
                 <p className={styles.headingText}>Publish Pages:</p>

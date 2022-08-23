@@ -29,6 +29,7 @@ import {
 import { getPageInfo } from '../../redux/actions/Common'
 import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
+import { useCallback } from 'react'
 
 export default function Home () {
   const classes = useStyles()
@@ -40,13 +41,13 @@ export default function Home () {
   const [errorFetching, setErrorFetching] = useState(false)
 
   const loginStore = useSelector(state => state.login)
-  const loginUser = () => {
+  const loginUser = useCallback(() => {
     dispatch(PromiseAction(null))
-  }
+  },[dispatch])
 
   useEffect(() => {
     loginUser()
-  }, [])
+  }, [loginUser])
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {

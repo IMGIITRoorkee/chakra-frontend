@@ -17,7 +17,7 @@ export function HalfWidthContainerEditForm(props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -56,7 +56,7 @@ export function FirstContainerEditForm(props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -136,7 +136,7 @@ export function SecondContainerEditForm(props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({

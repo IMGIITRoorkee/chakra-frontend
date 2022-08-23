@@ -30,7 +30,7 @@ export function ListEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   const onChange = e => {
     setData({
@@ -155,7 +155,7 @@ export function BulletedListEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   const onChange = e => {
     setData({
@@ -229,7 +229,7 @@ export function ListItemEditForm (props) {
         ...props.data
       })
     }
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     if (props.data.children && props.data.children[0].label === 'Content') {

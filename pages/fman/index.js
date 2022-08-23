@@ -11,7 +11,7 @@ import Filemanager from '../../src/components/Filemanager/Filemanager'
 import { useToast } from '../../src/hooks/toastProvider'
 import LoadingComponent from '../../src/components/common/Loading'
 
-export default function FilemanagerRootView () {
+export default function FilemanagerRootView() {
   const loggedIn = useSelector(state => state.login)
   const { generateToast } = useToast()
   const dispatch = useDispatch()
@@ -41,7 +41,7 @@ export default function FilemanagerRootView () {
           generateToast('error', 'Error occured in fetching root folders')
       })
     )
-  }, [])
+  }, [dispatch, generateToast])
 
   useEffect(() => {
     if (!loggedIn) {

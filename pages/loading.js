@@ -21,7 +21,7 @@ export default function Loading(props) {
     if (loggedIn === true) {
       Router.push('/')
     }
-  }, [loggedIn])
+  }, [loggedIn,Router])
 
   return <LoadingComponent />
 }

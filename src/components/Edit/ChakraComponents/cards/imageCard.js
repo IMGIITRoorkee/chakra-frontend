@@ -42,7 +42,7 @@ export function ImageCardEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -139,7 +139,7 @@ export function SpotlightCardEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({

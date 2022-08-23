@@ -255,14 +255,14 @@ export default function MenuEditor () {
 
   useEffect(() => {
     dispatch(getAllMenus(() => {}))
-  }, [])
+  }, [dispatch])
 
   useEffect(() => {
     setAvailableNodes([])
     if (specialNode.id) {
       dispatch(getMenu(specialNode.id, () => {}))
     }
-  }, [specialNode])
+  }, [specialNode, dispatch])
 
   useEffect(() => {
     if (menuStore) {

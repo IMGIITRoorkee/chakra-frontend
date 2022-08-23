@@ -37,7 +37,7 @@ export function ImageDescCardEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({

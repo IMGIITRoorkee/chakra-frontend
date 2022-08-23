@@ -29,6 +29,7 @@ import {
 } from '../ChakraComponents/utils'
 
 import CustomTheme from './sortable-tree-theme'
+import { useCallback } from 'react'
 
 const deleteBlacklist = [
   'FirstContainer',
@@ -278,7 +279,7 @@ export default function ComponentTree(props) {
     })
     return nodes
   }
-  const refactorTree = nodes => {
+  const refactorTree = useCallback(nodes => {
     nodes = nodes?.map(node => {
       return {
         ...node,
@@ -287,27 +288,30 @@ export default function ComponentTree(props) {
       }
     })
     return nodes
-  }
-  const setExpanded = nodes => {
-    let exp = false
-    nodes = nodes?.map(node => {
-      const a = { ...node }
-      if (node.id === editStore.activeComponentId) {
-        a.expanded = true
-        exp = true
-      } else {
-        const values = setExpanded(node.children)
-        a.children = values[0]
-        const newExp = values[1]
-        if (newExp) {
+  }, [])
+  const setExpanded = useCallback(
+    nodes => {
+      let exp = false
+      nodes = nodes?.map(node => {
+        const a = { ...node }
+        if (node.id === editStore.activeComponentId) {
           a.expanded = true
+          exp = true
+        } else {
+          const values = setExpanded(node.children)
+          a.children = values[0]
+          const newExp = values[1]
+          if (newExp) {
+            a.expanded = true
+          }
+          exp = exp || newExp
         }
-        exp = exp || newExp
-      }
-      return a
-    })
-    return [nodes, exp]
-  }
+        return a
+      })
+      return [nodes, exp]
+    },
+    [editStore.activeComponentId]
+  )
   useEffect(() => {}, [data])
 
   useEffect(() => {
@@ -323,7 +327,13 @@ export default function ComponentTree(props) {
       }
       setData(tree)
     }
-  }, [editStore.pageJson])
+  }, [
+    editStore.pageJson,
+    editStore.activeComponentId,
+    editStore.isLoaded,
+    refactorTree,
+    setExpanded
+  ])
 
   const button = node => {
     const jsonCopy = { ...editStore.pageJson }

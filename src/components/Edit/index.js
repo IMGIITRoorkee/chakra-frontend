@@ -26,7 +26,7 @@ export default function Edit (props) {
     if (typeof pageId !== 'undefined') {
       dispatch(getPageJson(pageId, callback))
     }
-  }, [dispatch, props.pageId])
+  }, [dispatch, props])
 
   return (
     <Grid

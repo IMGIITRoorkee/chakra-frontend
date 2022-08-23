@@ -16,7 +16,7 @@ export function FullWidthContainerEditForm(props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({

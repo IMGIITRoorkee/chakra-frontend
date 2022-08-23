@@ -45,7 +45,7 @@ export default function FilemanagerView () {
         })
       )
     }
-  }, [pid, dispatch])
+  }, [pid, dispatch, generateToast])
 
   const isLoading =
     getFilePending ||
@@ -56,7 +56,7 @@ export default function FilemanagerView () {
 
   useEffect(() => {
     dispatch(PromiseAction(null))
-  }, [])
+  }, [dispatch])
 
   useEffect(() => {
     if (!loggedIn) {

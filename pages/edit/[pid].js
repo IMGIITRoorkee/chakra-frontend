@@ -10,6 +10,7 @@ import { getPageInfo } from '../../redux/actions/Common'
 import Header from '../../src/components/common/Header'
 import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
+import { useCallback } from 'react'
 
 export default function PageEditForm() {
   const [pageId, setPid] = useState(null)
@@ -19,13 +20,13 @@ export default function PageEditForm() {
   const pageInfo = useSelector(state => state.common.pageInfo)
   const dispatch = useDispatch()
 
-  const loginUser = () => {
+  const loginUser = useCallback(() => {
     dispatch(PromiseAction(null))
-  }
+  },[dispatch])
 
   useEffect(() => {
     loginUser()
-  }, [])
+  }, [loginUser])
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {

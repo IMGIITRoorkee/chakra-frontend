@@ -9,7 +9,7 @@ import { setPageJson } from '../../../../redux/actions/Edit'
 
 import { getParent, addChildComponentJSON } from './utils'
 
-export function NormalAccordionEditForm (props) {
+export function NormalAccordionEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -25,7 +25,7 @@ export function NormalAccordionEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -62,7 +62,7 @@ export function NormalAccordionEditForm (props) {
   )
 }
 
-export function ImageAccordionEditForm (props) {
+export function ImageAccordionEditForm(props) {
   const classes = useStyles()
 
   const [data, setData] = React.useState(props.data)
@@ -78,7 +78,7 @@ export function ImageAccordionEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -121,7 +121,7 @@ export function ImageAccordionEditForm (props) {
 // to be rendered is Normal or Image, we check its children and then render it.
 // Quite a hacky way and I am ashamed to do it :p -- Rishi
 
-export function AccordionItemEditForm (props) {
+export function AccordionItemEditForm(props) {
   const [data, setData] = React.useState(props.data)
   const editStore = useSelector(state => state.edit)
   const [isImageItem, setIsImageItem] = React.useState(false)
@@ -160,7 +160,7 @@ export function AccordionItemEditForm (props) {
     ) {
       setIsImageItem(true)
     }
-  }, [])
+  }, [editStore.activeComponentId, editStore.pageJson, isImageItem, props.data])
 
   React.useEffect(() => {}, [isImageItem])
 
@@ -176,7 +176,7 @@ export function AccordionItemEditForm (props) {
     ) {
       setIsImageItem(true)
     }
-  }, [props.data, editStore])
+  }, [props.data, editStore, isImageItem])
 
   const dispatch = useDispatch()
 

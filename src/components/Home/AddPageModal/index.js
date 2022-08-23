@@ -18,6 +18,7 @@ import { createPage, getTemplates } from '../../../../redux/actions/Home'
 import { apiClient } from '../../../utils/apiClient'
 import { useToast } from '../../../hooks/toastProvider'
 import NodeSearch from '../../common/NodeSearch'
+import { useCallback } from 'react'
 
 export default function AddPageModal(props) {
   const styles = useStyles()
@@ -38,16 +39,16 @@ export default function AddPageModal(props) {
   const [createMsg, setCreateMsg] = useState('')
 
   const dispatch = useDispatch()
-  const handleSearchRequest = () => {
+  const handleSearchRequest = useCallback(() => {
     apiClient
       .get(getUserSearchAPIUrl(searchName), {
-        withCredentials: true,
+        withCredentials: true
       })
       .then(function (response) {
         const arr = response.data.map(person => {
           return {
             id: person.id,
-            name: `${person.full_name}, ${person.email}`,
+            name: `${person.full_name}, ${person.email}`
           }
         })
         setOptions(arr)
@@ -55,14 +56,14 @@ export default function AddPageModal(props) {
       .catch(function (error) {
         console.log(error)
       })
-  }
+  }, [searchName])
   const handleSearch = event => {
     setsearchName(event.target.value)
     handleSearchRequest()
   }
   useEffect(() => {
     handleSearchRequest()
-  }, [open, createState])
+  }, [open, createState, handleSearchRequest])
 
   const [templates, setTemplates] = React.useState([])
 
@@ -109,7 +110,7 @@ export default function AddPageModal(props) {
       description: description,
       parent_node_pk: parentNode,
       page_maintainers: personName,
-      template_id: template,
+      template_id: template
     }
     dispatch(
       createPage(data, res => {
@@ -257,7 +258,7 @@ export default function AddPageModal(props) {
                         placeholder='Search user'
                         InputLabelProps={{
                           shrik: true,
-                          className: styles.selectfieldLabel,
+                          className: styles.selectfieldLabel
                         }}
                       />
                     )}

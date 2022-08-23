@@ -24,7 +24,7 @@ const Header = props => {
     if (props.pageId !== null) {
       dispatch(getPageInfo(props.pageId))
     }
-  }, [props.pageId])
+  }, [props.pageId, dispatch])
   // React.useEffect(() => {
   //   const { pageId } = props
   //   console.log("In USE EFFECT")

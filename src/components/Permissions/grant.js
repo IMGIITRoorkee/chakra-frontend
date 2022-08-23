@@ -72,7 +72,7 @@ export default function GrantPermissionForm () {
         else console.log(res)
       })
     )
-  }, [])
+  }, [dispatch])
 
   const handleChangeAccess = (event, newValue) => {
     var arr = newValue.map(person => person.id)

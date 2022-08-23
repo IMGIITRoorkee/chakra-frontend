@@ -74,7 +74,7 @@ export function IconEditForm(props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   const onChange = e => {
     setData({

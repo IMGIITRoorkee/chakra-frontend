@@ -17,7 +17,7 @@ export function EightyTwentyContainerEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({
@@ -56,7 +56,7 @@ export function TwentyEightyContainerEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
     setData({

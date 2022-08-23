@@ -81,7 +81,7 @@ function SelectFormType (props) {
         )
       }
     }
-  }, [editStore.activeComponentId, editStore.pageJson])
+  }, [editStore.activeComponentId, editStore.pageJson, editStore.isLoaded])
 
   if (componentData && Object.keys(componentData).length !== 0) {
     switch (componentData.label) {

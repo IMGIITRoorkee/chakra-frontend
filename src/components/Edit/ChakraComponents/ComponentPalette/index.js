@@ -101,7 +101,7 @@ const ICON_LIST = [
   'Gallery'
 ]
 
-export function GetIcon (props) {
+export function GetIcon(props) {
   const classes = useStyles()
   const [className, setClassName] = React.useState(classes.paletteIcon)
   React.useEffect(() => {
@@ -109,7 +109,7 @@ export function GetIcon (props) {
     else {
       setClassName(classes.paletteIcon)
     }
-  }, [props.open])
+  }, [props.open, classes.paletteIcon, classes.paletteIconOpen])
   switch (props.component) {
     case 'Description':
       return <DescriptionIcon className={className} />
@@ -206,7 +206,7 @@ export function GetIcon (props) {
   }
 }
 
-export default function ComponentPalette (props) {
+export default function ComponentPalette(props) {
   const [open, setOpen] = React.useState({})
   const [activeButtons, setActiveButtons] = React.useState([])
   const [anchorEl, setAnchorEl] = React.useState(null)

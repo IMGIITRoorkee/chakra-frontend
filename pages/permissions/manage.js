@@ -6,18 +6,19 @@ import Router from 'next/router'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import ManagePermissionForm from '../../src/components/Permissions/manage'
 import LoadingComponent from '../../src/components/common/Loading'
+import { useCallback } from 'react'
 
-export default function Manage (props) {
+export default function Manage(props) {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
-  const loginUser = () => {
+  const loginUser = useCallback(() => {
     dispatch(PromiseAction(null))
-  }
+  },[dispatch])
 
   useEffect(() => {
     loginUser()
-  }, [])
+  }, [loginUser])
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {

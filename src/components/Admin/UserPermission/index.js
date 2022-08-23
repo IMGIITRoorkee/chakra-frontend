@@ -39,12 +39,13 @@ import { getUserSearchAPIUrl } from '../../../../urls'
 import { getNodePermission } from '../../../../redux/actions/Home/Permissions'
 import ViewPermission from './viewPermission'
 import { useToast } from '../../../hooks/toastProvider'
+import { useCallback } from 'react'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
 const GRANT_SUCCESS = 201
 
-function UserPermissionManagement ({ activeSpecialNode }) {
+function UserPermissionManagement({ activeSpecialNode }) {
   const classes = useStyles()
   const { generateToast } = useToast()
 
@@ -164,7 +165,7 @@ function UserPermissionManagement ({ activeSpecialNode }) {
     // handleSearchRequest()
     dispatch(getAllJoshUsers())
     dispatch(getAllSpecialNodes())
-  }, [])
+  }, [dispatch])
 
   useEffect(() => {
     if (nodeData) {
@@ -183,21 +184,21 @@ function UserPermissionManagement ({ activeSpecialNode }) {
         setAvailablePages(nodeData.pages)
       }
     }
-  }, [nodeData])
+  }, [nodeData, activeSpecialNode, grantRole, specialNode])
 
   useEffect(() => {
     if (specialNode.id) {
       dispatch(getParentNodes(specialNode.id))
     }
-  }, [specialNode])
+  }, [specialNode, dispatch])
 
   useEffect(() => {
     if (selectedParentNode.id) {
       dispatch(getRespectivePages(selectedParentNode.id))
     }
-  }, [selectedParentNode])
+  }, [selectedParentNode, dispatch])
 
-  const handleReset = () => {
+  const handleReset = useCallback(() => {
     setAvailableParentNode([])
     setSelectedNodes([])
     setSelectedParentNode({})
@@ -208,12 +209,12 @@ function UserPermissionManagement ({ activeSpecialNode }) {
     setSelectedPage({})
     setSpecialNode({})
     dispatch(resetNodes())
-  }
+  },[dispatch])
 
   useEffect(() => {
     handleReset()
     setSelectedName()
-  }, [activeSpecialNode])
+  }, [activeSpecialNode, handleReset])
 
   const isSubmitDisable = () => {
     if (

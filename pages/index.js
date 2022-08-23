@@ -4,6 +4,7 @@ import { shallowEqual, useDispatch, useSelector } from 'react-redux'
 import React from 'react'
 import Router from 'next/router'
 import LoadingComponent from '../src/components/common/Loading'
+import { useCallback } from 'react'
 
 export default function Home(props) {
   const { auth, loggedIn, user } = useSelector(
@@ -16,9 +17,10 @@ export default function Home(props) {
 
   const dispatch = useDispatch()
 
-  const gotoLogin = () => {
+  const gotoLogin = useCallback(() => {
     return auth === false && loggedIn === false
-  }
+  },[auth, loggedIn])
+
   const fromAuthForLogin = () => {
     return auth === true && loggedIn === false
   }
@@ -27,7 +29,7 @@ export default function Home(props) {
     if (loggedIn === undefined) {
       Router.push('/login')
     }
-  }, [])
+  }, [loggedIn])
   React.useEffect(() => {
     if (loggedIn === true) {
       Router.push('/home')
@@ -35,7 +37,7 @@ export default function Home(props) {
     if (gotoLogin()) {
       Router.push('/login')
     }
-  }, [loggedIn])
+  }, [loggedIn, gotoLogin])
 
   if (fromAuthForLogin()) {
     return <LoadingComponent />

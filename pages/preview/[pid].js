@@ -7,18 +7,19 @@ import Router from 'next/router'
 import BasicLayout from '../../layouts/BasicLayout'
 import PromiseAction from '../../redux/actions/Login/promiseAction'
 import LoadingComponent from '../../src/components/common/Loading'
+import { useCallback } from 'react'
 
-export default function Preview (props) {
+export default function Preview(props) {
   const loginStore = useSelector(state => state.login)
   const dispatch = useDispatch()
 
-  const loginUser = () => {
+  const loginUser = useCallback(() => {
     dispatch(PromiseAction(null))
-  }
+  },[dispatch])
 
   useEffect(() => {
     loginUser()
-  }, [])
+  }, [loginUser])
 
   useEffect(() => {
     if (loginStore.loggedIn === false) {

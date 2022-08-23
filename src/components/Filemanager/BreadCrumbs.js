@@ -38,7 +38,7 @@ const BreadCrumbs = () => {
     } else {
       dispatch(setParentFolders([]))
     }
-  }, [dispatch, id])
+  }, [dispatch, id, generateToast])
 
   return (
     <Box padding={1}>
@@ -46,7 +46,7 @@ const BreadCrumbs = () => {
         size='huge'
         separator={<NavigateNextIcon fontSize='small' />}
       >
-        <Link color='inherit' href='/fman/'>
+        <Link color='inherit' href='/fman/' passHref>
           <StyledTypographyLight style={{ cursor: 'pointer' }}>
             Filemanager
           </StyledTypographyLight>
@@ -56,7 +56,7 @@ const BreadCrumbs = () => {
           parents &&
           parents.length &&
           parents.map((data, index) => (
-            <Link href={`/fman/${data.id}/`} color='inherit' key={index}>
+            <Link href={`/fman/${data.id}/`} passHref color='inherit' key={index}>
               <StyledTypographyLight style={{ cursor: 'pointer' }}>
                 {data.folder_name}
               </StyledTypographyLight>

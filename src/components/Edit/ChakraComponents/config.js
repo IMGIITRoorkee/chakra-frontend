@@ -1296,11 +1296,15 @@ export const components = {
       innerText: '',
       children: [
         { label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', children:[
-        { label: 'TypographyText', innerText: '', type: 'section-heading'},
-        { label: 'TypographyText', innerText: '', type: 'intro-text'}
+        { label: 'TypographyText', innerText: '', type: 'section-heading', alignment: 'left'},
+        { label: 'TypographyText', innerText: '', type: 'intro-text', alignment: 'left'}
         ] },
       ]
-    }
+    },
+    alignment: [
+      { value: 'left', key: 'left', label: 'left' },
+      { value: 'right', key: 'right', label: 'right' },
+      { value: 'center', key: 'center', label: 'center' }]
   },
   Gallery: {
     dummy_json: {

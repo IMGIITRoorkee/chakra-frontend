@@ -1,5 +1,6 @@
 import * as React from 'react'
 import { useSelector, useDispatch } from 'react-redux'
+import { components } from './config'
 
 import useStyles from './ChakraComponent.module.css'
 
@@ -34,6 +35,13 @@ export function ImageEditForm (props) {
     const newData = data;
     newData.children[1].innerText = e.target.value
     setData({...newData})
+  }
+
+  const onChangeCarouselTextAlignment = e => {
+    const newData = data;
+    newData.children[0].alignment = e.target.value;
+    newData.children[1].alignment = e.target.value;
+    setData({...newData});
   }
 
 
@@ -90,6 +98,17 @@ export function ImageEditForm (props) {
         rows={3}
         onChange={onChangeCarouselBody}
         value={data.children[1].innerText ? data.children[1].innerText : ''}
+        />
+        <DropdownWithCaptionField
+        name='label'
+        onChange={onChangeCarouselTextAlignment}
+        fieldName='Carousel Alignment'
+        menu={components.Carousel.alignment}
+        value={
+          data.children[0].alignment
+            ? data.children[0].alignment
+            : components.Carousel.alignment[0]
+        }
         />
       </>
       }

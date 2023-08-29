@@ -16,5 +16,12 @@ export const useStyles = makeStyles({
   },
   previewBox: {
     paddingRight: '1.5%'
+  },
+  containerStyles: {
+    height: 10,
+    width: '20%',
+    backgroundColor: "#e0e0de",
+    borderRadius: 50,
+    margin: 50
   }
 })

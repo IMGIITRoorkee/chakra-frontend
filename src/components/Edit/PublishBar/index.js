@@ -6,7 +6,7 @@ import {
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import {
   publishPage,
   restorePage,
@@ -26,6 +26,10 @@ export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
+  const userId = useSelector(state => state.login.user.id)
+  const [showProgressToast, setShowProgressToast] = React.useState(false);
+  const [completed, setCompleted] = React.useState(0);
+  const [total, setTotal] = React.useState(0)
 
   const [publishLoading, setPublishLoading] = React.useState(false)
   const [publishState, setPublishState] = React.useState(PUBLISH_SUCCESS)
@@ -107,8 +111,9 @@ export default function PublishBar(props) {
     )
   }
   const handleHindiConversion = event => {
+    let ws=new WebSocket('ws://localhost:60000/ws/progress/'+userId+'/')
     dispatch(
-      hindiConvert(props.pageId, res => {
+      hindiConvert(props.pageId, userId, res => {
         if (res.status === HINDI_SUCCESS) {
           dispatch(
             getPageJson(props.pageId, _ => {
@@ -120,9 +125,29 @@ export default function PublishBar(props) {
         }
       })
     )
+    setCompleted(0)
+    setShowProgressToast(true);
+    ws.onmessage = async function (event) {
+      let progress = JSON.parse(event.data)
+      setCompleted(progress.done);
+      setTotal(progress.total);
+    }
   }
 
   React.useEffect(() => { }, [showToast])
+  React.useEffect(() => {
+    if (completed === total) {
+      setShowProgressToast(false);
+    }
+  },[completed])
+
+  const fillerStyles = {
+    height: '100%',
+    width: `${(completed/total)*100}%`,
+    backgroundColor: '#4caf50',
+    borderRadius: 'inherit',
+    textAlign: 'right'
+  }
 
   return (
     <Box className={classes.bar}>
@@ -139,6 +164,12 @@ export default function PublishBar(props) {
           Convert to Hindi
         </StyledButton>
       </Box>
+      {showProgressToast &&
+        <div className={classes.containerStyles}>
+          <div style={fillerStyles}>
+          </div>
+      </div>
+      }
       <Box className={classes.previewBox}>
         <StyledButtonGroup>
           <StyledButton

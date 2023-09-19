@@ -411,6 +411,8 @@ export const fileUploadingStatus = Object.freeze({
 
 export const OAUTH_URL = `https://stage.channeli.in/oauth/authorise?client_id=${process.env.REACT_APP_CLIENT_ID}&redirect_uri=${process.env.REACT_APP_REDIRECT_URI}`
 
+export const HINDI_WEBSOCKET_URL = `ws://localhost:60000/ws/progress/`
+
 export const VALID_STATIC_FILE_TYPES = [
   'application/pdf',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

@@ -100,12 +100,10 @@ export const restorePage = (pageId, callback) => {
     }
   }
 }
-export const hindiConvert = (pageId, userId, callback) => {
+export const hindiConvert = (pageId, callback) => {
   return async dispatch => {
     try {
-      const res = await apiClient.post(converToHindiPageAPIUrl(pageId), {
-        user_id: userId
-      })
+      const res = await apiClient.post(converToHindiPageAPIUrl(pageId))
       callback(res)
     } catch (err) {
       callback(err.response)

@@ -6,7 +6,7 @@ import {
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
 import { useStyles } from './PublishBar.module.css'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import {
   publishPage,
   restorePage,
@@ -16,6 +16,7 @@ import {
 import { useToast } from '../../../hooks/toastProvider'
 import Link from 'next/link'
 import ConfirmModal from '../../Filemanager/ConfirmModal'
+import { HINDI_WEBSOCKET_URL } from '../../../constants'
 
 const PUBLISH_SUCCESS = 200
 const RESTORE_SUCCESS = 200
@@ -26,7 +27,6 @@ export default function PublishBar(props) {
   const classes = useStyles()
   const { generateToast } = useToast()
   const dispatch = useDispatch()
-  const userId = useSelector(state => state.login.user.id)
   const [showProgressToast, setShowProgressToast] = React.useState(false);
   const [completed, setCompleted] = React.useState(0);
   const [total, setTotal] = React.useState(0)
@@ -111,9 +111,9 @@ export default function PublishBar(props) {
     )
   }
   const handleHindiConversion = event => {
-    let ws=new WebSocket('ws://localhost:60000/ws/progress/'+userId+'/')
+    let ws=new WebSocket(HINDI_WEBSOCKET_URL)
     dispatch(
-      hindiConvert(props.pageId, userId, res => {
+      hindiConvert(props.pageId, res => {
         if (res.status === HINDI_SUCCESS) {
           dispatch(
             getPageJson(props.pageId, _ => {

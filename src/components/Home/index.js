@@ -207,16 +207,24 @@ export default function Home({ pid }) {
       dispatch(
         setActiveNode(pid, status => {
           if (status === 200) {
-            dispatch(setNodeData(pid, () => {
-              const openNodes = getOpenNodes();
-              openNodes.forEach((node) => {
-                if (node[0] === 'f') {
-                  const token = node.slice(1)
-                  dispatch(addNodeData(token, () => { }))
+            dispatch(setNodeData(pid, ({ status, data }) => {
+              if (status === 200) {
+                const folders = data.folders
+                for (const key in folders) {
+                  dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
                 }
-              })
-              setExpandedNodes(openNodes)
-             }))
+                const dispatchCallback = (status, data) => {
+                  if (status === 200) {
+                    const folders = data.folders
+                    for (const key in folders) {
+                      dispatch(addNodeData(folders[key].id, ({ status, data }) => { dispatchCallback(status, data) }))
+                    }
+                  }
+                }
+                const openNodes = getOpenNodes();
+                setExpandedNodes(openNodes)
+              }
+            }))
           }
         })
       )

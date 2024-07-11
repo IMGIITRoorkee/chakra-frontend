@@ -10,6 +10,7 @@ import { DescriptionCardEditForm } from './descriptionCard'
 import { TextCardEditForm } from './textCard'
 import { ImageDescCardEditForm } from './imageDescCard'
 import { ProfilePlaceholderEditForm } from './profilePlaceholderCard'
+import { RankCardEditForm } from './rankCard'
 
 export {
   ImageCardEditForm,
@@ -24,5 +25,6 @@ export {
   DescriptionCardEditForm,
   TextCardEditForm,
   ImageDescCardEditForm,
-  ProfilePlaceholderEditForm
+  ProfilePlaceholderEditForm,
+  RankCardEditForm
 }

@@ -747,6 +747,23 @@ export const components = {
         }
       },
 
+      RankCard: {
+        dummy_json: {
+          label: 'RankCard',
+          innerText: '',
+          children: [
+            {
+              label: 'Icon',
+              innerText: '',
+              'data-icon': 'research',
+              'data-icon-size': '128px'
+            },
+            {label : 'TypographyText', innerText: '', type: 'intro-text'},
+            {label : 'TypographyText', innerText: '', type: 'sub-heading'}
+          ]
+        }
+      },
+
       ImageCard: {
         dummy_json: {
           label: 'ImageCard',
@@ -1058,7 +1075,8 @@ export const components = {
       'ProfilePlaceholder',
       'ImageDescCard',
       'ImageCardwithoutButton',
-      'ImageCard'
+      'ImageCard',
+      'RankCard'
     ]
   },
   Accordion: {

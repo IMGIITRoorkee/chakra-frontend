@@ -38,7 +38,11 @@ export const iconList = [
   { label: 'students', key: 'students', value: 'students' },
   { label: 'up_arrow', key: 'up_arrow', value: 'up_arrow' },
   { label: 'visitors', key: 'visitors', value: 'visitors' },
-  { label: 'wellness', key: 'wellness', value: 'wellness' }
+  { label: 'wellness', key: 'wellness', value: 'wellness' },
+  { label: 'architecture', key: 'architecture', value: 'architecture' },
+  { label: 'engineering', key: 'engineering', value: 'engineering' },
+  { label: 'india-gate', key: 'india-gate', value: 'india-gate' },
+  { label: 'globe', key: 'globe', value: 'globe' }
 ]
 
 export const bulletedIconList = [

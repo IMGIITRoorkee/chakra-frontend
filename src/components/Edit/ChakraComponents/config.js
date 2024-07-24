@@ -47,7 +47,8 @@ export const components = {
         },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-yellow', key: 'bg-yellow', label: 'Yellow'}
       ]
     }
   },
@@ -769,7 +770,7 @@ export const components = {
           label: 'ImageCard',
           innerText: '',
           children: [
-            { label: 'Image', innerText: '', src: '#' },
+            { label: 'ClickableImage', innerText: '', src: '#', pageLink: '' },
             {
               label: 'Content',
               innerText: '',
@@ -1372,6 +1373,13 @@ export const components = {
   Image: {
     dummy_json: {
       label: 'Image',
+      title: '',
+      src: ''
+    }
+  },
+  ClickableImage: {
+    dummy_json: {
+      label: 'ClickableImage',
       title: '',
       src: ''
     }

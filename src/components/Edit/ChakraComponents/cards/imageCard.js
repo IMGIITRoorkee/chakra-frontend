@@ -37,6 +37,7 @@ export function ImageCardEditForm(props) {
 
   const onChangeLink = e => {
     const newData = data
+    newData.children[0].pageLink = e.target.value
     newData.children[1].children[2][e.target.name] = e.target.value
     setData({ ...newData })
   }

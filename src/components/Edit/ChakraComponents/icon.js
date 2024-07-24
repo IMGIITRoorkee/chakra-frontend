@@ -41,7 +41,7 @@ export const iconList = [
   { label: 'wellness', key: 'wellness', value: 'wellness' },
   { label: 'architecture', key: 'architecture', value: 'architecture' },
   { label: 'engineering', key: 'engineering', value: 'engineering' },
-  { label: 'india-gate', key: 'india-gate', value: 'india-gate' },
+  { label: 'india_gate', key: 'india_gate', value: 'india_gate' },
   { label: 'globe', key: 'globe', value: 'globe' }
 ]
 

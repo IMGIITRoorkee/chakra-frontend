@@ -9,6 +9,8 @@ import {
 } from '../editFormFields'
 import { SaveButtonGroup } from '../saveButtonGroup'
 import { iconList, iconSizeList } from '../icon'
+import { components } from '../config'
+
 
 export function StatsCardEditForm(props) {
   const classes = useStyles()
@@ -102,6 +104,23 @@ export function StatsCardEditForm(props) {
             }
             maxLength={32}
           />
+          <DropdownWithCaptionField
+        name='background-color'
+        onChange={e => {
+          const newJson = data
+          newJson['background-color'] = e.target.value
+          setData({
+            ...newJson
+          })
+        }}
+        fieldName='Background Color'
+        menu={components.Cards.types.StatsCard.optional_fields.background}
+        value={
+          data['background-color']
+            ? data['background-color']
+            : components.Cards.types.StatsCard.optional_fields.background[0]
+        }
+        />
         </>
       )}
 

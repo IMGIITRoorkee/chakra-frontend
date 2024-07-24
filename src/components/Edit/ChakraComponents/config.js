@@ -862,6 +862,13 @@ export const components = {
               ]
             }
           ]
+        },
+        optional_fields : {
+          background: [
+            {value : "white", key : "white", label : "White"},
+            {value : "bg-yellow", key : "bg-yellow", label : "Yellow"},
+            {value : "black", key : "black", label : "Black"},
+          ]
         }
       },
 

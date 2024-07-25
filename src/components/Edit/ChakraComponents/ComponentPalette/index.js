@@ -94,6 +94,8 @@ const ICON_LIST = [
   'Accordion',
   'Lists',
   'Carousel',
+  'Carousels',
+  'CarouselWithStats',
   'Iframe',
   'TitleBar',
   'Table',
@@ -189,7 +191,11 @@ export function GetIcon (props) {
       return <StudentList className={className} />
     case 'NoticeList':
       return <NoticeList className={className} />
+    case 'Carousels':
+      return <CarouselIcon className={className} />
     case 'Carousel':
+      return <CarouselIcon className={className} />
+    case 'CarouselWithStats':
       return <CarouselIcon className={className} />
     case 'Iframe':
       return <IframeIcon className={className} />

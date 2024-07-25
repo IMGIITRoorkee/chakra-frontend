@@ -22,6 +22,8 @@ export const components = {
       'ArrowLink',
       'TextLink',
       'MultiButton',
+      'Carousels',
+      'CarouselWithStats',
       'Carousel',
       'TitleBar',
       'PageTitleBox',
@@ -1320,10 +1322,12 @@ export const components = {
       }
     }
   },
-  Carousel: {
-    dummy_json: {
-      label: 'Carousel',
-      innerText: '',
+  Carousels: {
+    types: {
+    Carousel: {
+      dummy_json: {
+        label: 'Carousel',
+        innerText: '',
       children: [
         {
           label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', contentLink: '',
@@ -1334,6 +1338,33 @@ export const components = {
         },
       ]
     }
+  },
+    CarouselWithStats: {
+      dummy_json: {
+        label: 'CarouselWithStats',
+        innerText: '',
+        children: [
+          {
+            label: 'Carousel',
+            innerText: '',
+            children: [
+              {
+                label: 'FluidImage', innerText: '', src: '#', alt: 'Alt', contentLink: '',
+                children: [
+                  { label: 'TypographyText', innerText: '', type: 'section-heading' },
+                  { label: 'TypographyText', innerText: '', type: 'intro-text' }
+                ]
+              },
+            ]
+          },
+          {
+            label: 'FlexBox',
+            innerText: '',
+          }
+        ]
+      }
+    }
+  }
   },
   Gallery: {
     dummy_json: {

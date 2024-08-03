@@ -130,6 +130,14 @@ function SelectFormType (props) {
             type='Image'
           />
         )
+      case 'ClickableImage':
+        return (
+          <ImageEditForm
+            pageId={props.pageId}
+            data={componentData}
+            type='ClickableImage'
+          />
+        )
       case 'FluidImage':
         return (
           <ImageEditForm

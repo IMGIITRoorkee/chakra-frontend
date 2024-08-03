@@ -37,7 +37,8 @@ export const components = {
       'StudentList',
       'NoticeList',
       'Gallery',
-      'Image'
+      'Image',
+      'ImageGrid'
     ],
     optional_fields: {
       background: [
@@ -1420,6 +1421,25 @@ export const components = {
       label: 'ClickableImage',
       title: '',
       src: ''
+    }
+  },
+  ImageGrid: {
+    dummy_json: {
+      label: 'ImageGrid',
+      innerText: '',
+      //Currently requires 9 images to work (conforming to it being a single-use component)
+      //todo: Make dynamic with image size/number
+      children: [
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"},
+        {label: "ClickableImage"}
+      ]
     }
   }
 }

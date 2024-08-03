@@ -100,7 +100,8 @@ const ICON_LIST = [
   'TitleBar',
   'Table',
   'Image',
-  'Gallery'
+  'Gallery',
+  'ImageGrid'
 ]
 
 export function GetIcon (props) {
@@ -206,6 +207,8 @@ export function GetIcon (props) {
     case 'Image':
       return <ImageComponentIcon className={className} />
     case 'Gallery':
+      return <GalleryIcon className={className} />
+    case 'ImageGrid':
       return <GalleryIcon className={className} />
     default:
       return null

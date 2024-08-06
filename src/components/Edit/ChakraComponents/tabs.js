@@ -19,7 +19,8 @@ export function TabContainerEditForm (props) {
 
   const menu = [
     { value: 'secondary', label: 'Secondary', key: 'secondary' },
-    { value: 'primary', label: 'Primary', key: 'primary' }
+    { value: 'primary', label: 'Primary', key: 'primary' },
+    { value: 'event', label: 'Event', key: 'event' }
   ]
   const onChange = e => {
     setData({
@@ -114,7 +115,10 @@ export function TabEditForm (props) {
     }
     if (parent.type === 'primary') {
       return 'active_primary'
-    } else return 'active_secondary'
+    } else if(parent.type === 'secondary') {
+      return 'active_secondary'
+    }
+    else return 'active_event'
   }
   return (
     <>

@@ -17,6 +17,7 @@ export const components = {
       'Tabs',
       'PrimaryTab',
       'SecondaryTab',
+      'EventTab',
       'Description',
       'Links',
       'ArrowLink',
@@ -949,7 +950,21 @@ export const components = {
             }
           ]
         }
-      }
+      },
+      EventTab: {
+        dummy_json: {
+          label: 'TabContainer',
+          innerText: '',
+          type: 'event',
+          children: [
+            {
+              label: 'Tab',
+              innerText: 'Tab Title',
+              children: [{ label: 'Content', innerText: '' }]
+            }
+          ]
+        }
+      },      
     }
   },
   Tab: {
@@ -1001,6 +1016,10 @@ export const components = {
       'TextLink',
       'MultiButton',
       'Gallery'
+    ],
+    active_event: [
+      'Carousels',
+      'Carousel'
     ]
   },
   //Items added in Content hence same labels as
@@ -1034,6 +1053,10 @@ export const components = {
       'BasicBlueList',
       'BulletedList',
       'PublicationList'
+    ],
+    active_event: [
+      'Carousels',
+      'Carousel'
     ]
   },
   Links: {

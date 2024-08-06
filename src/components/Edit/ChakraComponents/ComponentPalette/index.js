@@ -122,6 +122,8 @@ export function GetIcon (props) {
       return <PrimaryTabIcon className={className} />
     case 'SecondaryTab':
       return <SecondaryTabIcon className={className} />
+    case 'EventTab':
+      return <PrimaryTabIcon className={className} />
     case 'Cards':
       return <CardIcon className={className} />
     case 'FacultyCard':

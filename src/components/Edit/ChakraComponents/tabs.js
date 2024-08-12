@@ -20,7 +20,8 @@ export function TabContainerEditForm (props) {
   const menu = [
     { value: 'secondary', label: 'Secondary', key: 'secondary' },
     { value: 'primary', label: 'Primary', key: 'primary' },
-    { value: 'event', label: 'Event', key: 'event' }
+    { value: 'event', label: 'Event', key: 'event' },
+    { value: 'milestone', label: 'Milestone', key: 'milestone' }
   ]
   const onChange = e => {
     setData({
@@ -67,7 +68,8 @@ export function TabContainerEditForm (props) {
   )
 }
 
-export function TabEditForm (props) {
+export function TabEditForm(props) {
+  const NUM_MILESTONES = 6
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const [data, setData] = React.useState({})
@@ -115,10 +117,24 @@ export function TabEditForm (props) {
     }
     if (parent.type === 'primary') {
       return 'active_primary'
-    } else if(parent.type === 'secondary') {
+    } else if (parent.type === 'secondary') {
       return 'active_secondary'
     }
-    else return 'active_event'
+    else if (parent.type === 'event') {
+      return 'active_event'
+    }
+    else if (parent.type === 'milestone') {
+      return 'active_milestone'
+    }
+    return 'active_primary'
+  }
+
+  const checkDisabled = () => {
+    const parent = getParent(editStore.activeComponentId, editStore.pageJson)
+    if (parent.type !== 'milestone' || parent.children.length <= NUM_MILESTONES) {
+      return false
+    }
+    return true;
   }
   return (
     <>
@@ -143,6 +159,7 @@ export function TabEditForm (props) {
         componentLabel='Tab'
       />
       <SaveButtonGroup
+        disableSaveAndAdd={checkDisabled()}
         dispatch={dispatch}
         pageId={props.pageId}
         activeComponentId={editStore.activeComponentId}

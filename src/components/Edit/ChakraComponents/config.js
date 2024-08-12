@@ -18,6 +18,7 @@ export const components = {
       'PrimaryTab',
       'SecondaryTab',
       'EventTab',
+      'MilestoneTab',
       'Description',
       'Links',
       'ArrowLink',
@@ -965,6 +966,20 @@ export const components = {
           ]
         }
       },      
+      MilestoneTab: {
+        dummy_json: {
+          label: 'TabContainer',
+          innerText: '',
+          type: 'milestone',
+          children: [
+            {
+              label: 'Tab',
+              innerText: 'Tab Title',
+              children: [{ label: 'Content', innerText: '' }]
+            }
+          ]
+        }
+      },      
     }
   },
   Tab: {
@@ -1020,6 +1035,10 @@ export const components = {
     active_event: [
       'Carousels',
       'Carousel'
+    ],
+    active_milestone: [
+      'Slider',
+      'ImageDescCard'
     ]
   },
   //Items added in Content hence same labels as
@@ -1057,6 +1076,10 @@ export const components = {
     active_event: [
       'Carousels',
       'Carousel'
+    ],
+    active_milestone: [
+      'Slider',
+      'ImageDescCard'
     ]
   },
   Links: {

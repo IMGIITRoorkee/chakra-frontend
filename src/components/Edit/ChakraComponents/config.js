@@ -53,7 +53,8 @@ export const components = {
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
-        { value: 'bg-yellow', key: 'bg-yellow', label: 'Yellow'}
+        { value: 'bg-yellow', key: 'bg-yellow', label: 'Yellow'},
+        { value: 'bg-red', key: 'bg-red', label: 'Red'}
       ]
     }
   },

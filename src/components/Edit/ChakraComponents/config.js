@@ -1441,7 +1441,12 @@ export const components = {
         {
           key: 'section-heading',
           value: 'section-heading',
-          label: 'Section Heading (h1)'
+          label: 'Section Heading (black)(h1)'
+        },
+        {
+          key: 'section-heading-white',
+          value: 'section-heading-white',
+          label: 'Section Heading (white)(h1)'
         },
         { key: 'sub-heading', value: 'sub-heading', label: 'Sub Heading (h3)' },
         { key: 'intro-text', value: 'intro-text', label: 'Intro Text (h5)' }

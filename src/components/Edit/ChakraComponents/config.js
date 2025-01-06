@@ -45,16 +45,9 @@ export const components = {
     optional_fields: {
       background: [
         { value: 'white', key: 'white', label: 'White' },
-        {
-          value: 'gradient-blue',
-          key: 'gradient-blue',
-          label: 'Gradient Blue'
-        },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
-        { value: 'bg-yellow', key: 'bg-yellow', label: 'Yellow'},
-        { value: 'bg-red', key: 'bg-red', label: 'Red'}
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'},
       ]
     }
   },
@@ -63,19 +56,15 @@ export const components = {
     optional_fields: {
       background: [
         { value: 'white', key: 'white', label: 'White' },
-        {
-          value: 'gradient-blue',
-          key: 'gradient-blue',
-          label: 'Gradient Blue'
-        },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       alignment: [
         { value: 'flex-start', key: 'top', label: 'Top' },
         { value: 'center', key: 'center', label: 'Center' },
-        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' },
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ]
     },
     halfwidth: [
@@ -149,19 +138,15 @@ export const components = {
     optional_fields: {
       background: [
         { value: 'white', key: 'white', label: 'White' },
-        {
-          value: 'gradient-blue',
-          key: 'gradient-blue',
-          label: 'Gradient Blue'
-        },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       alignment: [
         { value: 'flex-start', key: 'top', label: 'Top' },
         { value: 'center', key: 'center', label: 'Center' },
-        { value: 'flex-end', key: 'bottom', label: 'Bottom' }
+        { value: 'flex-end', key: 'bottom', label: 'Bottom' },
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ]
     },
     halfwidth: [
@@ -271,7 +256,8 @@ export const components = {
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'first-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -282,7 +268,8 @@ export const components = {
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
         { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'second-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -335,9 +322,9 @@ export const components = {
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'first-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -346,9 +333,8 @@ export const components = {
       ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'}
       ],
       'second-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -401,9 +387,9 @@ export const components = {
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'first-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -412,9 +398,8 @@ export const components = {
       ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'}
       ],
       'second-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -447,9 +432,9 @@ export const components = {
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'first-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -458,9 +443,9 @@ export const components = {
       ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'second-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -493,9 +478,9 @@ export const components = {
     optional_fields: {
       'first-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'first-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -504,9 +489,9 @@ export const components = {
       ],
       'second-background': [
         { value: 'white', key: 'white', label: 'White' },
-        { value: 'light-blue', key: 'light-blue', label: 'Light Blue' },
-        { value: 'blue-grey', key: 'blue-grey', label: 'Blue Grey' },
-        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' }
+        { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
+        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
       ],
       'second-alignment': [
         { value: 'flex-start', key: 'top', label: 'Top' },
@@ -873,6 +858,7 @@ export const components = {
           background: [
             {value : "white", key : "white", label : "White"},
             {value : "bg-black", key : "bg-black", label : "Black"},
+            {value:"bg-yellow",key:"bg-yellow",label:"Yellow"},
             {value:"bg-red",key:"bg-red",label:"Red"}
           ]
         }

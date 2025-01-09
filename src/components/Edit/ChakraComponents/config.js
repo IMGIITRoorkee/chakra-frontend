@@ -44,10 +44,10 @@ export const components = {
     ],
     optional_fields: {
       background: [
+        { value: 'bg-red', key: 'bg-red', label: 'Red'},
         { value: 'white', key: 'white', label: 'White' },
         { value: 'light-grey', key: 'light-grey', label: 'Light Grey' },
-        { value: 'bg-red', key: 'bg-red', label: 'Red'},
-        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'},
+       {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'},
       ]
     }
   },
@@ -64,7 +64,7 @@ export const components = {
         { value: 'flex-start', key: 'top', label: 'Top' },
         { value: 'center', key: 'center', label: 'Center' },
         { value: 'flex-end', key: 'bottom', label: 'Bottom' },
-        {value: 'notice-bg', key: 'notice-bg', label: 'Purple(Noticeboard)'}
+       
       ]
     },
     halfwidth: [

@@ -49,6 +49,7 @@ export function FullWidthContainerEditForm(props) {
             ? data['background-color']
             : components.FullWidthContainer.optional_fields.background[0]
         }
+        
       />
       {!(
         props.data.label === 'FullWidthContainer' &&

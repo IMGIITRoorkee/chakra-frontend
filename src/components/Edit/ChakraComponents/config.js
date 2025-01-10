@@ -860,6 +860,30 @@ export const components = {
             {value : "bg-black", key : "bg-black", label : "Black"},
             {value:"bg-yellow",key:"bg-yellow",label:"Yellow"},
             {value:"bg-red",key:"bg-red",label:"Red"}
+          ],
+          title_colour: [
+            {
+              key: 'sub-heading',
+              value: 'sub-heading',
+              label: 'Black'
+            },
+            {
+              key: 'sub-heading-white',
+              value: 'sub-heading-white',
+              label: 'White'
+            },
+          ],
+          heading_colour: [
+            {
+              key: 'one-liner-captions',
+              value: 'one-liner-captions',
+              label: 'Heading Black'
+            },
+            {
+              key: 'one-liner-captions-white',
+              value: 'one-liner-captions-white',
+              label: 'Heading White'
+            },
           ]
         }
       },

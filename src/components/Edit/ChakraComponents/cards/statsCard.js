@@ -91,6 +91,20 @@ export function StatsCardEditForm(props) {
             }
             maxLength={32}
           />
+          <DropdownWithCaptionField
+              fieldName='Select the color of title'
+              label='Title color'
+              name='label'
+              menu={components.Cards.types.StatsCard.optional_fields.title_colour}
+            onChange = {(e) => {
+              const newData = data
+              newData.children[1].children[0].type = e.target.value
+              setData({ ...newData })
+              }}
+              value={
+                      data.children[1].children[0] ? data.children[1].children[0].type: components.components.Cards.types.StatsCard.optional_fields.title_colour
+                  }
+                    />
           <TextEditField
             name='description'
             onChange={onChangeDesc}
@@ -104,6 +118,20 @@ export function StatsCardEditForm(props) {
             }
             maxLength={32}
           />
+          <DropdownWithCaptionField
+              fieldName='Select the color of sub heading'
+              label='Heading color'
+              name='label'
+              menu={components.Cards.types.StatsCard.optional_fields.heading_colour}
+            onChange = {(e) => {
+              const newData = data
+              newData.children[1].children[1].type = e.target.value
+              setData({ ...newData })
+              }}
+              value={
+                      data.children[1].children[1] ? data.children[1].children[1].type: components.components.Cards.types.StatsCard.optional_fields.heading_colour
+                  }
+                    />
           <DropdownWithCaptionField
         name='background-color'
         onChange={e => {

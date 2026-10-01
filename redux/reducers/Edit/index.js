@@ -6,6 +6,7 @@ const initialState = {
   isLoaded: false,
   erred: false,
   activeComponentId: -1,
+  pendingSaves: 0,
 }
 
 export const editReducer = (state = initialState, action) => {
@@ -38,6 +39,20 @@ export const editReducer = (state = initialState, action) => {
         ...state,
         pageJson: action.pageJson,
         isJsonLoaded: true,
+      }
+    }
+
+    case types.SAVE_PAGE_JSON_STARTED: {
+      return {
+        ...state,
+        pendingSaves: state.pendingSaves + 1
+      }
+    }
+
+    case types.SAVE_PAGE_JSON_FINISHED: {
+      return {
+        ...state,
+        pendingSaves: Math.max(state.pendingSaves - 1, 0)
       }
     }
 

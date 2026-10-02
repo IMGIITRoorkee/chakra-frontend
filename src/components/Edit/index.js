@@ -63,7 +63,7 @@ export default function Edit (props) {
         open={isSaving}
         message={
           hasLinkedSheet(pageJson)
-            ? 'Saving… Tables linked to Google Sheets are reloaded on every save, so this can take a while.'
+            ? 'Saving… Loading table links, this may take a moment.'
             : 'Saving…'
         }
       />

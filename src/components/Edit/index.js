@@ -18,7 +18,7 @@ export default function Edit (props) {
   const dispatch = useDispatch()
   const pageJson = useSelector(state => state.edit.pageJson)
   const pageInfo = useSelector(state => state.common.pageInfo)
-  const isSaving = useSelector(state => state.edit.pendingSaves > 0)
+  const isSaving = useSelector(state => state.editSave.pending > 0)
 
   const callback = res => {
     if (res.status !== 200) {

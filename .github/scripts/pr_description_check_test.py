@@ -32,7 +32,7 @@ class DescriptionCheck(unittest.TestCase):
         self.assertEqual(problems(body), [])
 
     def test_comment_cannot_stand_in_for_content(self):
-        body = '## Summary\n<!-- Escape the page title before it is written. -->\n## Test plan\n<!-- ran every test there is -->\n'
+        body = '## Summary\n<!-- Escape the page title. -->\n## Test plan\n<!-- ran every test -->\n'
         self.assertEqual(len(problems(body)), 2)
 
 

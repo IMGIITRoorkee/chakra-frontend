@@ -32,8 +32,8 @@ function Footer () {
           </Typography>
         </Box>
         <Box
-          className={classes.footerItemItem}
-          style={{ marginLeft: '3rem', cursor: 'pointer' }}
+          className={clsx(classes.footerItemItem, classes.footerLinkOffset)}
+          style={{ cursor: 'pointer' }}
           onClick={openWebsite}
         >
           <WebsiteIcon width={21} height={17} />
@@ -41,7 +41,7 @@ function Footer () {
             Website
           </Typography>
         </Box>
-        <Box className={classes.footerItemItem} style={{ marginLeft: '3rem' }}>
+        <Box className={clsx(classes.footerItemItem, classes.footerLinkOffset)}>
           <SiteMapIcon width={22} height={23} />
           <Typography variant='h6' component='p' className={classes.typography}>
             Sitemap
@@ -49,7 +49,7 @@ function Footer () {
         </Box>
       </Box>
 
-      <Box className={classes.footerItemItem} style={{ marginRight: '5rem' }}>
+      <Box className={clsx(classes.footerItemItem, classes.footerContact)}>
         <HeartIcon width={25} height={23} />
         <Typography
           variant='h6'

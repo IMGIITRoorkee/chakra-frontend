@@ -68,6 +68,15 @@ const modalTypes = item => ({
     },
     buttonLabel: 'Restore',
     buttonColor: 'negative'
+  },
+  overwrite: {
+    header: `Overwrite ${item}`,
+    messeageObject: {
+      main: <>Are you sure you want to overwrite {item} ?</>,
+      extras: ''
+    },
+    buttonLabel: 'Overwrite',
+    buttonColor: 'negative'
   }
 })
 

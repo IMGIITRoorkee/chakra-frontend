@@ -3,7 +3,7 @@ import {
   StyledButton,
   StyledButtonGroup
 } from '../../../../styles/button.module.css'
-import { save, saveAndAdd } from './utils'
+import { save } from './utils'
 import useStyles from './ChakraComponent.module.css'
 import { useToast } from '../../../hooks/toastProvider'
 
@@ -13,20 +13,23 @@ export function SaveButtonGroup (props) {
   const classes = useStyles()
   const { generateToast } = useToast()
 
+  const saveItem = (addSibling = false) => {
+    save(
+      props.dispatch,
+      props.pageId,
+      props.activeComponentId,
+      props.data,
+      props.pageJson,
+      generateToast,
+      addSibling
+    )
+  }
+
   return (
     <StyledButtonGroup className={classes.saveButtonGroup}>
       <StyledButton
         variant='outlined'
-        onClick={() => {
-          save(
-            props.dispatch,
-            props.pageId,
-            props.activeComponentId,
-            props.data,
-            props.pageJson,
-            generateToast
-          )
-        }}
+        onClick={() => saveItem()}
       >
         Save Item
       </StyledButton>
@@ -40,16 +43,7 @@ export function SaveButtonGroup (props) {
           <StyledButton
             variant='contained'
             disabled={props.disableSaveAndAdd}
-            onClick={() => {
-              saveAndAdd(
-                props.dispatch,
-                props.pageId,
-                props.activeComponentId,
-                props.data,
-                props.pageJson,
-                generateToast
-              )
-            }}
+            onClick={() => saveItem(true)}
           >
             Save and add new Item
           </StyledButton>

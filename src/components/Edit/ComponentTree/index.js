@@ -5,10 +5,8 @@ import { useSelector, useDispatch } from 'react-redux'
 import SortableTree from 'react-sortable-tree'
 import { Divider, Box, IconButton } from '@material-ui/core'
 import AddSection from '../AddSection'
-import {
-  setActiveComponentId,
-  setPageJson
-} from '../../../../redux/actions/Edit'
+import { setActiveComponentId } from '../../../../redux/actions/Edit'
+import useSaveStructure from '../useSaveStructure'
 import ConfirmModal from '../../Filemanager/ConfirmModal'
 import useStyles from './ComponentTree.module.css'
 import DeleteIcon from '../../../../public/assets/icons/delete.svg'
@@ -42,10 +40,12 @@ export default function ComponentTree(props) {
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
   const [data, setData] = React.useState([])
+  const [treeVersion, resetDrag] = React.useReducer(version => version + 1, 0)
   const [isDelete, setIsDelete] = React.useState(false)
   const [nodeId, setNodeId] = React.useState()
   const [nodeLabel, setNodeLabel] = React.useState()
   const dispatch = useDispatch()
+  const saveStructure = useSaveStructure(props.pageId)
 
   const setComponentId = id => {
     dispatch(setActiveComponentId(id))
@@ -53,13 +53,7 @@ export default function ComponentTree(props) {
 
   const onDelete = id => {
     if (isDelete === true) {
-      const jsonCopy = { ...editStore.pageJson }
-      deleteComponent(id, jsonCopy)
-      dispatch(
-        setPageJson(props.pageId, jsonCopy, res => {
-          console.log(res)
-        })
-      )
+      saveStructure(draft => deleteComponent(id, draft))
     }
     setIsDelete(false)
   }
@@ -246,34 +240,27 @@ export default function ComponentTree(props) {
   }
 
   const onMoveNode = ({ treeData }) => {
-    const newBodyChildren = generateJsonBack([...treeData])
-    const newJson = editStore.pageJson
-    // First Insert the Menu child, and then the Header child at the start of array
-    if (newJson.children[1].children[1].label === 'Menu') {
-      newBodyChildren.unshift(newJson.children[1].children[1])
-    }
-    if (newJson.children[1].children[0].label === 'Header') {
-      newBodyChildren.unshift(newJson.children[1].children[0])
-    }
-    newBodyChildren.push({ label: 'Footer', innerText: '' })
-    newJson.children[1].children = newBodyChildren
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) console.log(status)
-      })
-    )
+    saveStructure(draft => {
+      // Only the middle of the body is visible in the Page Index.
+      const children = draft.children[1].children
+      children.splice(2, children.length - 3, ...generateJsonBack(treeData, draft))
+    }, () => {
+      // A fast rejection can leave the sortable tree's internal drag preview mounted.
+      resetDrag()
+      resetTree()
+    })
   }
 
-  const generateJsonBack = nodes => {
+  const generateJsonBack = (nodes, draft) => {
     nodes = nodes?.map(node => {
-      const componentJson = getComponentJson(editStore.pageJson, node.id)
+      const componentJson = getComponentJson(draft, node.id)
       const a = { ...componentJson }
       if (!blacklistChildren.includes(node.label)) {
         a.children = []
         if (blacklistFirstChild.includes(node.label)) {
           a.children.push(componentJson.children[0])
         }
-        a.children.push(...generateJsonBack(node.children))
+        a.children.push(...generateJsonBack(node.children, draft))
       }
       return a
     })
@@ -311,7 +298,7 @@ export default function ComponentTree(props) {
     return [nodes, exp]
   }
 
-  useEffect(() => {
+  const resetTree = () => {
     if (
       editStore.isLoaded === true &&
       Array.isArray(editStore.pageJson.children[1].children)
@@ -324,7 +311,9 @@ export default function ComponentTree(props) {
       }
       setData(tree)
     }
-  }, [editStore.pageJson])
+  }
+
+  useEffect(resetTree, [editStore.pageJson])
 
   const button = node => {
     const jsonCopy = { ...editStore.pageJson }
@@ -413,6 +402,7 @@ export default function ComponentTree(props) {
         <Divider variant='middle' style={{ marginBottom: '3%' }} />
         <div className={classes.treeBox}>
           <SortableTree
+            key={treeVersion}
             theme={CustomTheme}
             treeData={[...data]}
             onChange={treeData => {

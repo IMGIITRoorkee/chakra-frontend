@@ -5,7 +5,7 @@ import ComponentPalette from './ComponentPalette'
 import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 
-import { setPageJson } from '../../../../redux/actions/Edit'
+import useSaveStructure from '../useSaveStructure'
 
 import { getParent, addChildComponentJSON } from './utils'
 
@@ -175,28 +175,10 @@ export function AccordionItemEditForm (props) {
 
   const dispatch = useDispatch()
 
+  const saveStructure = useSaveStructure(props.pageId)
   const addComponent = entry => {
-    let newJson = {}
-    if (isImageItem === false) {
-      newJson = addChildComponentJSON(
-        data.id,
-        entry[1].dummy_json,
-        editStore.pageJson
-      )
-    } else {
-      newJson = addChildComponentJSON(
-        data.children[1].id,
-        entry[1].dummy_json,
-        editStore.pageJson
-      )
-    }
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
-        }
-      })
-    )
+    const parentId = isImageItem ? data.children[1].id : data.id
+    saveStructure(draft => addChildComponentJSON(parentId, entry[1].dummy_json, draft))
   }
 
   const getTitle = () => {

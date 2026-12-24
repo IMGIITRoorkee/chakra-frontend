@@ -11,7 +11,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { SaveButtonGroup } from './saveButtonGroup'
 import { bulletedIconList } from './icon'
 
-import { setPageJson } from '../../../../redux/actions/Edit'
+import useSaveStructure from '../useSaveStructure'
 import { addChildComponentJSON } from './utils'
 import { StyledTypographyLight } from '../../../../styles/typography.module.css'
 
@@ -39,6 +39,7 @@ export function ListEditForm (props) {
     })
   }
 
+  const saveStructure = useSaveStructure(props.pageId)
   const onListItemSelect = e => {
     let newChildJson = {}
     switch (e.target.value) {
@@ -81,18 +82,7 @@ export function ListEditForm (props) {
         break
     }
 
-    const newJson = addChildComponentJSON(
-      editStore.activeComponentId,
-      newChildJson,
-      editStore.pageJson
-    )
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
-        }
-      })
-    )
+    saveStructure(draft => addChildComponentJSON(editStore.activeComponentId, newChildJson, draft))
   }
 
   React.useEffect(() => {

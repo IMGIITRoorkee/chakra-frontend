@@ -16,7 +16,20 @@ const useStyles = makeStyles({
     width: '100%',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-around'
+    justifyContent: 'space-around',
+    '@media (max-width: 960px)': {
+      flexDirection: 'column',
+      justifyContent: 'center',
+      gap: '2rem',
+      height: 'auto',
+      minHeight: 'calc(100vh - 120px)',
+      padding: '2rem 1rem',
+      '& > svg': {
+        width: '100%',
+        maxWidth: '360px',
+        height: 'auto'
+      }
+    }
   },
   loginButton: {
     '&.MuiButtonBase-root.MuiButton-root': {

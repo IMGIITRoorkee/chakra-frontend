@@ -13,7 +13,18 @@ const useStyles = makeStyles({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingLeft: '3.313rem',
-    paddingRight: '4.438rem'
+    paddingRight: '4.438rem',
+    '@media (max-width: 960px)': {
+      height: 'auto',
+      minHeight: '4rem',
+      paddingLeft: '1.5rem',
+      paddingRight: '1.5rem'
+    },
+    '@media (max-width: 600px)': {
+      minHeight: '3.5rem',
+      paddingLeft: '1rem',
+      paddingRight: '1rem'
+    }
   },
   leftNavbar: {
     display: 'flex',

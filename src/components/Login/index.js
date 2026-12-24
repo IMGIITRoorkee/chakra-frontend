@@ -18,7 +18,7 @@ function Login () {
     <div>
       <Navbar />
       <div className={classes.loginContainer}>
-        <ManOnStandIcon />
+        <ManOnStandIcon viewBox='0 0 600 600' />
         <div className={classes.loginButtonContainer}>
           <Typography
             variant='h6'

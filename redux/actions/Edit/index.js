@@ -7,37 +7,38 @@ import {
   restorePageAPIUrl,
   converToHindiPageAPIUrl
 } from '../../../urls'
-/*
-Actions for Edit Page of the generator interface. 
-*/
 
-// getPageJson - Action called when the page is loaded initailly.
-// Gets JSON data from the backend API for a given page Id
-export const getPageJson = (pageId, callback) => {
-  return async dispatch => {
-    try {
-      const res = await apiClient.get(getPageJsonAPIUrl(pageId), {
-        xml_page_pk: pageId
+// A second visit to the same page must also invalidate the first visit's requests.
+let nextLoadId = 0
+
+export const closeEditor = () => ({ type: types.CLOSE_EDITOR })
+
+export const getPageJson = (pageId, onLoaded = () => {}) => {
+  return async (dispatch, getState) => {
+    const loadId = ++nextLoadId
+    const isCurrent = () => getState().edit.loadId === loadId
+    dispatch({ type: types.PAGE_LOAD_STARTED, pageId, loadId })
+
+    apiClient.get(getEnglishPageJsonAPIUrl(pageId))
+      .then(res => {
+        if (isCurrent()) dispatch({ type: types.GET_ENG_PAGE_JSON, payload: res.data })
       })
-      dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
-      callback(res)
-    } catch (err) {
-      callback(err.response)
-    }
-  }
-}
+      .catch(() => {}) // The English reference is optional.
 
-// getEnglishPageJson - Action called when the page is loaded initailly.
-// Gets English JSON data from the backend API for a given hindi page Id
-export const getEnglishPageJson = (pageId, callback) => {
-  return async dispatch => {
+    let res
     try {
-      const res = await apiClient.get(getEnglishPageJsonAPIUrl(pageId))
-      dispatch({ type: types.GET_ENG_PAGE_JSON, payload: res.data })
-      callback(res)
-    } catch (err) {
-      callback(err.response)
+      res = await apiClient.get(getPageJsonAPIUrl(pageId))
+    } catch {
+      if (isCurrent()) dispatch({ type: types.PAGE_LOAD_FAILED })
+      return
     }
+    if (!isCurrent()) return
+    if (!Array.isArray(res.data?.json?.children?.[1]?.children)) {
+      dispatch({ type: types.PAGE_LOAD_FAILED })
+      return
+    }
+    dispatch({ type: types.GET_PAGE_JSON, payload: res.data })
+    onLoaded(res)
   }
 }
 
@@ -64,25 +65,33 @@ export const setActiveComponentId = componentId => {
 
 // setPageJson - Action to send updated JSON of a page
 export const setPageJson = (pageId, pageJson, callback) => {
-  return async dispatch => {
+  return async (dispatch, getState) => {
+    const edit = getState().edit
+    if (!edit.isLoaded || edit.pageId !== pageId) {
+      callback(409, { msg: 'Wait for this page to load before saving.' })
+      return
+    }
+    const isCurrent = () => getState().edit.loadId === edit.loadId
     dispatch({ type: types.SAVE_PAGE_JSON_STARTED })
     try {
       const res = await apiClient.put(getPageJsonAPIUrl(pageId), {
         page_data: pageJson
       })
+      if (!isCurrent()) return
       dispatch({
         type: types.SET_PAGE_JSON,
         pageJson: res.data.json,
       })
       callback(res.status, res.data)
     } catch (err) {
+      if (!isCurrent()) return
       callback(
         err?.response?.status || 500,
         err?.response?.data,
         err
       )
     } finally {
-      dispatch({ type: types.SAVE_PAGE_JSON_FINISHED })
+      if (isCurrent()) dispatch({ type: types.SAVE_PAGE_JSON_FINISHED })
     }
   }
 }
@@ -98,25 +107,27 @@ export const addNewComponent = (pageId, completeJsonData, maxComponentId) => {
 }
 
 export const restorePage = (pageId, callback) => {
-  return async dispatch => {
+  return async (dispatch, getState) => {
+    const { loadId } = getState().edit
     try {
       const res = await apiClient.get(restorePageAPIUrl(pageId))
-      callback(res)
+      if (getState().edit.loadId === loadId) callback(res)
     } catch (err) {
-      callback(err.response)
+      if (getState().edit.loadId === loadId) callback(err.response || { status: 500, data: {} })
     }
   }
 }
 export const hindiConvert = (pageId, callback, forceOverwrite = false) => {
-  return async dispatch => {
+  return async (dispatch, getState) => {
+    const { loadId } = getState().edit
     try {
       const res = await apiClient.post(
         converToHindiPageAPIUrl(pageId),
         forceOverwrite ? { force_overwrite: true } : undefined
       )
-      callback(res)
+      if (getState().edit.loadId === loadId) callback(res)
     } catch (err) {
-      callback(err.response)
+      if (getState().edit.loadId === loadId) callback(err.response || { status: 500, data: {} })
     }
   }
 }

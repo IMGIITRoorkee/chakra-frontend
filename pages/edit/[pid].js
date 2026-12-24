@@ -3,7 +3,7 @@ import BasicLayout from '../../layouts/BasicLayout'
 
 import Edit from '../../src/components/Edit'
 import { useRouter } from 'next/router'
-import { useSelector, useDispatch } from 'react-redux'
+import { useDispatch } from 'react-redux'
 import useRequireLogin from '../../src/hooks/useRequireLogin'
 import { getPageInfo } from '../../redux/actions/Common'
 import Header from '../../src/components/common/Header'
@@ -11,34 +11,21 @@ import Component404 from '../../src/components/common/Component404'
 import LoadingComponent from '../../src/components/common/Loading'
 
 export default function PageEditForm() {
-  const [pageId, setPid] = useState(null)
-  const router = useRouter()
+  const { pid: pageId } = useRouter().query
   const loginStore = useRequireLogin()
-  const [errorFetching, setErrorFetching] = useState(false)
-  const pageInfo = useSelector(state => state.common.pageInfo)
+  const [missingPage, setMissingPage] = useState(null)
   const dispatch = useDispatch()
 
   useEffect(() => {
-    const { pid } = router.query
-    if (typeof pid !== 'undefined') {
-      setPid(pid)
-    }
-  }, [router])
-  useEffect(() => {
-    if (pageId !== null) {
-      dispatch(
-        getPageInfo(pageId, res => {
-          if (res.status && res.status === 404) {
-            setErrorFetching(true)
-          }
-        })
-      )
-    }
+    if (!pageId) return
+    dispatch(getPageInfo(pageId, res => {
+      setMissingPage(res?.status === 404 ? pageId : null)
+    }))
   }, [pageId, dispatch])
 
   return loginStore.loggedIn === true ? (
     <BasicLayout>
-      {pageId && pageId !== undefined && !errorFetching ? (
+      {pageId && pageId !== missingPage ? (
         <>
           <Header />
           <Edit pageId={pageId} />

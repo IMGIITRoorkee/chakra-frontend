@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "next lint",
+    "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
@@ -35,7 +36,8 @@
     "@playwright/test": "1.66.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "15.5.31",
-    "redux-devtools-extension": "^2.13.9"
+    "redux-devtools-extension": "^2.13.9",
+    "vitest": "4.1.12"
   },
   "resolutions": {
     "**/frontend-collective-react-dnd-scrollzone/react": "^18.3.1",

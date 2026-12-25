@@ -125,3 +125,92 @@ test('shows saving overlay while a delayed PUT is in flight', async ({ page }) =
   releaseSave()
   await expect(page.getByText('Saving…')).toBeHidden()
 })
+
+async function rejectNextSave (page) {
+  await page.route('**/api/generator/xml_pages/10/', route => {
+    return route.fulfill({ status: 400, json: { msg: 'Could not save this change.' } })
+  }, { times: 1 })
+}
+
+async function saveHeading (page) {
+  await page.getByRole('button', { name: 'Welcome (TitleBar)', exact: true }).click()
+  await page.locator('textarea[name="leftTitle"]').fill('Updated heading')
+  const saved = await capturePutBody(page, () =>
+    page.getByRole('button', { name: 'Save Item' }).click()
+  )
+  return saved.children[1].children
+}
+
+test('an unrelated save leaves an unsaved nested heading out of the request', async ({ page }) => {
+  await expandSection(page)
+  await page.getByText('Welcome (TitleBar)').click()
+  await page.locator('textarea[name="leftTitle"]').fill('Never saved')
+  await page.getByRole('button', { name: 'Iframe', exact: true }).click()
+  await page.locator('textarea[name="title"]').fill('New map')
+  const saved = await capturePutBody(page, () =>
+    page.getByRole('button', { name: 'Save Item' }).click()
+  )
+  const [titleBar, iframe] = saved.children[1].children[2].children
+  expect(iframe.title).toBe('New map')
+  expect(titleBar.children[0].innerText).toBe('Welcome')
+})
+
+test('a rejected deletion stays out of the next component save', async ({ page }) => {
+  await expandSection(page)
+  await rejectNextSave(page)
+  await page.getByRole('button', { name: 'Delete Iframe' }).click()
+  await page.getByRole('button', { name: 'Remove' }).click()
+  await expect(page.getByText('Could not save this change.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Iframe', exact: true })).toBeVisible()
+  const body = await saveHeading(page)
+  expect(body[2].children[1]).toMatchObject({ id: '9', title: 'Campus Map' })
+  expect(body[2].children[0].children[0].innerText).toBe('Updated heading')
+})
+
+test('retrying Save and add after a failure creates one sibling', async ({ page }) => {
+  await expandSection(page)
+  await page.getByRole('button', { name: 'Iframe', exact: true }).click()
+  await page.locator('textarea[name="title"]').fill('Second map')
+  await rejectNextSave(page)
+  const add = page.getByRole('button', { name: 'Save and add new Item' })
+  await add.click()
+  await expect(page.getByText('Could not save this change.')).toBeVisible()
+  await expect(page.locator('textarea[name="title"]')).toHaveValue('Second map')
+  const saved = await capturePutBody(page, () => add.click())
+  expect(saved.children[1].children[2].children.map(node => node.label))
+    .toEqual(['TitleBar', 'Iframe', 'Iframe'])
+})
+
+test('a rejected new section is absent from the next save', async ({ page }) => {
+  await expandSection(page)
+  await rejectNextSave(page)
+  await page.getByRole('button', { name: 'Add New Section' }).click()
+  await page.getByRole('button', { name: 'Create new section' }).click()
+  await expect(page.getByText('Could not save this change.')).toBeVisible()
+  const body = await saveHeading(page)
+  expect(body.map(node => node.label)).toEqual(['Header', 'Breadcrumb', 'FullWidthContainer', 'Footer'])
+})
+
+test('a rejected move restores the Page Index and the next save order', async ({ page }) => {
+  await expandSection(page)
+  await rejectNextSave(page)
+  const title = page.getByRole('button', { name: 'Welcome (TitleBar)', exact: true })
+  await title.click()
+  const rows = page.getByRole('button', { name: /^(Welcome \(TitleBar\)|Iframe)$/ })
+  const source = await title.boundingBox()
+  const target = await page.getByRole('button', { name: 'Iframe', exact: true }).boundingBox()
+  const moved = await capturePutBody(page, async () => {
+    await page.mouse.move(source.x + 12, source.y + 6)
+    await page.mouse.down()
+    await page.mouse.move(source.x + 12, source.y + 15, { steps: 6 })
+    await page.mouse.move(target.x + 12, target.y + target.height - 2, { steps: 12 })
+    await expect(rows).toHaveText(['Iframe', 'Welcome (TitleBar)'])
+    await page.mouse.move(target.x + 14, target.y + target.height - 1)
+    await page.mouse.up()
+  })
+  expect(moved.children[1].children[2].children[0].label).toBe('Iframe')
+  await expect(page.getByText('Could not save this change.')).toBeVisible()
+  await expect(rows).toHaveText(['Welcome (TitleBar)', 'Iframe'])
+  const body = await saveHeading(page)
+  expect(body[2].children.map(node => node.label)).toEqual(['TitleBar', 'Iframe'])
+})

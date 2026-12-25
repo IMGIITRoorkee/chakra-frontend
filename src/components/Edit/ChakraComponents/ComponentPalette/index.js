@@ -54,10 +54,10 @@ import AlumniList from '../../../../../public/assets/icons/component-icons/alumn
 import StudentList from '../../../../../public/assets/icons/component-icons/student_list.svg'
 import ProfilePlaceholder from '../../../../../public/assets/icons/component-icons/placeholder_card.svg'
 import GalleryIcon from '../../../../../public/assets/icons/component-icons/gallery.svg'
-import { useSelector, useDispatch } from 'react-redux'
+import { useSelector } from 'react-redux'
 import { addChildComponentJSON, getActive } from '../utils'
 import clsx from 'clsx'
-import { setPageJson } from '../../../../../redux/actions/Edit'
+import useSaveStructure from '../../useSaveStructure'
 import { StyledTypographyLight } from '../../../../../styles/typography.module.css'
 
 const StyledMenu = withStyles({
@@ -211,7 +211,6 @@ export default function ComponentPalette (props) {
   const [anchorEl, setAnchorEl] = React.useState(null)
   const classes = useStyles()
   const editStore = useSelector(state => state.edit)
-  const dispatch = useDispatch()
 
   React.useEffect(() => {
     const activeKeyword = props.activeKeyword ? props.activeKeyword : 'active'
@@ -232,19 +231,9 @@ export default function ComponentPalette (props) {
       else addComponent(entry)
     }
   }
+  const saveStructure = useSaveStructure(props.pageId)
   const addComponent = entry => {
-    const newJson = addChildComponentJSON(
-      editStore.activeComponentId,
-      entry[1].dummy_json,
-      editStore.pageJson
-    )
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
-        }
-      })
-    )
+    saveStructure(draft => addChildComponentJSON(editStore.activeComponentId, entry[1].dummy_json, draft))
   }
   return (
     <Box display='flex' alignItems='center'>

@@ -170,29 +170,23 @@ export const addChildComponentJSON = (
   return null
 }
 export const addNewSection = (componentJson, completeJsonData) => {
-  // Append it to the end of body children
-  // 1st Index is the body tag
-  if (completeJsonData.children[1].children === undefined) {
-    completeJsonData.children[1].children = []
+  const body = completeJsonData.children[1]
+  const children = body.children || (body.children = [])
+  if (children[children.length - 1]?.label !== 'Footer') {
+    children.push({ label: 'Footer', innerText: '', children: [] })
   }
-  completeJsonData.children[1].children.pop()
-  completeJsonData.children[1].children.push(componentJson)
-  completeJsonData.children[1].children.push({
-    label: 'Footer',
-    innerText: '',
-    children: []
-  })
+  children.splice(children.length - 1, 0, componentJson)
   return completeJsonData
 }
 
-const getSaveErrorToastMessage = responseBody => {
+export const getSaveErrorToastMessage = responseBody => {
   const msg = responseBody?.msg
   if (typeof msg === 'string' && msg.toLowerCase().includes('enter a valid url')) {
     return 'Invalid links in table. Please check all links.'
   }
   return typeof msg === 'string' && msg.trim() !== ''
     ? msg
-    : 'Error setting page'
+    : 'Could not save this change.'
 }
 
 export const save = (
@@ -201,46 +195,24 @@ export const save = (
   activeComponentId,
   data,
   pageJson,
-  generateToast
+  generateToast,
+  addSibling = false
 ) => {
+  const draft = structuredClone(pageJson)
+  const component = structuredClone(data)
+  if (!setComponentJSON(activeComponentId, component, draft)) {
+    generateToast('error', 'Choose a component before saving.')
+    return
+  }
+  if (addSibling) {
+    addSiblingComponentJSON(activeComponentId, structuredClone(component), draft)
+  }
   dispatch(
-    setPageJson(
-      pageId,
-      setComponentJSON(activeComponentId, data, pageJson),
-      (status, responseBody) => {
-        switch (status) {
-          case SUCCESS:
-            generateToast('success', 'Saved Successfully', 1000)
-            break
-          default:
-            generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
-            break
-        }
-      }
-    )
-  )
-}
-
-export const saveAndAdd = (
-  dispatch,
-  pageId,
-  activeComponentId,
-  data,
-  pageJson,
-  generateToast
-) => {
-  let newJson = setComponentJSON(activeComponentId, data, pageJson)
-  const newDesc = data
-  newJson = addSiblingComponentJSON(activeComponentId, newDesc, newJson)
-  dispatch(
-    setPageJson(pageId, newJson, (status, responseBody) => {
-      switch (status) {
-        case SUCCESS:
-          generateToast('success', 'Saved Successfully', 1000)
-          break
-        default:
-          generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
-          break
+    setPageJson(pageId, draft, (status, responseBody) => {
+      if (status === SUCCESS) {
+        generateToast('success', 'Saved Successfully', 1000)
+      } else {
+        generateToast('error', getSaveErrorToastMessage(responseBody), 2000)
       }
     })
   )

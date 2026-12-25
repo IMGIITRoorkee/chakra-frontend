@@ -24,7 +24,7 @@ concurrency:
 
 env:
   STAGING_JOB: chakra-frontend-staging
-  PRODUCTION_JOB: canvas-chakra-frontend
+  PRODUCTION_JOB: chakra-frontend-prod
 
 jobs:
   staging:

@@ -3,7 +3,6 @@ import Footer from '../src/components/common/Footer'
 import { Grid } from '@material-ui/core'
 import { makeStyles } from '@material-ui/core/styles'
 import { colors } from '../styles/colors.module.css'
-import { useWindowDimensions } from '../src/utils/getWindowDimensions'
 
 const useStyles = makeStyles({
   layoutContainer: {

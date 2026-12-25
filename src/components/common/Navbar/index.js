@@ -88,7 +88,11 @@ function Navbar() {
             loginStore.user !== null &&
             loginStore.user !== undefined && (
               <div>
-                <IconButton className={navStyles.avatar} onClick={handleClick}>
+                <IconButton
+                  aria-label='Account menu'
+                  className={navStyles.avatar}
+                  onClick={handleClick}
+                >
                   <Avatar src={loginStore.user.display_picture} />
                 </IconButton>
                 <Menu

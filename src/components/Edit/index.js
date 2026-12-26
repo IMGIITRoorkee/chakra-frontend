@@ -2,11 +2,12 @@ import Grid from '@material-ui/core/Grid'
 import EditForm from './ChakraComponents'
 import ComponentTree from './ComponentTree'
 import PublishBar from './PublishBar'
-import { getEnglishPageJson, getPageJson } from '../../../redux/actions/Edit'
+import { closeEditor, getPageJson } from '../../../redux/actions/Edit'
 import useStyles from './Edit.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
-import { Box } from '@material-ui/core'
+import { Box, Typography } from '@material-ui/core'
+import { StyledButton } from '../../../styles/button.module.css'
 import Loader from '../common/Loader'
 
 const hasLinkedSheet = component =>
@@ -16,23 +17,35 @@ const hasLinkedSheet = component =>
 export default function Edit (props) {
   const classes = useStyles()
   const dispatch = useDispatch()
-  const pageJson = useSelector(state => state.edit.pageJson)
-  const pageInfo = useSelector(state => state.common.pageInfo)
+  const { pageId } = props
+  const edit = useSelector(state => state.edit)
   const isSaving = useSelector(state => state.editSave.pending > 0)
 
-  const callback = res => {
-    if (res.status !== 200) {
-      console.log(res)
-    }
-  }
-
   useEffect(() => {
-    const { pageId } = props
-    if (typeof pageId !== 'undefined') {
-      dispatch(getPageJson(pageId, callback))
-      dispatch(getEnglishPageJson(pageId, callback))
+    dispatch(getPageJson(pageId))
+    return () => dispatch(closeEditor())
+  }, [dispatch, pageId])
+
+  if (edit.pageId !== pageId || !edit.isLoaded) {
+    if (edit.pageId === pageId && edit.erred) {
+      return (
+        <Box
+          display='flex'
+          flexDirection='column'
+          alignItems='center'
+          justifyContent='center'
+          height='calc(100% - 4.5rem)'
+          textAlign='center'
+        >
+          <Typography role='alert' paragraph>Could not load this page.</Typography>
+          <StyledButton variant='contained' onClick={() => dispatch(getPageJson(pageId))}>
+            Retry
+          </StyledButton>
+        </Box>
+      )
     }
-  }, [dispatch, props.pageId])
+    return <Loader open message='Loading page...' />
+  }
 
   return (
     <Grid
@@ -62,7 +75,7 @@ export default function Edit (props) {
       <Loader
         open={isSaving}
         message={
-          hasLinkedSheet(pageJson)
+          hasLinkedSheet(edit.pageJson)
             ? 'Saving… Loading table links, this may take a moment.'
             : 'Saving…'
         }

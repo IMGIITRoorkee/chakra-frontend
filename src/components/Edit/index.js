@@ -6,7 +6,8 @@ import { closeEditor, getPageJson } from '../../../redux/actions/Edit'
 import useStyles from './Edit.module.css'
 import { useSelector, useDispatch } from 'react-redux'
 import { useEffect } from 'react'
-import { Box, Button, Typography } from '@material-ui/core'
+import { Box, Typography } from '@material-ui/core'
+import { StyledButton } from '../../../styles/button.module.css'
 import Loader from '../common/Loader'
 
 const hasLinkedSheet = component =>
@@ -28,11 +29,18 @@ export default function Edit (props) {
   if (edit.pageId !== pageId || !edit.isLoaded) {
     if (edit.pageId === pageId && edit.erred) {
       return (
-        <Box textAlign='center' p={4}>
-          <Typography role='alert'>Could not load this page.</Typography>
-          <Button color='primary' variant='contained' onClick={() => dispatch(getPageJson(pageId))}>
+        <Box
+          display='flex'
+          flexDirection='column'
+          alignItems='center'
+          justifyContent='center'
+          height='calc(100% - 4.5rem)'
+          textAlign='center'
+        >
+          <Typography role='alert' paragraph>Could not load this page.</Typography>
+          <StyledButton variant='contained' onClick={() => dispatch(getPageJson(pageId))}>
             Retry
-          </Button>
+          </StyledButton>
         </Box>
       )
     }

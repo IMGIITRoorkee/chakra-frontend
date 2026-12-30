@@ -25,12 +25,24 @@ const useStyles = makeStyles({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
+      '@media (max-width: 960px)': {
+        height: 'auto',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        padding: '1rem 1.25rem',
+        gap: '1rem 1.75rem'
+      }
     }
   },
   footerItem: {
     '&.MuiBox-root': {
       display: 'flex',
-      alignItems: 'center'
+      alignItems: 'center',
+      '@media (max-width: 960px)': {
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        gap: '0.75rem 1.75rem'
+      }
     }
   },
   footerItemItem: {
@@ -38,7 +50,26 @@ const useStyles = makeStyles({
       display: 'flex',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginLeft: '5rem'
+      marginLeft: '5rem',
+      '@media (max-width: 960px)': {
+        marginLeft: 0
+      }
+    }
+  },
+  footerLinkOffset: {
+    '&.MuiBox-root': {
+      marginLeft: '3rem',
+      '@media (max-width: 960px)': {
+        marginLeft: 0
+      }
+    }
+  },
+  footerContact: {
+    '&.MuiBox-root': {
+      marginRight: '5rem',
+      '@media (max-width: 960px)': {
+        marginRight: 0
+      }
     }
   },
   typography: {
@@ -46,12 +77,20 @@ const useStyles = makeStyles({
       fontWeight: 400,
       fontFamily: 'Lato',
       fontSize: '1.125rem',
-      marginLeft: '1rem'
+      marginLeft: '1rem',
+      '@media (max-width: 960px)': {
+        marginLeft: '0.5rem',
+        fontSize: '1rem',
+        whiteSpace: 'nowrap'
+      }
     }
   },
   footerImg: {
     '&.MuiTypography-root': {
-      ...footerImg
+      ...footerImg,
+      '@media (max-width: 960px)': {
+        marginLeft: '0.5rem'
+      }
     }
   }
 })

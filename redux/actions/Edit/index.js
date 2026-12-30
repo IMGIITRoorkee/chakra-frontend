@@ -107,10 +107,13 @@ export const restorePage = (pageId, callback) => {
     }
   }
 }
-export const hindiConvert = (pageId, callback) => {
+export const hindiConvert = (pageId, callback, forceOverwrite = false) => {
   return async dispatch => {
     try {
-      const res = await apiClient.post(converToHindiPageAPIUrl(pageId))
+      const res = await apiClient.post(
+        converToHindiPageAPIUrl(pageId),
+        forceOverwrite ? { force_overwrite: true } : undefined
+      )
       callback(res)
     } catch (err) {
       callback(err.response)

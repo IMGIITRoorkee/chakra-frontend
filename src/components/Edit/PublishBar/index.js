@@ -19,6 +19,9 @@ import ConfirmModal from '../../Filemanager/ConfirmModal'
 
 const RESTORE_SUCCESS = 200
 const HINDI_SUCCESS = 200
+const HINDI_VERSION_EXISTS = 409
+const OVERWRITE_WARNING =
+  'A Hindi version already exists. Converting again will override it. All changes made in the Hindi version will be lost. Do you want to continue?'
 
 export default function PublishBar(props) {
   const classes = useStyles()
@@ -27,6 +30,8 @@ export default function PublishBar(props) {
 
   const { publish, publishing } = usePublishPage(props.pageId)
   const [isRestore, setIsRestore] = React.useState(false)
+  const [isOverwrite, setIsOverwrite] = React.useState(false)
+  const [converting, setConverting] = React.useState(false)
   const showToastRestore = res => {
     switch (res.status) {
       case RESTORE_SUCCESS:
@@ -42,7 +47,7 @@ export default function PublishBar(props) {
     }
   }
   const showHindiToast = res => {
-    switch (res.status) {
+    switch (res?.status) {
       case HINDI_SUCCESS:
         if (res.data.error)
           generateToast('error', res.data.error)
@@ -50,7 +55,7 @@ export default function PublishBar(props) {
           generateToast('success', res.data.msg)
         break
       default:
-        if (res.data.msg === '' || res.data.msg === undefined) {
+        if (!res?.data?.msg) {
           generateToast('error', 'Page conversion failed')
         } else {
           generateToast('error', res.data.msg)
@@ -76,19 +81,31 @@ export default function PublishBar(props) {
       })
     )
   }
-  const handleHindiConversion = event => {
+  const handleHindiConversion = forceOverwrite => {
+    if (converting) return
+    setConverting(true)
     dispatch(
-      hindiConvert(props.pageId, res => {
-        if (res.status === HINDI_SUCCESS) {
-          dispatch(
-            getPageJson(props.pageId, _ => {
-              showHindiToast(res)
-            })
-          )
-        } else {
-          showHindiToast(res)
-        }
-      })
+      hindiConvert(
+        props.pageId,
+        res => {
+          setConverting(false)
+          if (res?.status === HINDI_VERSION_EXISTS && !forceOverwrite) {
+            setIsOverwrite(true)
+            return
+          }
+          setIsOverwrite(false)
+          if (res?.status === HINDI_SUCCESS) {
+            dispatch(
+              getPageJson(props.pageId, _ => {
+                showHindiToast(res)
+              })
+            )
+          } else {
+            showHindiToast(res)
+          }
+        },
+        forceOverwrite
+      )
     )
   }
 
@@ -100,7 +117,7 @@ export default function PublishBar(props) {
         </Link>
         <StyledButton
           variant='contained'
-          onClick={handleHindiConversion}
+          onClick={() => handleHindiConversion(false)}
         >
           Convert to Hindi
         </StyledButton>
@@ -134,6 +151,17 @@ export default function PublishBar(props) {
           type='restore'
           handleSubmit={() => handleRestore()}
           item='page'
+        />
+        <ConfirmModal
+          show={isOverwrite}
+          handleClose={() => {
+            if (!converting) setIsOverwrite(false)
+          }}
+          type='overwrite'
+          handleSubmit={() => handleHindiConversion(true)}
+          item='Hindi version'
+          dialogMessage={OVERWRITE_WARNING}
+          isDisabled={converting}
         />
       </Box>
     </Box>

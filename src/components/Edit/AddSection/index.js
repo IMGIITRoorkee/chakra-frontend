@@ -16,10 +16,8 @@ import MuiDialogTitle from '@material-ui/core/DialogTitle'
 
 import { styled } from '@material-ui/core/styles'
 
-import { useSelector, useDispatch } from 'react-redux'
-
 import { addNewSection } from '../ChakraComponents/utils'
-import { setPageJson } from '../../../../redux/actions/Edit'
+import useSaveStructure from '../useSaveStructure'
 
 import CloseIcon from '../../../../public/assets/icons/close.svg'
 import FullWidthIcon from '../../../../public/assets/icons/container-icons/fullwidth.svg'
@@ -58,8 +56,7 @@ export default function AddSection (props) {
   const [open, setOpen] = React.useState(false)
   const [selected, setSelected] = React.useState(0)
 
-  const editStore = useSelector(state => state.edit)
-  const dispatch = useDispatch()
+  const saveStructure = useSaveStructure(props.pageId)
 
   const handleClickOpen = () => {
     setOpen(true)
@@ -71,14 +68,7 @@ export default function AddSection (props) {
 
   const handleSubmit = () => {
     const data = components[containerIdxMapping[selected]].dummy_json
-    const newJson = addNewSection(data, editStore.pageJson)
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error updating pageJson')
-        }
-      })
-    )
+    saveStructure(draft => addNewSection(data, draft))
     setOpen(false)
   }
 

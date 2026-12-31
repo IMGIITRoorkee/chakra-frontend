@@ -1,4 +1,5 @@
 import { Button, Box } from '@material-ui/core'
+import React from 'react'
 import { styled } from '@material-ui/core/styles'
 import { colors } from './colors.module.css'
 import CircularProgress from '@material-ui/core/CircularProgress'
@@ -15,8 +16,10 @@ const SpinnerAdornment = withStyles(styles)(({ classes, color }) => (
 
 const CustomButton = props => {
   const { children, loading, variant, ...rest } = props
+  const [mounted, setMounted] = React.useState(false)
+  React.useEffect(() => setMounted(true), [])
   return (
-    <Button {...rest} variant={variant}>
+    <Button disableFocusRipple={!mounted} {...rest} variant={variant}>
       {children}
       {loading && (
         <SpinnerAdornment

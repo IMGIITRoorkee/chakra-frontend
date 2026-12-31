@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test')
 const { mockApi } = require('./mockApi')
 
 const DEVICES = [
-  { name: 'phone', icon: 2, width: 390, height: 844 },
-  { name: 'tablet', icon: 1, width: 768, height: 1024 }
+  { name: 'phone', label: 'Phone', width: 390, height: 844 },
+  { name: 'tablet', label: 'Tablet', width: 768, height: 1024 }
 ]
 
 // Tall enough that the frame is not clipped to the available height.
@@ -15,16 +15,12 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('iframe')).toBeVisible()
 })
 
-// Mode icons are unlabelled SVGs in the bar that precedes the action buttons.
-const modeIcon = (page, index) =>
-  page
-    .getByRole('button', { name: 'Back to edit mode' })
-    .locator('xpath=../preceding-sibling::*[1]/*')
-    .nth(index)
+const modeButton = (page, name) => page.getByRole('button', { name, exact: true })
 
-for (const { name, icon, width, height } of DEVICES) {
+for (const { name, label, width, height } of DEVICES) {
   test(`${name} mode renders at ${width}x${height} without horizontal overflow`, async ({ page }) => {
-    await modeIcon(page, icon).click()
+    await modeButton(page, label).click()
+    await expect(modeButton(page, label)).toHaveAttribute('aria-pressed', 'true')
     const frame = page.frameLocator('iframe')
     await expect(frame.locator('#w')).toHaveText(String(width))
     const box = await page.locator('iframe').boundingBox()
@@ -35,12 +31,27 @@ for (const { name, icon, width, height } of DEVICES) {
 }
 
 test('desktop mode fills the available width', async ({ page }) => {
-  await modeIcon(page, 2).click()
-  await modeIcon(page, 0).click()
+  await modeButton(page, 'Phone').click()
+  await modeButton(page, 'Desktop').click()
+  await expect(modeButton(page, 'Desktop')).toHaveAttribute('aria-pressed', 'true')
   const box = await page.locator('iframe').boundingBox()
   const container = await page.locator('iframe').evaluate(el => el.parentElement.clientWidth)
   expect(box.width).toBeCloseTo(container, 0)
   expect(box.width).toBeGreaterThan(1000)
+})
+
+test('the width can be switched with the keyboard only', async ({ page }) => {
+  await modeButton(page, 'Desktop').focus()
+  await page.keyboard.press('Tab')
+  await expect(modeButton(page, 'Tablet')).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(modeButton(page, 'Tablet')).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Tab')
+  await expect(modeButton(page, 'Phone')).toBeFocused()
+  await page.keyboard.press('Space')
+  await page.keyboard.press('Space')
+  await expect(modeButton(page, 'Phone')).toHaveAttribute('aria-pressed', 'true')
+  await expect(modeButton(page, 'Tablet')).toHaveAttribute('aria-pressed', 'false')
 })
 
 test('the previewed page runs apart from the editor', async ({ page }) => {

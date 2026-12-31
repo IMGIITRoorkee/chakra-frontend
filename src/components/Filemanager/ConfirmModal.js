@@ -7,6 +7,7 @@ import {
 import React from 'react'
 import { StyledButton } from '../../../styles/button.module.css'
 import {
+  renderAs,
   StyledTypographyIndigo,
   StyledTypographyLight,
   StyledTypographyPewterBlue
@@ -67,6 +68,15 @@ const modalTypes = item => ({
     },
     buttonLabel: 'Restore',
     buttonColor: 'negative'
+  },
+  overwrite: {
+    header: `Overwrite ${item}`,
+    messeageObject: {
+      main: <>Are you sure you want to overwrite {item} ?</>,
+      extras: ''
+    },
+    buttonLabel: 'Overwrite',
+    buttonColor: 'negative'
   }
 })
 
@@ -83,6 +93,7 @@ const ConfirmModal = ({
 }) => {
   item = itemList.length > 1 ? item + 's' : item
   const stateObject = modalTypes(item)[type]
+  const titleId = React.useId()
   return (
     <Dialog
       onClick={e => {
@@ -90,9 +101,12 @@ const ConfirmModal = ({
       }}
       open={show}
       onClose={handleClose}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
-        <StyledTypographyLight>{stateObject.header}</StyledTypographyLight>
+      <DialogTitle id={titleId}>
+        <StyledTypographyLight {...renderAs('span')}>
+          {stateObject.header}
+        </StyledTypographyLight>
       </DialogTitle>
       <DialogContent>
         {dialogMessage ? (

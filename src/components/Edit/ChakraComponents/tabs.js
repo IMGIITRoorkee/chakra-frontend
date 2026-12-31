@@ -9,7 +9,7 @@ import { SaveButtonGroup } from './saveButtonGroup'
 import ComponentPalette from './ComponentPalette'
 import { addChildComponentJSON, getParent } from './utils'
 import { useSelector, useDispatch } from 'react-redux'
-import { setPageJson } from '../../../../redux/actions/Edit'
+import useSaveStructure from '../useSaveStructure'
 
 export function TabContainerEditForm (props) {
   const classes = useStyles()
@@ -91,19 +91,9 @@ export function TabEditForm (props) {
     })
   }, [props.data, editStore])
 
+  const saveStructure = useSaveStructure(props.pageId)
   const addComponent = entry => {
-    const newJson = addChildComponentJSON(
-      props.data.children[0].id,
-      entry[1].dummy_json,
-      editStore.pageJson
-    )
-    dispatch(
-      setPageJson(props.pageId, newJson, status => {
-        if (status !== 200) {
-          console.log('Error setting page JSON')
-        }
-      })
-    )
+    saveStructure(draft => addChildComponentJSON(props.data.children[0].id, entry[1].dummy_json, draft))
   }
 
   const getActiveKeyword = () => {

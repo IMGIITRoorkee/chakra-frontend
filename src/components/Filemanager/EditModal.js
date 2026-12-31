@@ -11,9 +11,8 @@ import {
   checkFilesIfAlreadyExists,
   checkFolderIfAlreadyExists
 } from '../../utils/helperFunctions'
-// import toast from 'react-hot-toast'
 import { StyledButton } from '../../../styles/button.module.css'
-import { StyledTypographyIndigo } from '../../../styles/typography.module.css'
+import { renderAs, StyledTypographyIndigo } from '../../../styles/typography.module.css'
 import { useToast } from '../../hooks/toastProvider'
 
 const modeProps = {
@@ -35,6 +34,7 @@ const modeProps = {
 }
 
 const EditModal = ({ showModal, close }) => {
+  const titleId = React.useId()
   const { generateToast } = useToast()
 
   const [mode, setMode] = useState(fileFolderEditMode.RENAME_FILE)
@@ -102,7 +102,7 @@ const EditModal = ({ showModal, close }) => {
               status === 'error' &&
                 generateToast(
                   'error',
-                  'Error occured in updating the requested file'
+                  'Error occurred in updating the requested file'
                 )
             })
           )
@@ -110,7 +110,7 @@ const EditModal = ({ showModal, close }) => {
           dispatch(
             renameFolder(activeItems[0].obj.id, formdata, status => {
               status === 'error' &&
-                generateToast('error', 'Error occured in updating folder')
+                generateToast('error', 'Error occurred in updating folder')
             })
           )
         } else {
@@ -118,7 +118,7 @@ const EditModal = ({ showModal, close }) => {
           dispatch(
             createFolder(formdata, status => {
               status === 'error' &&
-                generateToast('error', 'Error occured in creating folder')
+                generateToast('error', 'Error occurred in creating folder')
             })
           )
         }
@@ -139,9 +139,10 @@ const EditModal = ({ showModal, close }) => {
       }}
       open={showModal}
       onClose={close}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
-        <StyledTypographyIndigo>
+      <DialogTitle id={titleId}>
+        <StyledTypographyIndigo {...renderAs('span')}>
           {modeProps[mode].heading}
         </StyledTypographyIndigo>
       </DialogTitle>

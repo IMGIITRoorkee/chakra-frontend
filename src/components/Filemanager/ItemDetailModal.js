@@ -11,6 +11,7 @@ import {
   TableRow
 } from '@material-ui/core'
 import {
+  renderAs,
   StyledTypographyDark,
   StyledTypographyIndigo,
   StyledTypographyPewterBlue
@@ -18,6 +19,7 @@ import {
 import Link from 'next/link'
 
 const ItemDetailsModal = ({ showModal, close }) => {
+  const titleId = React.useId()
   const [activeItem, setActiveItem] = useState(null)
   const activeItems = useSelector(state => state.items.activeItems)
   const currentFolder = useSelector(state => state.folders.selectedFolder)
@@ -35,9 +37,10 @@ const ItemDetailsModal = ({ showModal, close }) => {
       }}
       open={showModal}
       onClose={close}
+      aria-labelledby={titleId}
     >
-      <DialogTitle>
-        <StyledTypographyDark> Details</StyledTypographyDark>
+      <DialogTitle id={titleId}>
+        <StyledTypographyDark {...renderAs('span')}> Details</StyledTypographyDark>
       </DialogTitle>
       <DialogContent>
         <TableContainer>
@@ -83,12 +86,10 @@ const ItemDetailsModal = ({ showModal, close }) => {
                     <StyledTypographyIndigo>Link</StyledTypographyIndigo>
                   </TableCell>
                   <TableCell>
-                    <Link href={activeItem ? activeItem.obj.link : ''}>
-                      <a target='_blank'>
-                        <StyledTypographyPewterBlue>
-                          {activeItem ? activeItem.obj.link : ''}
-                        </StyledTypographyPewterBlue>
-                      </a>
+                    <Link href={activeItem ? activeItem.obj.link : ''} target='_blank'>
+                      <StyledTypographyPewterBlue>
+                        {activeItem ? activeItem.obj.link : ''}
+                      </StyledTypographyPewterBlue>
                     </Link>
                   </TableCell>
                 </TableRow>

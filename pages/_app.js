@@ -5,8 +5,9 @@ import '../styles/globals.css'
 import '../styles/nprogress.css'
 import { Provider } from 'react-redux'
 import { useStore } from '../redux/store'
+import ToastProvider from '../src/hooks/toastProvider'
+import SessionGate from '../src/components/common/SessionGate'
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { CookiesProvider } from 'react-cookie'
 import {
   StylesProvider,
   createGenerateClassName
@@ -62,9 +63,11 @@ export default function MyApp(props) {
           />
         </Head>
         <CssBaseline />
-        <CookiesProvider>
-          <Component {...pageProps} />
-        </CookiesProvider>
+        <ToastProvider>
+          <SessionGate>
+            <Component {...pageProps} />
+          </SessionGate>
+        </ToastProvider>
       </Provider>
     </StylesProvider>
   )

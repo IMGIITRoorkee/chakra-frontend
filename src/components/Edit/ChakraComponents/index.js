@@ -68,20 +68,13 @@ import { IframeEditForm } from './iframe'
 
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
-  const [componentData, setComponentData] = React.useState({})
-
-  React.useEffect(() => {
-    if (editStore.isLoaded === true) {
-      if (editStore.activeComponentId) {
-        setComponentData(
-          getComponentJson(
-            editStore.pageJson,
-            editStore.activeComponentId.toString()
-          )
-        )
-      }
-    }
-  }, [editStore.activeComponentId, editStore.pageJson])
+  const { pageJson, activeComponentId, isLoaded } = editStore
+  const componentData = React.useMemo(() => {
+    if (!isLoaded || !activeComponentId) return null
+    // Some forms edit nested children directly. Give each selection its own draft.
+    const selected = getComponentJson(pageJson, String(activeComponentId))
+    return selected?.label === 'Body' ? null : structuredClone(selected)
+  }, [pageJson, activeComponentId, isLoaded])
 
   if (componentData && Object.keys(componentData).length !== 0) {
     switch (componentData.label) {

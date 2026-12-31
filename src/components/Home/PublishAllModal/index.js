@@ -15,7 +15,14 @@ import { useDispatch } from 'react-redux'
 import { getPublishState, publishAll } from '../../../../redux/actions/Home'
 import NodeSearch from '../../common/NodeSearch'
 
+// A publish that crashed has no counts.
+const failureMessage = failed => {
+  if (!failed) return 'The last publish of this folder failed'
+  return `${failed} ${failed === 1 ? 'page' : 'pages'} failed to publish in the last run`
+}
+
 export const PublishAllModal = (props) => {
+  const titleId = React.useId()
   const styles = useStyles()
   const { generateToast } = useToast()
   const [parentNode, setParentNode] = useState('')
@@ -74,9 +81,11 @@ export const PublishAllModal = (props) => {
   const checkPublishState = parentNode => {
     dispatch(
       getPublishState(parentNode, res => {
-        if (res.data.msg === 'SUCCESS') {
-          setPublishAllStatus(false)
-        } else if (res.data.msg === 'PENDING') {
+        const state = res?.data?.msg
+        setPublishAllStatus(state === 'PENDING')
+        if (state === 'FAILURE') {
+          generateToast('error', failureMessage(res.data.failed))
+        } else if (state === 'PENDING') {
           let res = {
             status: 201,
             data: {
@@ -84,7 +93,6 @@ export const PublishAllModal = (props) => {
             },
           }
           showToastPublishAll(res)
-          setPublishAllStatus(true)
         }
       })
     )
@@ -100,7 +108,7 @@ export const PublishAllModal = (props) => {
         Publish All
       </StyledButton>
 
-      <Dialog open={openPublishAll} onClose={handleClose} fullScreen>
+      <Dialog open={openPublishAll} onClose={handleClose} fullScreen aria-labelledby={titleId}>
         <Box className={styles.container}>
           <Box
             className={clsx(styles.form, styles.publishAll)}
@@ -108,7 +116,7 @@ export const PublishAllModal = (props) => {
           >
             <Box display='flex' className={styles.headingClosebutton}>
               <Box>
-                <p className={styles.headingText}>Publish Pages:</p>
+                <h2 id={titleId} className={styles.headingText}>Publish Pages:</h2>
               </Box>
               <Box>
                 <IconButton aria-label='delete' onClick={handleClose}>

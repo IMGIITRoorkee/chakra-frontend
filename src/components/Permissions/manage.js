@@ -32,6 +32,7 @@ import {
   StyledTypographyPewterBlue
 } from '../../../styles/typography.module.css'
 import { useToast } from '../../hooks/toastProvider'
+import IconControl from '../common/IconControl'
 
 const ROLES = ['Node Maintainer', 'Page Maintainer', 'Josh User']
 
@@ -39,7 +40,7 @@ const NODE_MAINTAINER = 'nod'
 const PAGE_MAINTAINER = 'pag'
 const JOSH_USER = 'jos'
 
-const GRANT_SUCCESS = 201
+const GRANT_SUCCESS = 200
 
 const getRoleDisplayName = role => {
   switch (role) {
@@ -87,12 +88,14 @@ function PermissionsTable (props) {
                   </StyledTypographyPewterBlue>
                 </Grid>
                 <Grid item xs={1}>
-                  <DeleteIcon
-                    style={{ cursor: 'pointer' }}
+                  <IconControl
+                    label={`Remove permission for ${permission.user.email}`}
                     onClick={e => {
                       props.onDelete(permission.id)
                     }}
-                  />
+                  >
+                    <DeleteIcon />
+                  </IconControl>
                 </Grid>
               </React.Fragment>
             )
@@ -107,8 +110,8 @@ export default function ManagePermissionForm () {
   const classes = useStyles()
   const { generateToast } = useToast()
 
-  const [nodes, setNodes] = React.useState({})
-  const [joshFolders, setJoshFolders] = React.useState({})
+  const [nodes, setNodes] = React.useState([])
+  const [joshFolders, setJoshFolders] = React.useState([])
   const [pages, setPages] = React.useState({})
   const [role, setRole] = React.useState('')
   const [selectedFolder, setSelectedFolder] = React.useState('')
@@ -116,8 +119,6 @@ export default function ManagePermissionForm () {
   const [disabled, setDisabled] = useState(false)
   const [grantStatus, setPermissionListStatus] = useState(GRANT_SUCCESS)
   const [permissionData, setPermissionData] = useState([])
-
-  const GRANT_SUCCESS = 200
 
   const dispatch = useDispatch()
 
@@ -264,7 +265,8 @@ export default function ManagePermissionForm () {
           setDisabled(false)
         } else {
           setPermissionListStatus(res.status)
-          setShowToast(true)
+          showToast(res.status)
+          setDisabled(false)
         }
       })
     )

@@ -93,6 +93,19 @@ export const useStyles = makeStyles({
     textAlign: 'center',
     textTransform: 'capitalize'
   },
+  // Read by screen readers, not shown.
+  visuallyHidden: {
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    overflow: 'hidden',
+    clip: 'rect(0 0 0 0)',
+    whiteSpace: 'nowrap'
+  },
+  // Keeps the icon at the top of the row, where it was before it was a button.
+  copyLink: {
+    alignSelf: 'flex-start'
+  },
   iconFlex: {
     width: '180px',
     display: 'flex',
@@ -132,6 +145,8 @@ export const useStyles = makeStyles({
     justifyContent: 'space-evenly'
   },
   headingText: {
+    // The browser's spacing for a paragraph, which these headings used to be.
+    margin: '1.5rem 0',
     fontFamily: 'Work Sans, sans-serif',
     fontSize: '1.5rem',
     fontStyle: 'normal',

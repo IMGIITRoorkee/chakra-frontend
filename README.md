@@ -110,6 +110,7 @@ Without a backend you can still run the end-to-end tests, which mock the API (se
 | [`layouts/`](layouts), [`styles/`](styles) | Page layouts, colours, fonts and shared styles |
 | [`public/`](public) | Icons and images |
 | [`e2e/`](e2e) | Playwright tests and the mocked API they use |
+| [`e2e-staging/`](e2e-staging) | Browser tests against the real staging server |
 | [`scripts/`](scripts) | Helpers to build and run the app in Docker |
 | [`.github/`](.github) | CI workflows and the comment and PR description checks |
 | `next.config.js`, `playwright.config.js`, `stencil.env.local` | Next.js settings (including the `/api/` proxy), test settings, and the list of environment variables |
@@ -149,7 +150,9 @@ npx --yes jscpd@4 . --pattern "**/*.{js,jsx}" \
   --min-lines 10 --min-tokens 70 --threshold 7.5 --reporters console
 ```
 
-Locally, `yarn test:e2e` reuses a server already running on port 3000, so stop `yarn dev` first or it will test the dev server. The PR description needs `## Summary` and `## Test plan` sections.
+Locally, `yarn test:e2e` reuses a server already running on port 3000, so stop `yarn dev` first or it will test the dev server.
+
+After a staging deploy, `yarn test:e2e:staging` clicks through the real editor on `chakra-staging.channeli.in` from the IITR network: it opens the dashboard and file manager, then duplicates a page and edits, saves, previews (390, 768 and 1440 px), publishes and converts it to Hindi, and deletes its copies at the end. It needs an editor session, made on the staging server as `~/STAGING.md` describes, in `STAGING_SESSION_FILE` (or `STAGING_SESSION`). Set `STAGING_IP=13.206.79.245` while the name has no DNS record, and `STAGING_SOURCE_PAGE` to copy a page other than 7329. The report is written to `staging-report/`. The PR description needs `## Summary` and `## Test plan` sections.
 
 ## Contributing
 

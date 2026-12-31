@@ -16,7 +16,6 @@ const SpinnerAdornment = withStyles(styles)(({ classes, color }) => (
 
 const CustomButton = props => {
   const { children, loading, variant, ...rest } = props
-  // MUI v4 pulsates the focus ripple before mounting it, so a button focused that early throws.
   const [mounted, setMounted] = React.useState(false)
   React.useEffect(() => setMounted(true), [])
   return (

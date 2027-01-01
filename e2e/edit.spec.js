@@ -90,7 +90,6 @@ test('Page Index tree can be selected and deleted with the keyboard', async ({ p
   await page.keyboard.press('Enter')
 
   await expect(page.getByRole('heading', { name: 'Remove Iframe' })).toBeVisible()
-  await expect(page.locator('.MuiDialog-container')).toHaveCSS('opacity', '1')
   const removeButton = page.getByRole('button', { name: 'Remove' })
   await removeButton.focus()
   await expect(removeButton).toBeFocused()

@@ -30,6 +30,7 @@ function Iframe (props) {
 
   return (
     <iframe
+      title='Page preview'
       style={props.device}
       src={props.src}
       sandbox='allow-scripts' // the page runs in its own origin, apart from the editor

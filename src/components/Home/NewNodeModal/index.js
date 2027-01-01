@@ -111,6 +111,7 @@ export default function NewNodeModal(props) {
                   Node name (Folder Name):
                 </InputLabel>
                 <TextField
+                  id='textfield-input'
                   className={styles.textfieldInput}
                   margin='dense'
                   size='small'

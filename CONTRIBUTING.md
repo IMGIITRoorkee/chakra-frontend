@@ -58,6 +58,7 @@ CI runs these on every pull request ([`frontend-quality.yml`](.github/workflows/
 
 ```sh
 yarn lint                                 # ESLint
+yarn test                                 # unit tests, in *.test.js files under src
 yarn build                                # production build
 npx playwright install chromium           # once
 yarn test:e2e                             # end-to-end tests, against `yarn start`

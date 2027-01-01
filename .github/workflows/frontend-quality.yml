@@ -36,6 +36,20 @@ jobs:
         run: |
           echo "ESLint warnings: $(grep -c 'Warning:' lint.log)"
 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn test
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -96,7 +110,7 @@ jobs:
   all-checks:
     name: all checks
     if: always()
-    needs: [comments, lint, build, e2e, duplication]
+    needs: [comments, lint, test, build, e2e, duplication]
     runs-on: ubuntu-latest
     steps:
       - name: Fail unless every job passed or was skipped

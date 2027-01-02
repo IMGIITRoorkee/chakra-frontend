@@ -23,7 +23,7 @@ export function FacultyProfileEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 

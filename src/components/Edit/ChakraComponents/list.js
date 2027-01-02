@@ -26,12 +26,6 @@ export function ListEditForm (props) {
     { value: 'BlueBasicList', key: '2', label: 'Blue Basic List' }
   ]
 
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [])
-
   const onChange = e => {
     setData({
       ...data,
@@ -89,7 +83,7 @@ export function ListEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const listItemMenu = [
     { value: 'EventItem', key: 'EventItem', label: 'Event Item' },
@@ -141,12 +135,6 @@ export function BulletedListEditForm (props) {
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
   const dispatch = useDispatch()
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [])
-
   const onChange = e => {
     setData({
       ...data,
@@ -158,7 +146,7 @@ export function BulletedListEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   return (
     <>
@@ -219,19 +207,7 @@ export function ListItemEditForm (props) {
         ...props.data
       })
     }
-  }, [])
-
-  React.useEffect(() => {
-    if (props.data.children && props.data.children[0].label === 'Content') {
-      setData({
-        ...props.data.children[0]
-      })
-    } else {
-      setData({
-        ...props.data
-      })
-    }
-  }, [props.data, editStore])
+  }, [props.data])
   const dispatch = useDispatch()
 
   return (
@@ -326,7 +302,7 @@ export function NoticeItemEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 
@@ -411,7 +387,7 @@ export function EventItemEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 
@@ -527,7 +503,7 @@ export function PublicationItemEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 

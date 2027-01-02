@@ -55,7 +55,7 @@ export function IconCardEditForm(props) {
     setDesc({
       ...props.data.children[1]
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 

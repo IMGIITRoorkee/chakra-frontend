@@ -57,7 +57,7 @@ export const editReducer = (state = initialState, action) => {
   }
 }
 
-// Kept outside editReducer: edit forms reset their fields whenever state.edit changes.
+// Counts the saves still on their way, for the "Saving…" overlay.
 export const editSaveReducer = (state = { pending: 0 }, action) => {
   switch (action.type) {
     case types.SAVE_PAGE_JSON_STARTED:

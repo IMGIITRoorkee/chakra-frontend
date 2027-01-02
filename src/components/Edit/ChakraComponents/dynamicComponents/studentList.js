@@ -36,7 +36,7 @@ export function StudentListEditForm (props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 

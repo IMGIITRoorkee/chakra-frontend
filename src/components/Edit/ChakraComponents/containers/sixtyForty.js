@@ -17,13 +17,7 @@ export function SixtyFortyContainerEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
   return (
@@ -55,13 +49,7 @@ export function FortySixtyContainerEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
   return (

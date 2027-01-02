@@ -74,7 +74,7 @@ export function DescriptionEditForm(props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   return (
     <FormGroup>

@@ -125,6 +125,55 @@ test('shows saving overlay while a delayed PUT is in flight', async ({ page }) =
   await expect(page.getByText('Saving…')).toBeHidden()
 })
 
+test('typed text stays when something else in the editor changes', async ({ page }) => {
+  let sendEnglishPage
+  const englishPage = new Promise(resolve => { sendEnglishPage = resolve })
+  await page.route(/\/generator\/xml_pages\/\d+\/eng\/?$/, async route => {
+    await englishPage
+    return route.fallback()
+  })
+  await page.reload()
+  await expandSection(page)
+  const iframe = page.getByRole('button', { name: 'Iframe', exact: true })
+  const title = page.locator('textarea[name="title"]')
+  await iframe.click()
+  await title.fill('One')
+
+  const arrived = page.waitForResponse(/\/xml_pages\/\d+\/eng/)
+  sendEnglishPage()
+  await (await arrived).finished()
+  await title.press('End')
+  await title.pressSequentially(' two')
+  await expect(title).toHaveValue('One two')
+
+  await iframe.click()
+  await title.press('End')
+  await title.pressSequentially(' three')
+  await expect(title).toHaveValue('One two three')
+
+  await page.getByRole('button', { name: 'Delete Welcome (TitleBar)' }).click()
+  await capturePutBody(page, () => page.getByRole('button', { name: 'Remove' }).click())
+  await expect(page.getByText('Welcome (TitleBar)')).toBeHidden()
+  await expect(title).toHaveValue('One two three')
+
+  const saved = await capturePutBody(page, () =>
+    page.getByRole('button', { name: 'Save Item' }).click()
+  )
+  const children = saved.children[1].children[2].children
+  expect(children.map(child => child.label)).toEqual(['Iframe'])
+  expect(children[0].title).toBe('One two three')
+})
+
+test('selecting another component loads its own data', async ({ page }) => {
+  await expandSection(page)
+  await page.getByText('Welcome (TitleBar)').click()
+  await page.locator('textarea[name="leftTitle"]').fill('Never saved')
+  await page.getByRole('button', { name: 'Iframe', exact: true }).click()
+  await expect(page.locator('textarea[name="title"]')).toHaveValue('Campus Map')
+  await page.getByText('Welcome (TitleBar)').click()
+  await expect(page.locator('textarea[name="leftTitle"]')).toHaveValue('Welcome')
+})
+
 async function rejectNextSave (page) {
   await page.route('**/api/generator/xml_pages/10/', route => {
     return route.fulfill({ status: 400, json: { msg: 'Could not save this change.' } })

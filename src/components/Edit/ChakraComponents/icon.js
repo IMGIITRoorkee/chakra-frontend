@@ -70,12 +70,6 @@ export function IconEditForm(props) {
   const editStore = useSelector(state => state.edit)
   const classes = useStyles()
   const dispatch = useDispatch()
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [])
-
   const onChange = e => {
     setData({
       ...data,
@@ -87,7 +81,7 @@ export function IconEditForm(props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   return (
     <>

@@ -69,12 +69,17 @@ import { IframeEditForm } from './iframe'
 function SelectFormType (props) {
   const editStore = useSelector(state => state.edit)
   const { pageJson, activeComponentId, isLoaded } = editStore
-  const componentData = React.useMemo(() => {
-    if (!isLoaded || !activeComponentId) return null
-    // Some forms edit nested children directly. Give each selection its own draft.
+  // Compared as text, so a form keeps what was typed when something else on the page changes.
+  const selectedJson = React.useMemo(() => {
+    if (!isLoaded || !activeComponentId) return undefined
     const selected = getComponentJson(pageJson, String(activeComponentId))
-    return selected?.label === 'Body' ? null : structuredClone(selected)
+    return selected?.label === 'Body' ? undefined : JSON.stringify(selected)
   }, [pageJson, activeComponentId, isLoaded])
+  // Some forms edit nested children directly. Give each selection its own draft.
+  const componentData = React.useMemo(
+    () => (selectedJson ? JSON.parse(selectedJson) : null),
+    [selectedJson]
+  )
 
   if (componentData && Object.keys(componentData).length !== 0) {
     switch (componentData.label) {
@@ -313,7 +318,7 @@ export default function EditForm (props) {
     setContainerType(
       getParentContainer(editStore.activeComponentId, editStore.pageJson)
     )
-  }, [editStore])
+  }, [editStore.activeComponentId, editStore.pageJson])
   return (
     // <div>
     <Box fullWidth className={classes.editBox}>

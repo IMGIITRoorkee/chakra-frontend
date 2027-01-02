@@ -1,5 +1,4 @@
 import { StyledTypographyDark } from '../../../../styles/typography.module.css'
-import { getParent } from '../ChakraComponents/utils'
 
 export const getChildren = node => {
   let kids = []
@@ -81,9 +80,9 @@ export const getTitle = props => (
   <StyledTypographyDark>{getTitleText(props)} </StyledTypographyDark>
 )
 
-export const getActiveKeyword = (parentNode, pageJson) => {
-  const grandParentNode = getParent(parentNode.id, pageJson)
-  const grandGrandParentNode = getParent(grandParentNode.id, pageJson)
+export const getActiveKeyword = (parentNode, parents) => {
+  const grandParentNode = parents.get(parentNode.id)
+  const grandGrandParentNode = parents.get(grandParentNode.id)
   switch (parentNode.label) {
     case 'FirstContainer':
     case 'SecondContainer':

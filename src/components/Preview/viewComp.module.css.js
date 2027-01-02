@@ -22,26 +22,34 @@ const useStyles = makeStyles({
     overflow: 'hidden'
   },
   displayMode: {
-    display: 'flex',
-    position: 'relative',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: '1.438rem'
+    flexShrink: 0,
+    gap: '0.5rem'
+  },
+  modeButton: {
+    border: 0,
+    borderRadius: '2px',
+    padding: '0.375rem 0.625rem',
+    color: colors.ns8,
+    '&&.Mui-selected, &&.Mui-selected:hover': {
+      backgroundColor: colors.ns9,
+      color: colors.white
+    },
+    '&.Mui-focusVisible': {
+      outline: `2px solid ${colors.ns9}`,
+      outlineOffset: '2px'
+    }
   },
   laptop: {
     width: '1.875rem',
-    height: '1.5rem',
-    color: colors.ns8
+    height: '1.5rem'
   },
   tab: {
     width: '1.188rem',
-    height: '1.5rem',
-    color: colors.ns8
+    height: '1.5rem'
   },
   phone: {
     width: '1.23rem',
-    height: '1.5rem',
-    color: colors.ns8
+    height: '1.5rem'
   },
   htmlParser: {
     flex: 1,

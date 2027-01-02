@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
-import { getActive, getComponentJson } from '../ChakraComponents/utils'
+import { getActive, getComponentJson, mapParents } from '../ChakraComponents/utils'
 import { makePage } from '../testPage'
 import { getActiveKeyword, getChildren, getTitle } from './utils'
 
@@ -70,7 +70,7 @@ describe('getActiveKeyword', () => {
   const keywordFor = (id, change = () => {}) => {
     const page = makePage()
     change(page)
-    return getActiveKeyword(getComponentJson(page, id), page)
+    return getActiveKeyword(getComponentJson(page, id), mapParents(page))
   }
 
   test.each([

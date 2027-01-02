@@ -24,7 +24,7 @@ import {
   getActive,
   getComponentJson,
   deleteComponent,
-  getParent
+  mapParents
 } from '../ChakraComponents/utils'
 
 import CustomTheme from './sortable-tree-theme'
@@ -47,9 +47,7 @@ export default function ComponentTree(props) {
   const dispatch = useDispatch()
   const saveStructure = useSaveStructure(props.pageId)
 
-  const setComponentId = id => {
-    dispatch(setActiveComponentId(id))
-  }
+  const parents = React.useMemo(() => mapParents(editStore.pageJson), [editStore.pageJson])
 
   const onDelete = id => {
     if (isDelete === true) {
@@ -59,14 +57,9 @@ export default function ComponentTree(props) {
   }
 
   const canDrag = ({ node }) => {
-    const jsonCopy = { ...editStore.pageJson }
-    const parentNode = getParent(node.id, jsonCopy)
-    let parentLabel = null
-    let parentChildrenLength = null
-    if (parentNode !== null) {
-      parentLabel = parentNode.label
-      parentChildrenLength = parentNode.children.length
-    }
+    const parentNode = parents.get(node.id)
+    const parentLabel = parentNode?.label
+    const parentChildrenLength = parentNode?.children.length
     if (node.label === 'TitleBox') {
       return false
     }
@@ -198,7 +191,7 @@ export default function ComponentTree(props) {
     }
     const activeLabels = getActive(
       nextParent.label,
-      getActiveKeyword(nextParent, editStore.pageJson)
+      getActiveKeyword(nextParent, parents)
     )
     if (
       nextParent.label === 'Item' &&
@@ -315,15 +308,10 @@ export default function ComponentTree(props) {
 
   useEffect(resetTree, [editStore.pageJson])
 
-  const button = node => {
-    const jsonCopy = { ...editStore.pageJson }
-    const parentNode = getParent(node.id, jsonCopy)
-    let parentLabel = null
-    let parentChildrenLength = null
-    if (parentNode !== null) {
-      parentLabel = parentNode.label
-      parentChildrenLength = parentNode.children.length
-    }
+  const button = React.useCallback(node => {
+    const parentNode = parents.get(node.id)
+    const parentLabel = parentNode?.label
+    const parentChildrenLength = parentNode?.children.length
     return [
       <>
         {!deleteBlacklist.includes(node.label) &&
@@ -391,7 +379,14 @@ export default function ComponentTree(props) {
           )}
       </>
     ]
-  }
+  }, [parents])
+
+  const generateNodeProps = React.useCallback(({ node }) => ({
+    onClick: () => {
+      dispatch(setActiveComponentId(node.id))
+    },
+    buttons: button(node)
+  }), [button, dispatch])
 
   return (
     <div className={classes.box}>
@@ -408,12 +403,7 @@ export default function ComponentTree(props) {
             onChange={treeData => {
               setData([...treeData])
             }}
-            generateNodeProps={({ node }) => ({
-              onClick: () => {
-                setComponentId(node.id)
-              },
-              buttons: button(node)
-            })}
+            generateNodeProps={generateNodeProps}
             className={classes.sortableTree}
             onMoveNode={onMoveNode}
             isVirtualized={false}

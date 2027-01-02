@@ -236,6 +236,15 @@ export const getParent = (componentId, completeJsonData) => {
   return null
 }
 
+// The parent of every component by id, for when many are looked up in the same page.
+export const mapParents = (pageJson, parents = new Map()) => {
+  pageJson.children?.forEach(child => {
+    parents.set(child.id, pageJson)
+    mapParents(child, parents)
+  })
+  return parents
+}
+
 export const getParentContainer = (componentId, completeJsonData) => {
   const containerLabels = [
     'FullWidthContainer',

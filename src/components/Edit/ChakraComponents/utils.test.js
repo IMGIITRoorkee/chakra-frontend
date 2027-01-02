@@ -11,7 +11,8 @@ import {
   getComponent,
   getComponentJson,
   getParent,
-  getParentContainer
+  getParentContainer,
+  mapParents
 } from './utils'
 
 const MISSING = '99'
@@ -175,6 +176,23 @@ describe('getParent', () => {
   test('returns null for the root and for a missing id', () => {
     expect(getParent('0', page)).toBeNull()
     expect(getParent(MISSING, page)).toBeNull()
+  })
+})
+
+describe('mapParents', () => {
+  test('finds the same parent as getParent for every component', () => {
+    const parents = mapParents(page)
+    expect([...parents.keys()].sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 12 }, (_, i) => String(i + 1))
+    )
+    parents.forEach((parent, id) => expect(parent).toBe(getParent(id, page)))
+  })
+
+  test('has nothing for the root, a missing id or a page that has not loaded', () => {
+    const parents = mapParents(page)
+    expect(parents.has('0')).toBe(false)
+    expect(parents.has(MISSING)).toBe(false)
+    expect(mapParents({}).size).toBe(0)
   })
 })
 

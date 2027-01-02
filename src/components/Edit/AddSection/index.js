@@ -5,16 +5,17 @@ import {
   DialogActions,
   DialogContent,
   DialogContentText,
-  // MuiDialogTitle,
+  FormControlLabel,
   IconButton,
   Grid,
-  Paper,
+  Radio,
+  RadioGroup,
   Box
-  // experimentalStyled as styled
 } from '@material-ui/core'
 import MuiDialogTitle from '@material-ui/core/DialogTitle'
-
-import { styled } from '@material-ui/core/styles'
+import CheckCircleIcon from '@material-ui/icons/CheckCircle'
+import RadioButtonUncheckedIcon from '@material-ui/icons/RadioButtonUnchecked'
+import clsx from 'clsx'
 
 import { addNewSection } from '../ChakraComponents/utils'
 import useSaveStructure from '../useSaveStructure'
@@ -28,33 +29,22 @@ import EightyTwentyIcon from '../../../../public/assets/icons/container-icons/ei
 import TwentyEightyIcon from '../../../../public/assets/icons/container-icons/twentyeighty.svg'
 import useStyles from './AddSection.module.css'
 import { StyledButton } from '../../../../styles/button.module.css'
-import { colors } from '../../../../styles/colors.module.css'
 import { components } from '../ChakraComponents/config'
 
-const Item = styled(Paper)(({ theme }) => ({
-  ...theme.typography.body2,
-  padding: theme.spacing(2),
-  textAlign: 'center',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  color: colors.ns7,
-  width: '10rem'
-}))
-
-const containerIdxMapping = {
-  0: 'FullWidthContainer',
-  1: 'HalfWidthContainer',
-  2: 'EightyTwentyContainer',
-  3: 'TwentyEightyContainer',
-  4: 'SixtyFortyContainer',
-  5: 'FortySixtyContainer'
-}
+const OPTIONS = [
+  { label: 'Full Width Container', value: 'FullWidthContainer', Icon: FullWidthIcon },
+  { label: 'Half Width Container', value: 'HalfWidthContainer', Icon: HalfWidthIcon },
+  { label: 'Eighty Twenty Container', value: 'EightyTwentyContainer', Icon: EightyTwentyIcon },
+  { label: 'Twenty Eighty Container', value: 'TwentyEightyContainer', Icon: TwentyEightyIcon },
+  { label: 'Sixty Forty Container', value: 'SixtyFortyContainer', Icon: SixtyFortyIcon },
+  { label: 'Forty Sixty Container', value: 'FortySixtyContainer', Icon: FortySixtyIcon }
+]
 
 export default function AddSection (props) {
   const titleId = React.useId()
+  const descriptionId = React.useId()
   const [open, setOpen] = React.useState(false)
-  const [selected, setSelected] = React.useState(0)
+  const [selected, setSelected] = React.useState(OPTIONS[0].value)
 
   const saveStructure = useSaveStructure(props.pageId)
 
@@ -67,18 +57,9 @@ export default function AddSection (props) {
   }
 
   const handleSubmit = () => {
-    const data = components[containerIdxMapping[selected]].dummy_json
+    const data = components[selected].dummy_json
     saveStructure(draft => addNewSection(data, draft))
     setOpen(false)
-  }
-
-  const handleOnClickGridItem = idx => {
-    setSelected(idx)
-  }
-
-  const getColor = idx => {
-    if (selected === idx) return { background: colors.ns5 }
-    else return { background: colors.containerInactive }
   }
 
   const classes = useStyles()
@@ -95,87 +76,46 @@ export default function AddSection (props) {
         <MuiDialogTitle>
           <Box className={classes.dialogTitle}>
             <span id={titleId}>Add new section:</span>
-            <IconButton onClick={handleClose}>
-              <CloseIcon />
+            <IconButton aria-label='Close' onClick={handleClose}>
+              <CloseIcon aria-hidden='true' focusable='false' />
             </IconButton>
           </Box>
         </MuiDialogTitle>
         <DialogContent>
-          <DialogContentText className={classes.dialogContentText}>
+          <DialogContentText id={descriptionId} className={classes.dialogContentText}>
             Choose a type of container to bind all the components
           </DialogContentText>
-          <Grid
-            container
-            spacing={{ xs: 2, md: 3 }}
-            columns={{ xs: 4, sm: 8, md: 12 }}
+          <RadioGroup
+            aria-labelledby={descriptionId}
+            name='container'
+            value={selected}
+            onChange={event => setSelected(event.target.value)}
           >
-            <Grid item xs={2} sm={4} md={4} key={0}>
-              <Item style={getColor(0)}>
-                <IconButton
-                  name='FullWidthContainer'
-                  onClick={() => handleOnClickGridItem(0)}
-                >
-                  <FullWidthIcon />
-                </IconButton>
-                Full Width Container
-              </Item>
+            <Grid container spacing={2}>
+              {OPTIONS.map(({ label, value, Icon }) => (
+                <Grid item xs={12} sm={6} md={4} key={value}>
+                  <FormControlLabel
+                    value={value}
+                    labelPlacement='bottom'
+                    className={clsx(classes.option, selected === value && classes.optionSelected)}
+                    control={
+                      <Radio
+                        color='default'
+                        icon={<RadioButtonUncheckedIcon />}
+                        checkedIcon={<CheckCircleIcon />}
+                      />
+                    }
+                    label={
+                      <span className={classes.optionLabel}>
+                        <Icon aria-hidden='true' focusable='false' />
+                        {label}
+                      </span>
+                    }
+                  />
+                </Grid>
+              ))}
             </Grid>
-            <Grid item xs={2} sm={4} md={4} key={1}>
-              <Item style={getColor(1)}>
-                <IconButton
-                  name='HalfWidthContainer'
-                  onClick={() => handleOnClickGridItem(1)}
-                >
-                  <HalfWidthIcon />
-                </IconButton>
-                Half Width Container
-              </Item>
-            </Grid>
-            <Grid item xs={2} sm={4} md={4} key={2}>
-              <Item style={getColor(2)}>
-                <IconButton
-                  name='EightyTwentyContainer'
-                  onClick={() => handleOnClickGridItem(2)}
-                >
-                  <EightyTwentyIcon />
-                </IconButton>
-                Eighty Twenty Container
-              </Item>
-            </Grid>
-            <Grid item xs={2} sm={4} md={4} key={3}>
-              <Item style={getColor(3)}>
-                <IconButton
-                  name='TwentyEightyContainer'
-                  onClick={() => handleOnClickGridItem(3)}
-                >
-                  <TwentyEightyIcon />
-                </IconButton>
-                Twenty Eighty Container
-              </Item>
-            </Grid>
-            <Grid item xs={2} sm={4} md={4} key={4}>
-              <Item style={getColor(4)}>
-                <IconButton
-                  name='SixtyFortyContainer'
-                  onClick={() => handleOnClickGridItem(4)}
-                >
-                  <SixtyFortyIcon />
-                </IconButton>
-                Sixty Forty Container
-              </Item>
-            </Grid>
-            <Grid item xs={2} sm={4} md={4} key={5}>
-              <Item style={getColor(5)}>
-                <IconButton
-                  name='FortySixtyContainer'
-                  onClick={() => handleOnClickGridItem(5)}
-                >
-                  <FortySixtyIcon />
-                </IconButton>
-                Forty Sixty Container
-              </Item>
-            </Grid>
-          </Grid>
+          </RadioGroup>
         </DialogContent>
         <DialogActions disableSpacing className={classes.dialogAction}>
           <StyledButton variant='contained' onClick={handleSubmit}>

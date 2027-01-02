@@ -22,6 +22,33 @@ const useStyles = makeStyles({
   },
   button: {
     marginBottom: '20px'
+  },
+  option: {
+    width: '100%',
+    height: '100%',
+    margin: 0,
+    padding: '8px',
+    justifyContent: 'flex-end',
+    border: `2px solid ${colors.ns5}`,
+    borderRadius: '4px',
+    backgroundColor: colors.white,
+    color: colors.ns9,
+    textAlign: 'center',
+    '&:has(input:focus-visible)': {
+      outline: `3px solid ${colors.ns8}`,
+      outlineOffset: '2px'
+    }
+  },
+  optionSelected: {
+    borderColor: colors.ns9,
+    boxShadow: `inset 0 0 0 2px ${colors.ns9}`,
+    backgroundColor: colors.ns3
+  },
+  optionLabel: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '8px'
   }
 })
 

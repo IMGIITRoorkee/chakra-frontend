@@ -48,10 +48,24 @@ test('editing a text field and saving sends updated text in PUT body', async ({ 
   expect(titleBar.children[0].innerText).toBe('About Chakra')
 })
 
+test('the section layouts are a radio group that works from the keyboard', async ({ page }) => {
+  await page.getByRole('button', { name: 'Add New Section' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Add new section:' })
+  const group = dialog.getByRole('radiogroup', { name: 'Choose a type of container to bind all the components' })
+  await expect(group.getByRole('radio')).toHaveCount(6)
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeVisible()
+
+  const fullWidth = group.getByRole('radio', { name: 'Full Width Container' })
+  await expect(fullWidth).toBeChecked()
+  await fullWidth.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(group.getByRole('radio', { name: 'Half Width Container' })).toBeChecked()
+})
+
 test('adding a new section places it last before Footer in Body', async ({ page }) => {
   await page.getByRole('button', { name: 'Add New Section' }).click()
   await expect(page.getByRole('dialog', { name: 'Add new section:' })).toBeVisible()
-  await page.locator('button[name="HalfWidthContainer"]').click()
+  await page.getByRole('radio', { name: 'Half Width Container' }).check()
 
   const saved = await capturePutBody(page, () =>
     page.getByRole('button', { name: 'Create new section' }).click()

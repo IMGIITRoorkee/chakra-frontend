@@ -21,13 +21,7 @@ export function IframeEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const onChange = e => {
     setData({

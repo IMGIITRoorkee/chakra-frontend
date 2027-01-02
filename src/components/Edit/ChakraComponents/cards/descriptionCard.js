@@ -33,13 +33,7 @@ export function DescriptionCardEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
 

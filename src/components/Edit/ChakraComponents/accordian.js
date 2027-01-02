@@ -25,13 +25,7 @@ export function NormalAccordionEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
   return (
@@ -78,13 +72,7 @@ export function ImageAccordionEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
   return (
@@ -143,26 +131,9 @@ export function AccordionItemEditForm (props) {
     setData({
       ...props.data
     })
-    console.log(
-      getParent(editStore.activeComponentId, editStore.pageJson),
-      getParent(editStore.activeComponentId, editStore.pageJson).label,
-      getParent(editStore.activeComponentId, editStore.pageJson).label ===
-        'ImageAccordion'
-    )
-    if (
-      isImageItem === false &&
-      getParent(editStore.activeComponentId, editStore.pageJson) !== null &&
-      getParent(editStore.activeComponentId, editStore.pageJson).label ===
-        'ImageAccordion'
-    ) {
-      setIsImageItem(true)
-    }
-  }, [])
+  }, [props.data])
 
   React.useEffect(() => {
-    setData({
-      ...props.data
-    })
     if (
       isImageItem === false &&
       getParent(editStore.activeComponentId, editStore.pageJson) !== null &&
@@ -171,7 +142,7 @@ export function AccordionItemEditForm (props) {
     ) {
       setIsImageItem(true)
     }
-  }, [props.data, editStore])
+  }, [isImageItem, editStore.activeComponentId, editStore.pageJson])
 
   const dispatch = useDispatch()
 

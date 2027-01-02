@@ -15,13 +15,7 @@ export function FlexBoxEditForm (props) {
     setData({
       ...props.data
     })
-  }, [])
-
-  React.useEffect(() => {
-    setData({
-      ...props.data
-    })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const dispatch = useDispatch()
   return (

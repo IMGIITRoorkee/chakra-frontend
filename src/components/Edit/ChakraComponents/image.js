@@ -49,7 +49,7 @@ export function ImageEditForm(props) {
     setData({
       ...props.data
     })
-  }, [props.data, editStore])
+  }, [props.data])
 
   const menu = [
     { value: 'Image', key: '1', label: 'Image' },
